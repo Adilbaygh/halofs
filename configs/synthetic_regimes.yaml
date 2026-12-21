@@ -1,0 +1,27 @@
+# Synthetic experiment regimes (scripts/15_synthetic_regimes.py). Specified BEFORE the final run
+# (2026-12-05): the grid was chosen on a small pilot run only (other seeds: 777000-999999; only the
+# share of cases in which the criteria differ was inspected); the final run uses seed 2026, and the results
+# of all regimes are reported in full (results/tables/synthetic_regimes.csv, _summary.csv).
+#
+# Structure: 4 latent factors x 3 traits (p = 12), loadings U(0.75, 0.9); traits exp(0.6 x) (positive,
+# skewed); 3 equally likely classes; class-dependent shift of factor g: s * effects[g] * (y - 1);
+# MCAR missingness: traits of factor A -- missing_A, the others -- missing_other; 60 genus blocks.
+#   A -- strong but heavily missing ("risky") block; B -- almost as strong, rarely missing ("safe");
+#   C -- moderate; D -- noise (unrelated to the class).
+seed: 2026
+effects: [1.0, 0.85, 0.5, 0.0]     # A, B, C, D
+missing_other: 0.1
+n_blocks: 60
+n_population: 3000                 # independent large sample: "population" coefficients and BA
+reps: 40
+k: [1, 2]
+grid:
+  n_train: [150, 300, 600]         # width of the uncertainty (small n -> wide intervals)
+  missing_A: [0.3, 0.45, 0.6]      # missingness in block A (<= 0.6 so that block A passes q_min = 0.3)
+  signal: [0.7, 1.0, 1.3]          # overall signal multiplier s
+selector:                          # same lighter settings as in 09_synthetic_correlated.py
+  q_min: 0.3
+  n_resamples: 15
+  imputers: [median, knn]
+  extra_mask: [0.0, 0.1, 0.2]      # as in RULES.md, rule 14 (revision of 5 December 2026: the script used to replace it with [0.0])
+# Random streams: SeedSequence([seed, regime, rep]).spawn(4) -- loadings, training, population, selector.

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+type: software
+title: "halofs: minimax regret selection of correlated plant trait groups under interval uncertainty"
+abstract: >-
+  Code, configuration, fold-level results, result tables and supplementary tables for the manuscript
+  "Minimax Regret Selection of Correlated Plant Trait Groups under Interval Uncertainty: A Case Study on
+  Halophyte Salinity Records". The code is released under the MIT License; the documentation, result
+  tables, figures, logs and supplementary tables under CC BY 4.0. The source data (TRY, eHALOPH) are not
+  included, and values and classes derived from eHALOPH are not covered by these licences (see README.md).
+authors:
+  - family-names: Kudaybergenov
+    given-names: Adilbay
+    affiliation: "Karakalpak State University named after Berdakh"
+  - family-names: Oteshova
+    given-names: Nargiza
+    affiliation: "Karakalpak State University named after Berdakh"
+license: MIT
+keywords:
+  - feature selection
+  - minimax regret
+  - interval uncertainty
+  - plant functional traits
+  - halophytes
+  - salinity

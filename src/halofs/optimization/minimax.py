@@ -1,0 +1,91 @@
+"""Corollary 1 and related results: minimax regret solution (eqs. (6), (11)), certificate Gamma,
+maximin rule, midpoint optimum and the exact solution algorithm (Section 3.3).
+Complexity: O(N_k^2 p k).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Sequence
+
+import numpy as np
+
+from .coverage import coverage_score, feasible_sets
+from .exact_diff import exact_difference
+
+
+@dataclass
+class MinimaxResult:
+    sets: list[tuple[int, ...]]          # all candidates in F_k
+    regrets: np.ndarray                  # R(S), eq. (11)
+    best_index: int
+    best_set: tuple[int, ...]            # S*
+    best_regret: float                   # R*
+    certificate: float | None            # certificate Gamma(S*); None if there is only one decision
+    worst_scores: np.ndarray             # F_L(S)
+    mid_scores: np.ndarray               # F_{A_mid}(S)
+    D: np.ndarray | None = field(default=None, repr=False)  # full D(S,T) (optional)
+
+
+def _tiebreak_key(i: int, regrets: np.ndarray, mid: np.ndarray, tol: float):
+    # Smallest R; on ties, the larger midpoint score; then the predefined order.
+    return (round(regrets[i] / tol), -mid[i], i)
+
+
+def solve_minimax_regret(L: np.ndarray, U: np.ndarray, w: np.ndarray, k: int,
+                         keep_matrix: bool = False, tol: float = 1e-12) -> MinimaxResult:
+    """Eq. (6) with eq. (11): S* in argmin_S max_T {-D(S,T)}, with the certificate Gamma(S*)."""
+    L = np.asarray(L, dtype=float)
+    U = np.asarray(U, dtype=float)
+    if L.shape != U.shape:
+        raise ValueError("L and U must have the same shape")
+    if np.any(L > U + tol) or L.min() < -tol or U.max() > 1 + tol:
+        raise ValueError("condition 0 <= L <= U <= 1 is violated")
+    p, m = L.shape
+    sets = feasible_sets(m, k)
+    N = len(sets)
+    mid = (L + U) / 2.0
+
+    regrets = np.full(N, -np.inf)  # R(S) >= 0 because T = S is also considered
+    gammas = np.full(N, np.inf)
+    D_full = np.empty((N, N)) if keep_matrix else None
+    for i, S in enumerate(sets):
+        for j, T in enumerate(sets):
+            d = 0.0 if i == j else exact_difference(S, T, L, U, w)
+            regrets[i] = max(regrets[i], -d)
+            if i != j:
+                gammas[i] = min(gammas[i], d)
+            if D_full is not None:
+                D_full[i, j] = d
+
+    worst = np.array([coverage_score(L, S, w) for S in sets])
+    mids = np.array([coverage_score(mid, S, w) for S in sets])
+    best = min(range(N), key=lambda i: _tiebreak_key(i, regrets, mids, 1e-9))
+    cert = None if N == 1 else float(gammas[best])
+    return MinimaxResult(sets, regrets, best, sets[best], float(regrets[best]) + 0.0, cert,
+                         worst, mids, D_full)
+
+
+def solve_maximin(L: np.ndarray, w: np.ndarray, k: int) -> tuple[tuple[int, ...], float]:
+    """Maximin rule: S_low in argmax_S F_L(S)."""
+    sets = feasible_sets(L.shape[1], k)
+    scores = [coverage_score(L, S, w) for S in sets]
+    i = int(np.argmax(scores))
+    return sets[i], float(scores[i])
+
+
+def solve_midpoint(L: np.ndarray, U: np.ndarray, w: np.ndarray,
+                   k: int) -> tuple[tuple[int, ...], float]:
+    """S_mid: exact optimum for the midpoint matrix (used in eq. (12))."""
+    mid = (np.asarray(L) + np.asarray(U)) / 2.0
+    sets = feasible_sets(mid.shape[1], k)
+    scores = [coverage_score(mid, S, w) for S in sets]
+    i = int(np.argmax(scores))
+    return sets[i], float(scores[i])
+
+
+def regret_of(S: Sequence[int], L: np.ndarray, U: np.ndarray, w: np.ndarray, k: int) -> float:
+    """Eq. (11): R(S) for an arbitrary S."""
+    S = tuple(sorted(S))
+    return max(0.0 if T == S else -exact_difference(S, T, L, U, w)
+               for T in feasible_sets(L.shape[1], k))

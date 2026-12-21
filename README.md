@@ -1,0 +1,75 @@
+# Minimax regret selection of correlated plant trait groups
+
+Code and results for the manuscript "Minimax Regret Selection of Correlated Plant Trait Groups under
+Interval Uncertainty: A Case Study on Halophyte Salinity Records" by Adilbay Kudaybergenov and Nargiza
+Oteshova (Karakalpak State University named after Berdakh, Nukus, Uzbekistan), prepared for the
+International Conference on Applied Innovations in IT (ICAIIT).
+
+A release of this repository will be archived on Zenodo, and the published paper will cite the DOI of that
+release; the DOI will also be added here.
+
+## Start here
+
+| File | What it holds |
+|---|---|
+| `docs/README_repro.md` | contents of the repository, how to rerun everything, and the script behind each table and figure of the manuscript |
+| `docs/RULES.md` | every computational rule and definition that the manuscript summarises in one line |
+| `MANIFEST.json` | SHA-256 checksums of the repository files, software versions, random seeds, and checksums of the two source-data files |
+| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S10 cited in the manuscript |
+| `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the manuscript, sheet by sheet |
+
+## Quick start
+
+```bash
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt                   # exact versions: requirements-lock.txt (Python >= 3.12)
+python -m pytest -q                               # unit tests
+bash run_revision5.sh                             # all results except the solver run times (about 1.5 h on 4 cores)
+```
+
+These commands are for bash; on Windows, run them in WSL (Windows Subsystem for Linux) with a Linux Python
+environment. In PowerShell (not Command Prompt), the three lines before `bash run_revision5.sh` also work if
+`python -m venv .venv` and `.venv\Scripts\activate` are typed as two commands; if PowerShell refuses to run
+the activation script, first run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
+
+The full rerun needs the two source-data files in `data/raw/`. They are not part of this repository;
+`docs/README_repro.md` gives their sources, versions and file names, and `MANIFEST.json` their checksums. A
+rerun writes into `results/` and overwrites the published files there; `git status` shows what changed, and
+`git checkout -- results` restores the published files.
+
+Two derived files that hold the species-level eHALOPH values of all matched species,
+`results/tables/species_table.csv` and `results/tables/label_checks.xlsx`, are not included either, because
+eHALOPH values have no open licence; `scripts/14_label_checks.py` writes them from the TRY archive and the
+eHALOPH export, and `.gitignore` keeps them out of the repository. For the same reason, the fold-level
+predictions and splits in `results/tables/` give row numbers but no species names (a rerun writes the names
+into these files). We have asked the eHALOPH team for permission to publish the species-level files. Apart
+from the classes of these unnamed rows, the public files quote only 21 eHALOPH values with their species
+(`docs/README_repro.md`, "Source data").
+
+## Checking the files
+
+`MANIFEST.json` lists the SHA-256 checksum of every file in this repository except `README.md`, `LICENSE`,
+`CITATION.cff`, `.gitignore`, `.gitattributes` and `MANIFEST.json` itself. The repository's `.gitattributes`
+turns off line-ending conversion, so a clone on any operating system gives the same bytes and the checksums
+match.
+
+## How to cite
+
+Cite this repository as given in `CITATION.cff` (on GitHub: "Cite this repository"); once the Zenodo
+release exists, cite the DOI shown on its Zenodo record. Please also cite the source data, that is, TRY as
+described in `docs/README_repro.md`, "Source data", and eHALOPH as J. Santos, M. Al-Azzawi, J. Aronson and
+T. J. Flowers (2016), Plant and Cell Physiology 57(1): e10, doi: 10.1093/pcp/pcv155, with
+https://ehaloph.uc.pt.
+
+## Licence
+
+The code, that is, the Python package, scripts, tests, configuration and shell script (`src/`, `scripts/`,
+`tests/`, `configs/`, `run_revision5.sh`, `pyproject.toml` and the two requirements files), is released
+under the MIT License (`LICENSE`); the words "associated documentation files" in `LICENSE` do not extend it
+to the documentation, results or supplement. The documentation, result tables, figures, logs and the
+supplementary material are released under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The source data are not part of this repository
+and keep their own terms (`docs/README_repro.md`, "Source data"). Values and classes derived from eHALOPH,
+that is, the 21 eHALOPH values quoted with their species (`label_checks.json`, Supplementary Table S1,
+`results/logs/rev5_label_checks.log` and `docs/RULES.md`) and the classes in the fold-level results, are not
+covered by these licences.

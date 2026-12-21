@@ -1,0 +1,314 @@
+{
+  "variant": "mM_only",
+  "tag": "mM_only",
+  "tau_rho": 0.5,
+  "ablate": [],
+  "inner_cv": true,
+  "inner_classifiers": [
+    "logreg"
+  ],
+  "max_plausible_mM": 5400,
+  "max_plausible_native": {
+    "dS/m": 250
+  },
+  "thresholds": [
+    200,
+    500
+  ],
+  "units": [
+    "mM"
+  ],
+  "exclude_synonym": false,
+  "n_species": 268,
+  "n_genera": 165,
+  "n_families": 56,
+  "n_synonym_matched": 32,
+  "classes": {
+    "1": 54,
+    "2": 141,
+    "3": 73
+  },
+  "m": 4,
+  "groups": [
+    [
+      "plant_height",
+      "seed_mass"
+    ],
+    [
+      "leaf_area"
+    ],
+    [
+      "lma"
+    ],
+    [
+      "leaf_n"
+    ]
+  ],
+  "observed_fraction": {
+    "plant_height": 0.784,
+    "stem_density": 0.22,
+    "leaf_area": 0.437,
+    "lma": 0.444,
+    "leaf_n": 0.388,
+    "seed_mass": 0.828
+  },
+  "stability_universe": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+  ],
+  "similarity_C": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5617554012
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.7328673961,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.7328673961,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.5617554012,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "stability": {
+    "1": {
+      "maximin": {
+        "n_sets": 15,
+        "nogueira_d6": 0.28,
+        "nogueira_d5": 0.25,
+        "sechidis_d5": 0.5526,
+        "nogueira_groups": 0.8222
+      },
+      "midpoint": {
+        "n_sets": 15,
+        "nogueira_d6": 0.36,
+        "nogueira_d5": 0.3333,
+        "sechidis_d5": 0.6904,
+        "nogueira_groups": 1.0
+      },
+      "minimax": {
+        "n_sets": 15,
+        "nogueira_d6": 0.36,
+        "nogueira_d5": 0.3333,
+        "sechidis_d5": 0.6904,
+        "nogueira_groups": 1.0
+      },
+      "mrmr": {
+        "n_sets": 15,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "mrmr_g": {
+        "n_sets": 15,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      }
+    },
+    "2": {
+      "maximin": {
+        "n_sets": 15,
+        "nogueira_d6": 0.4286,
+        "nogueira_d5": 0.3651,
+        "sechidis_d5": 0.5257,
+        "nogueira_groups": 0.7608
+      },
+      "midpoint": {
+        "n_sets": 15,
+        "nogueira_d6": 0.55,
+        "nogueira_d5": 0.5,
+        "sechidis_d5": 0.7017,
+        "nogueira_groups": 0.9333
+      },
+      "minimax": {
+        "n_sets": 15,
+        "nogueira_d6": 0.5143,
+        "nogueira_d5": 0.4603,
+        "sechidis_d5": 0.6266,
+        "nogueira_groups": 0.8756
+      },
+      "mrmr": {
+        "n_sets": 15,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "mrmr_g": {
+        "n_sets": 15,
+        "nogueira_d6": 0.5143,
+        "nogueira_d5": 0.4603,
+        "sechidis_d5": 0.5794,
+        "nogueira_groups": 0.6571
+      }
+    },
+    "3": {
+      "maximin": {
+        "n_sets": 15,
+        "nogueira_d6": 0.3079,
+        "nogueira_d5": 0.1349,
+        "sechidis_d5": 0.2818,
+        "nogueira_groups": 0.3668
+      },
+      "midpoint": {
+        "n_sets": 15,
+        "nogueira_d6": 0.3968,
+        "nogueira_d5": 0.246,
+        "sechidis_d5": 0.3665,
+        "nogueira_groups": 0.5238
+      },
+      "minimax": {
+        "n_sets": 15,
+        "nogueira_d6": 0.3778,
+        "nogueira_d5": 0.2222,
+        "sechidis_d5": 0.3413,
+        "nogueira_groups": 0.4898
+      },
+      "mrmr": {
+        "n_sets": 15,
+        "nogueira_d6": 0.9111,
+        "nogueira_d5": 0.8889,
+        "sechidis_d5": 0.8823,
+        "nogueira_groups": 0.8222
+      },
+      "mrmr_g": {
+        "n_sets": 15,
+        "nogueira_d6": 0.2889,
+        "nogueira_d5": 0.1111,
+        "sechidis_d5": 0.3227,
+        "nogueira_groups": 0.2889
+      }
+    },
+    "4": {
+      "maximin": {
+        "n_sets": 10,
+        "nogueira_d6": 0.4833,
+        "nogueira_d5": 0.1389,
+        "sechidis_d5": 0.3356,
+        "nogueira_groups": 0.0643
+      },
+      "midpoint": {
+        "n_sets": 10,
+        "nogueira_d6": 0.4833,
+        "nogueira_d5": 0.1389,
+        "sechidis_d5": 0.253,
+        "nogueira_groups": 0.1592
+      },
+      "minimax": {
+        "n_sets": 10,
+        "nogueira_d6": 0.45,
+        "nogueira_d5": 0.0833,
+        "sechidis_d5": 0.1941,
+        "nogueira_groups": -0.001
+      },
+      "mrmr": {
+        "n_sets": 10,
+        "nogueira_d6": 0.85,
+        "nogueira_d5": 0.75,
+        "sechidis_d5": 0.7351,
+        "nogueira_groups": -0.0256
+      },
+      "mrmr_g": {
+        "n_sets": 10,
+        "nogueira_d6": 0.4833,
+        "nogueira_d5": 0.1389,
+        "sechidis_d5": 0.3356,
+        "nogueira_groups": 0.0643
+      }
+    },
+    "5": {
+      "maximin": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "midpoint": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "minimax": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "mrmr": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "mrmr_g": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      }
+    }
+  },
+  "m_train_counts": {
+    "3": 5,
+    "4": 9,
+    "5": 1
+  },
+  "folds_per_k": {
+    "1": 15,
+    "2": 15,
+    "3": 15,
+    "4": 10,
+    "5": 1
+  },
+  "repeats": 3,
+  "outer_splits": 5,
+  "minutes": 5.3
+}

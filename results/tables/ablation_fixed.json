@@ -1,0 +1,122 @@
+[
+ {
+  "k": 2,
+  "variant": "full",
+  "n_folds": 15,
+  "same_as_full": 15,
+  "regret_box_full": 0.004676,
+  "regret_test_full": 0.000482,
+  "BA_logreg": 0.3463,
+  "BA_rf": 0.3318,
+  "nogueira_d5": 0.3889,
+  "sechidis_d5": 0.3504
+ },
+ {
+  "k": 2,
+  "variant": "no_q",
+  "n_folds": 15,
+  "same_as_full": 10,
+  "regret_box_full": 0.005,
+  "regret_test_full": 0.000493,
+  "BA_logreg": 0.3391,
+  "BA_rf": 0.3402,
+  "nogueira_d5": 0.4048,
+  "sechidis_d5": 0.3673
+ },
+ {
+  "k": 2,
+  "variant": "no_r",
+  "n_folds": 15,
+  "same_as_full": 12,
+  "regret_box_full": 0.004856,
+  "regret_test_full": 0.000496,
+  "BA_logreg": 0.338,
+  "BA_rf": 0.3323,
+  "nogueira_d5": 0.3889,
+  "sechidis_d5": 0.3504
+ },
+ {
+  "k": 2,
+  "variant": "no_pi",
+  "n_folds": 15,
+  "same_as_full": 10,
+  "regret_box_full": 0.00594,
+  "regret_test_full": 0.000979,
+  "BA_logreg": 0.36,
+  "BA_rf": 0.318,
+  "nogueira_d5": 0.5714,
+  "sechidis_d5": 0.5444
+ },
+ {
+  "k": 2,
+  "variant": "no_rho",
+  "n_folds": 15,
+  "same_as_full": 12,
+  "regret_box_full": 0.004791,
+  "regret_test_full": 0.000425,
+  "BA_logreg": 0.3408,
+  "BA_rf": 0.3354,
+  "nogueira_d5": 0.381,
+  "sechidis_d5": 0.342
+ },
+ {
+  "k": 3,
+  "variant": "full",
+  "n_folds": 15,
+  "same_as_full": 15,
+  "regret_box_full": 0.003876,
+  "regret_test_full": 0.000451,
+  "BA_logreg": 0.3455,
+  "BA_rf": 0.3485,
+  "nogueira_d5": 0.3413,
+  "sechidis_d5": 0.2998
+ },
+ {
+  "k": 3,
+  "variant": "no_q",
+  "n_folds": 15,
+  "same_as_full": 14,
+  "regret_box_full": 0.00392,
+  "regret_test_full": 0.000481,
+  "BA_logreg": 0.3447,
+  "BA_rf": 0.3502,
+  "nogueira_d5": 0.3333,
+  "sechidis_d5": 0.2913
+ },
+ {
+  "k": 3,
+  "variant": "no_r",
+  "n_folds": 15,
+  "same_as_full": 11,
+  "regret_box_full": 0.004209,
+  "regret_test_full": 0.000473,
+  "BA_logreg": 0.3467,
+  "BA_rf": 0.3473,
+  "nogueira_d5": 0.3333,
+  "sechidis_d5": 0.2913
+ },
+ {
+  "k": 3,
+  "variant": "no_pi",
+  "n_folds": 15,
+  "same_as_full": 12,
+  "regret_box_full": 0.004117,
+  "regret_test_full": 0.00055,
+  "BA_logreg": 0.3452,
+  "BA_rf": 0.3377,
+  "nogueira_d5": 0.4048,
+  "sechidis_d5": 0.3673
+ },
+ {
+  "k": 3,
+  "variant": "no_rho",
+  "n_folds": 15,
+  "same_as_full": 13,
+  "regret_box_full": 0.003953,
+  "regret_test_full": 0.000492,
+  "BA_logreg": 0.3421,
+  "BA_rf": 0.3535,
+  "nogueira_d5": 0.3333,
+  "sechidis_d5": 0.2913
+ }
+]

@@ -1,0 +1,55 @@
+# Main experiment configuration. Equation and section numbers refer to the manuscript.
+seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  results: results
+
+data:
+  try_file: data/raw/Try202612413937480_Dataset.zip  # TRY File Archive No. 81, DOI 10.17871/TRY.81 (read without unzipping)
+  try_ssd: observed                                   # observed | combined (for the sensitivity analysis)
+  ehaloph_file: data/raw/plant-data_2026-12-04.csv    # eHALOPH v7 export, https://ehaloph.uc.pt (tab-separated)
+  ehaloph_mode: range           # strict | range | point -- rule for [L_i,U_i] (ehaloph_loader.load_ehaloph)
+  ehaloph_units: [mM, dS/m, PSU, g/kg, mg/L, '%']   # [mM] only -- sensitivity analysis
+  max_plausible_mM: 5400        # practical filter: molarity of a saturated NaCl solution ~317 g/L = 5.4 mol/L
+                                # (360 g/kg water -- a molality of 6.16 mol/kg, not a molarity; ehaloph_loader.load_ehaloph);
+                                # 2000 -- sensitivity variant only (06_experiments.py --variant cap2000)
+  max_plausible_native: {dS/m: 250}   # physical limit for EC: saturated NaCl solution ~250 dS/m (25 C); revision of 5 December 2026
+  dataset: data/processed/dataset.csv                 # read only by scripts/_common.load_dataset (not called)
+  traits: [plant_height, stem_density, leaf_area, lma, leaf_n, seed_mass]   # p <= 6
+  block_column: genus                                 # gamma_i: taxonomic block
+  label_column: label
+
+labels:                      # eq. (1); species with a single admissible class (Section 2.1)
+  thresholds: [200, 500]     # mM NaCl equiv.; tau_1 < ... < tau_{C-1}; fixed IN ADVANCE from published sources
+                             # 200 mM -- halophyte threshold (Flowers & Colmer, 2008); 500 -- seawater level
+  endpoint: "eHALOPH: Maximum salinity tolerated/tested"
+  unit: mM NaCl equivalent   # dS/m x10, g/kg and PSU x17.1, mg/L x0.0171, % (w/v) x171 (ehaloph_loader.UNIT_TO_MM)
+
+selection:
+  q_min: 0.3                 # minimum observed fraction q_j (fixed in advance; RULES.md, rule 8)
+  log_transform: true
+  skew_threshold: 1.0
+  tau_rho: 0.5               # grouping, complete linkage: all pairs in a group have Spearman |rho| >= tau_rho (cut 1 - tau_rho)
+  cluster_cut: 0.5           # old name (ignored when tau_rho is given)
+  grouping_corr: pairwise    # pairwise: Spearman on pairwise-observed values; imputed: on median-imputed data (old)
+  min_pairs: 20              # minimum number of common observations for pairwise rho
+  n_bins: 4                  # discretization for the normalized mutual-information relevance r_j
+  B_baseline: 100            # number B of baseline resamples (baseline selection frequency pi_g(k))
+  k_values: [1, 2, 3, 4]     # not read: candidate k is 1..m_tr of each outer training part (RULES.md, rule 20)
+  delta_acc: 0.02            # allowed drop in accuracy for the inner-CV choice of k* (pre-specified)
+
+scenarios:                   # eqs. (2)-(3)
+  n_resamples: 30
+  imputers: [median, knn, iterative]
+  extra_mask: [0.0, 0.1, 0.2]   # extra masking fractions; in the main analysis B_s = 30 x 3 x 3 = 270 scenarios
+  eta: 0.0                      # extra margin
+
+evaluation:                  # Section 4
+  outer_splits: 5
+  inner_splits: 3
+  classifiers: [logreg, rf]
+  stability_repeats: 30      # not read: stability is computed over the outer training parts (RULES.md, rule 23)
+  methods: [all, minimax, maximin, midpoint, mrmr, random]   # not read: 06_experiments.py runs these and mrmr_g

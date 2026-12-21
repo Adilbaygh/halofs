@@ -1,0 +1,238 @@
+{
+  "variant": "main",
+  "tag": "tau0.2",
+  "tau_rho": 0.2,
+  "ablate": [],
+  "inner_cv": false,
+  "inner_classifiers": [
+    "logreg"
+  ],
+  "max_plausible_mM": 5400,
+  "max_plausible_native": {
+    "dS/m": 250
+  },
+  "thresholds": [
+    200,
+    500
+  ],
+  "units": [
+    "mM",
+    "dS/m",
+    "PSU",
+    "g/kg",
+    "mg/L",
+    "%"
+  ],
+  "exclude_synonym": false,
+  "n_species": 352,
+  "n_genera": 210,
+  "n_families": 61,
+  "n_synonym_matched": 38,
+  "classes": {
+    "1": 109,
+    "2": 135,
+    "3": 108
+  },
+  "m": 2,
+  "groups": [
+    [
+      "plant_height",
+      "leaf_area",
+      "seed_mass"
+    ],
+    [
+      "lma",
+      "leaf_n"
+    ]
+  ],
+  "observed_fraction": {
+    "plant_height": 0.713,
+    "stem_density": 0.17,
+    "leaf_area": 0.358,
+    "lma": 0.372,
+    "leaf_n": 0.307,
+    "seed_mass": 0.753
+  },
+  "stability_universe": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+  ],
+  "similarity_C": [
+    [
+      1.0,
+      0.3056588421,
+      0.3076489705,
+      0.3884265077,
+      0.0,
+      0.5926732719
+    ],
+    [
+      0.3056588421,
+      1.0,
+      0.3684017595,
+      0.5861003861,
+      0.2670970566,
+      0.3001850139
+    ],
+    [
+      0.3076489705,
+      0.3684017595,
+      1.0,
+      0.318447802,
+      0.0,
+      0.2217959859
+    ],
+    [
+      0.3884265077,
+      0.5861003861,
+      0.318447802,
+      1.0,
+      0.4680512091,
+      0.2176544184
+    ],
+    [
+      0.0,
+      0.2670970566,
+      0.0,
+      0.4680512091,
+      1.0,
+      0.0
+    ],
+    [
+      0.5926732719,
+      0.3001850139,
+      0.2217959859,
+      0.2176544184,
+      0.0,
+      1.0
+    ]
+  ],
+  "stability": {
+    "1": {
+      "maximin": {
+        "n_sets": 10,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "midpoint": {
+        "n_sets": 10,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "minimax": {
+        "n_sets": 10,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "mrmr": {
+        "n_sets": 10,
+        "nogueira_d6": 0.28,
+        "nogueira_d5": 0.25,
+        "sechidis_d5": 0.1455,
+        "nogueira_groups": 0.0667
+      },
+      "mrmr_g": {
+        "n_sets": 10,
+        "nogueira_d6": 0.28,
+        "nogueira_d5": 0.25,
+        "sechidis_d5": 0.1455,
+        "nogueira_groups": 0.0667
+      }
+    },
+    "2": {
+      "maximin": {
+        "n_sets": 10,
+        "nogueira_d6": 0.6167,
+        "nogueira_d5": 0.5741,
+        "sechidis_d5": 0.6089,
+        "nogueira_groups": -0.0526
+      },
+      "midpoint": {
+        "n_sets": 10,
+        "nogueira_d6": 0.6167,
+        "nogueira_d5": 0.5741,
+        "sechidis_d5": 0.6089,
+        "nogueira_groups": -0.0526
+      },
+      "minimax": {
+        "n_sets": 10,
+        "nogueira_d6": 0.6167,
+        "nogueira_d5": 0.5741,
+        "sechidis_d5": 0.6089,
+        "nogueira_groups": -0.0526
+      },
+      "mrmr": {
+        "n_sets": 10,
+        "nogueira_d6": 0.25,
+        "nogueira_d5": 0.1667,
+        "sechidis_d5": 0.4733,
+        "nogueira_groups": NaN
+      },
+      "mrmr_g": {
+        "n_sets": 10,
+        "nogueira_d6": 0.6167,
+        "nogueira_d5": 0.5741,
+        "sechidis_d5": 0.6089,
+        "nogueira_groups": -0.0526
+      }
+    },
+    "3": {
+      "maximin": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "midpoint": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "minimax": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "mrmr": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      },
+      "mrmr_g": {
+        "n_sets": 1,
+        "nogueira_d6": null,
+        "nogueira_d5": null,
+        "sechidis_d5": null,
+        "nogueira_groups": null
+      }
+    }
+  },
+  "m_train_counts": {
+    "2": 9,
+    "3": 1
+  },
+  "folds_per_k": {
+    "1": 10,
+    "2": 10,
+    "3": 1
+  },
+  "repeats": 2,
+  "outer_splits": 5,
+  "minutes": 1.9
+}

@@ -1,0 +1,43 @@
+[main] data:
+  matched 655 (via synonym: 69), labelled 352, classes {1: 109, 2: 135, 3: 108}
+{"variant": "main", "tag": "main", "tau_rho": 0.5, "ablate": [], "inner_cv": true, "inner_classifiers": ["logreg", "rf"], "max_plausible_mM": 5400, "max_plausible_native": {"dS/m": 250}, "thresholds": [200, 500], "units": ["mM", "dS/m", "PSU", "g/kg", "mg/L", "%"], "exclude_synonym": false, "n_species": 352, "n_genera": 210, "n_families": 61, "n_synonym_matched": 38, "classes": {"1": 109, "2": 135, "3": 108}, "m": 4, "groups": [["plant_height", "seed_mass"], ["leaf_area"], ["lma"], ["leaf_n"]], "observed_fraction": {"plant_height": 0.713, "stem_density": 0.17, "leaf_area": 0.358, "lma": 0.372, "leaf_n": 0.307, "seed_mass": 0.753}, "stability_universe": ["plant_height", "leaf_area", "lma", "leaf_n", "seed_mass"], "stability": {"1": {"maximin": {"n_sets": 15, "nogueira_d6": 1.0, "nogueira_d5": 1.0, "sechidis_d5": 1.0, "nogueira_groups": 1.0}, "midpoint": {"n_sets": 15, "nogueira_d6": 1.0, "nogueira_d5": 1.0, "sechidis_d5": 1.0, "nogueira_groups": 1.0}, "minimax": {"n_sets": 15, "nogueira_d6": 1.0, "nogueira_d5": 1.0, "sechidis_d5": 1.0, "nogueira_groups": 1.0}, "mrmr": {"n_sets": 15, "nogueira_d6": 0.2343, "nogueira_d5": 0.2024, "sechidis_d5": 0.1521, "nogueira_groups": 0.1492}, "mrmr_g": {"n_sets": 15, "nogueira_d6": 0.2343, "nogueira_d5": 0.2024, "sechidis_d5": 0.1521, "nogueira_groups": 0.1492}}, "2": {"maximin": {"n_sets": 15, "nogueira_d6": 0.4929, "nogueira_d5": 0.4365, "sechidis_d5": 0.401, "nogueira_groups": 0.3238}, "midpoint": {"n_sets": 15, "nogueira_d6": 0.6143, "nogueira_d5": 0.5714, "sechidis_d5": 0.5444, "nogueira_groups": 0.5519}, "minimax": {"n_sets": 15, "nogueira_d6": 0.45, "nogueira_d5": 0.3889, "sechidis_d5": 0.3504, "nogueira_groups": 0.3326}, "mrmr": {"n_sets": 15, "nogueira_d6": 0.2286, "nogueira_d5": 0.1429, "sechidis_d5": 0.3589, "nogueira_groups": 0.4857}, "mrmr_g": {"n_sets": 15, "nogueira_d6": 0.4286, "nogueira_d5": 0.3651, "sechidis_d5": 0.3901, "nogueira_groups": 0.3619}}, "3": {"maximin": {"n_sets": 15, "nogueira_d6": 0.5492, "nogueira_d5": 0.4365, "sechidis_d5": 0.401, "nogueira_groups": 0.0984}, "midpoint": {"n_sets": 15, "nogueira_d6": 0.6063, "nogueira_d5": 0.5079, "sechidis_d5": 0.4769, "nogueira_groups": 0.3304}, "minimax": {"n_sets": 15, "nogueira_d6": 0.473, "nogueira_d5": 0.3413, "sechidis_d5": 0.2998, "nogueira_groups": 0.0747}, "mrmr": {"n_sets": 15, "nogueira_d6": 0.1619, "nogueira_d5": -0.0476, "sechidis_d5": 0.0364, "nogueira_groups": 0.1198}, "mrmr_g": {"n_sets": 15, "nogueira_d6": 0.4349, "nogueira_d5": 0.2937, "sechidis_d5": 0.3192, "nogueira_groups": 0.0476}}, "4": {"maximin": {"n_sets": 10, "nogueira_d6": 0.85, "nogueira_d5": 0.75, "sechidis_d5": 0.7342, "nogueira_groups": -0.0256}, "midpoint": {"n_sets": 10, "nogueira_d6": 0.85, "nogueira_d5": 0.75, "sechidis_d5": 0.7342, "nogueira_groups": -0.0256}, "minimax": {"n_sets": 10, "nogueira_d6": 0.85, "nogueira_d5": 0.75, "sechidis_d5": 0.7342, "nogueira_groups": -0.0256}, "mrmr": {"n_sets": 10, "nogueira_d6": 0.4667, "nogueira_d5": 0.1111, "sechidis_d5": 0.0551, "nogueira_groups": 0.1239}, "mrmr_g": {"n_sets": 10, "nogueira_d6": 0.85, "nogueira_d5": 0.75, "sechidis_d5": 0.7342, "nogueira_groups": -0.0256}}}, "m_train_counts": {"3": 5, "4": 10}, "folds_per_k": {"1": 15, "2": 15, "3": 15, "4": 10}, "repeats": 3, "outer_splits": 5, "minutes": 13.2}
+                BA  regret  regret_test  n_groups
+k method                                         
+1 maximin   0.3544  0.0028       0.0002    1.0000
+  midpoint  0.3544  0.0028       0.0002    1.0000
+  minimax   0.3544  0.0028       0.0002    1.0000
+  mrmr      0.3505  0.0138       0.0159    1.0000
+  mrmr_g    0.3505  0.0138       0.0159    1.0000
+  random    0.3489     NaN          NaN       NaN
+2 maximin   0.3455  0.0071       0.0012    2.0000
+  midpoint  0.3393  0.0061       0.0009    2.0000
+  minimax   0.3463  0.0047       0.0005    2.0000
+  mrmr      0.3519  0.0081       0.0019    2.0000
+  mrmr_g    0.3467  0.0086       0.0033    2.0000
+  random    0.3459     NaN          NaN       NaN
+3 maximin   0.3426  0.0063       0.0012    3.0000
+  midpoint  0.3430  0.0050       0.0006    3.0000
+  minimax   0.3455  0.0039       0.0005    3.0000
+  mrmr      0.3379  0.0098       0.0028    2.7333
+  mrmr_g    0.3427  0.0070       0.0015    3.0000
+  random    0.3455     NaN          NaN       NaN
+4 maximin   0.3152  0.0000       0.0000    4.0000
+  midpoint  0.3152  0.0000       0.0000    4.0000
+  minimax   0.3152  0.0000       0.0000    4.0000
+  mrmr      0.3211  0.0100       0.0024    3.2000
+  mrmr_g    0.3152  0.0000       0.0000    4.0000
+  random    0.3175     NaN          NaN       NaN
+6 all       0.3375     NaN          NaN       NaN
+k* (common) across folds: {2: 8, 1: 5, 3: 1, 4: 1}
+  k_star_minimax_logreg: {1: 5, 2: 8, 3: 1, 4: 1}
+  k_star_minimax_rf: {1: 7, 2: 4, 3: 3, 4: 1}
+  k_star_maximin_logreg: {1: 4, 2: 8, 3: 3}
+  k_star_maximin_rf: {1: 7, 2: 5, 3: 2, 4: 1}
+  k_star_midpoint_logreg: {1: 6, 2: 5, 3: 4}
+  k_star_midpoint_rf: {1: 4, 2: 9, 3: 2}
+  k_star_mrmr_g_logreg: {1: 5, 2: 6, 3: 4}
+  k_star_mrmr_g_rf: {1: 7, 2: 2, 3: 5, 4: 1}
+  k_star_mrmr_logreg: {1: 7, 2: 4, 3: 2, 4: 2}
+  k_star_random_logreg: {1: 10, 2: 4, 4: 1}
+  k_star_mrmr_rf: {1: 8, 2: 3, 3: 2, 4: 2}
+  k_star_random_rf: {1: 14, 3: 1}

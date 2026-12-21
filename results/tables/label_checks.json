@@ -1,0 +1,364 @@
+{
+ "cap_mM": 5400,
+ "max_plausible_native": {
+  "dS/m": 250
+ },
+ "thresholds": [
+  200,
+  500
+ ],
+ "ehaloph_species": 1264,
+ "try_matched_any": 817,
+ "matched_with_value": 655,
+ "synonym_matched": 69,
+ "included": 352,
+ "included_synonym": 38,
+ "classes": {
+  "1": 109,
+  "2": 135,
+  "3": 108
+ },
+ "excluded": {
+  "n": 303,
+  "n_records": {
+   "2": 84,
+   "3": 81,
+   "4": 64,
+   "5": 39,
+   "6": 13,
+   "7": 12,
+   "8": 3,
+   "9": 3,
+   "10": 3,
+   "11": 1
+  },
+  "min_records": 2,
+  "class_sets": {
+   "{1,2}": 115,
+   "{1,2,3}": 97,
+   "{2,3}": 91
+  },
+  "median_U_over_L": 3.6,
+  "share_of_matched": 0.4626
+ },
+ "matched_all_values_excluded": [
+  "Allenrolfea patagonica",
+  "Eucalyptus bicolor",
+  "Sonneratia ovata"
+ ],
+ "records_excluded_all": 19,
+ "records_excluded_matched": 15,
+ "records_excluded_by_rule": {
+  "EC": 10,
+  "molar": 9
+ },
+ "records_excluded_list": [
+  {
+   "species": "Lycium humile",
+   "token": "290 dS/m",
+   "mM": 2900.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": false
+  },
+  {
+   "species": "Haloxylon persicum",
+   "token": "300 dS/m",
+   "mM": 3000.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Cyperus papyrus",
+   "token": "340.94 dS/m",
+   "mM": 3409.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": false
+  },
+  {
+   "species": "Allenrolfea patagonica",
+   "token": "373 dS/m",
+   "mM": 3730.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Suaeda glauca",
+   "token": "400 dS/m",
+   "mM": 4000.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Scaevola taccada",
+   "token": "400 dS/m",
+   "mM": 4000.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Paspalum vaginatum",
+   "token": "400 dS/m",
+   "mM": 4000.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Puccinellia maritima",
+   "token": "450 dS/m",
+   "mM": 4500.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Salicornia procumbens",
+   "token": "700 dS/m",
+   "mM": 7000.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Taraxacum mongolicum",
+   "token": "895 dS/m",
+   "mM": 8950.0,
+   "exclusion": "> 250 dS/m",
+   "in_matched": true
+  },
+  {
+   "species": "Oceana serrulata",
+   "token": "35.5 %",
+   "mM": 6075.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": false
+  },
+  {
+   "species": "Salicornia virginica",
+   "token": "386000 mg/L",
+   "mM": 6605.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": true
+  },
+  {
+   "species": "Triglochin maritima",
+   "token": "400 g/kg",
+   "mM": 6845.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": true
+  },
+  {
+   "species": "Kosteletzkya pentacarpos",
+   "token": "400 PSU",
+   "mM": 6845.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": true
+  },
+  {
+   "species": "Eucalyptus bicolor",
+   "token": "400 g/kg",
+   "mM": 6845.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": true
+  },
+  {
+   "species": "Crithmum maritimum",
+   "token": "800 g/kg",
+   "mM": 13689.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": true
+  },
+  {
+   "species": "Sonneratia ovata",
+   "token": "121 %",
+   "mM": 20705.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": true
+  },
+  {
+   "species": "Sonneratia x  hainanensis",
+   "token": "209 %",
+   "mM": 35763.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": false
+  },
+  {
+   "species": "Nitraria schoberi",
+   "token": "400 %",
+   "mM": 68446.0,
+   "exclusion": "> 5400 mM",
+   "in_matched": true
+  }
+ ],
+ "included_single_record": 256,
+ "included_near_threshold": 78,
+ "included_with_percent": 19,
+ "percent_records_in_analysis": 20,
+ "percent_over_10pct": [
+  {
+   "species": "Caragana halodendron",
+   "token": "25.8 %",
+   "mM": 4415.0
+  },
+  {
+   "species": "Zostera angustifolia",
+   "token": "12.8 %",
+   "mM": 2190.0
+  }
+ ],
+ "included_with_over_2000": 3,
+ "units": [
+  {
+   "unit": "mM",
+   "factor_to_mM": 1.0,
+   "records_all": 993,
+   "records_matched": 774,
+   "records_labelled": 208,
+   "excluded_all": 0,
+   "excluded_matched": 0
+  },
+  {
+   "unit": "dS/m",
+   "factor_to_mM": 10.0,
+   "records_all": 617,
+   "records_matched": 465,
+   "records_labelled": 150,
+   "excluded_all": 10,
+   "excluded_matched": 8
+  },
+  {
+   "unit": "g/kg",
+   "factor_to_mM": 17.1116,
+   "records_all": 108,
+   "records_matched": 80,
+   "records_labelled": 26,
+   "excluded_all": 3,
+   "excluded_matched": 3
+  },
+  {
+   "unit": "PSU",
+   "factor_to_mM": 17.1116,
+   "records_all": 209,
+   "records_matched": 142,
+   "records_labelled": 56,
+   "excluded_all": 1,
+   "excluded_matched": 1
+  },
+  {
+   "unit": "mg/L",
+   "factor_to_mM": 0.0171,
+   "records_all": 104,
+   "records_matched": 82,
+   "records_labelled": 31,
+   "excluded_all": 1,
+   "excluded_matched": 1
+  },
+  {
+   "unit": "%",
+   "factor_to_mM": 171.1157,
+   "records_all": 97,
+   "records_matched": 79,
+   "records_labelled": 20,
+   "excluded_all": 4,
+   "excluded_matched": 2
+  },
+  {
+   "unit": "(unparsed)",
+   "factor_to_mM": null,
+   "records_all": 0,
+   "records_matched": 0,
+   "records_labelled": 0,
+   "excluded_all": 0,
+   "excluded_matched": 0
+  }
+ ],
+ "alternatives": [
+  {
+   "rule": "main (200/500 mM, all units, synonyms)",
+   "n_labelled": 352,
+   "classes": "109/135/108",
+   "n_common_with_main": 352,
+   "label_changed_in_common": 0,
+   "main_only": 0,
+   "alt_only": 0
+  },
+  {
+   "rule": "thresholds 180/450 mM (-10%)",
+   "n_labelled": 356,
+   "classes": "98/141/117",
+   "n_common_with_main": 344,
+   "label_changed_in_common": 9,
+   "main_only": 8,
+   "alt_only": 12
+  },
+  {
+   "rule": "thresholds 220/550 mM (+10%)",
+   "n_labelled": 363,
+   "classes": "150/135/78",
+   "n_common_with_main": 323,
+   "label_changed_in_common": 31,
+   "main_only": 29,
+   "alt_only": 40
+  },
+  {
+   "rule": "no percent records",
+   "n_labelled": 355,
+   "classes": "110/143/102",
+   "n_common_with_main": 340,
+   "label_changed_in_common": 0,
+   "main_only": 12,
+   "alt_only": 15
+  },
+  {
+   "rule": "no synonym matches",
+   "n_labelled": 314,
+   "classes": "103/124/87",
+   "n_common_with_main": 314,
+   "label_changed_in_common": 0,
+   "main_only": 38,
+   "alt_only": 0
+  },
+  {
+   "rule": "mM records only",
+   "n_labelled": 268,
+   "classes": "54/141/73",
+   "n_common_with_main": 166,
+   "label_changed_in_common": 0,
+   "main_only": 186,
+   "alt_only": 102
+  },
+  {
+   "rule": "cap 2000 mM",
+   "n_labelled": 350,
+   "classes": "109/136/105",
+   "n_common_with_main": 349,
+   "label_changed_in_common": 0,
+   "main_only": 3,
+   "alt_only": 1
+  },
+  {
+   "rule": "no EC limit (5400 mM only)",
+   "n_labelled": 352,
+   "classes": "108/135/109",
+   "n_common_with_main": 351,
+   "label_changed_in_common": 0,
+   "main_only": 1,
+   "alt_only": 1
+  },
+  {
+   "rule": "earlier rule: 6100 mM, no EC limit",
+   "n_labelled": 352,
+   "classes": "108/135/109",
+   "n_common_with_main": 351,
+   "label_changed_in_common": 0,
+   "main_only": 1,
+   "alt_only": 1
+  },
+  {
+   "rule": "no plausibility filter",
+   "n_labelled": 353,
+   "classes": "107/135/111",
+   "n_common_with_main": 350,
+   "label_changed_in_common": 0,
+   "main_only": 2,
+   "alt_only": 3
+  }
+ ]
+}

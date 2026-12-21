@@ -1,0 +1,146 @@
+{
+  "1": {
+    "groups": [
+      [
+        "plant_height",
+        "seed_mass"
+      ],
+      [
+        "leaf_area"
+      ],
+      [
+        "lma"
+      ],
+      [
+        "leaf_n"
+      ]
+    ],
+    "reps": [
+      "plant_height",
+      "leaf_area",
+      "lma",
+      "leaf_n"
+    ],
+    "pi": [
+      0.72,
+      0.1,
+      0.03,
+      0.15
+    ],
+    "S_star": [
+      "plant_height"
+    ],
+    "S_maximin": [
+      "plant_height"
+    ],
+    "S_midpoint": [
+      "plant_height"
+    ],
+    "R_star": 0.00095,
+    "Gamma": -0.00095,
+    "two_eps": 0.01611,
+    "F_mid_best": 0.00834,
+    "F_L_Sstar": 0.00028,
+    "F_U_Sstar": 0.01639,
+    "n_scenarios": 270
+  },
+  "2": {
+    "groups": [
+      [
+        "plant_height",
+        "seed_mass"
+      ],
+      [
+        "leaf_area"
+      ],
+      [
+        "lma"
+      ],
+      [
+        "leaf_n"
+      ]
+    ],
+    "reps": [
+      "plant_height",
+      "leaf_area",
+      "lma",
+      "leaf_n"
+    ],
+    "pi": [
+      0.88,
+      0.38,
+      0.21,
+      0.53
+    ],
+    "S_star": [
+      "plant_height",
+      "leaf_n"
+    ],
+    "S_maximin": [
+      "plant_height",
+      "leaf_n"
+    ],
+    "S_midpoint": [
+      "plant_height",
+      "leaf_area"
+    ],
+    "R_star": 0.00288,
+    "Gamma": -0.00288,
+    "two_eps": 0.01969,
+    "F_mid_best": 0.01019,
+    "F_L_Sstar": 0.0004,
+    "F_U_Sstar": 0.02004,
+    "n_scenarios": 270
+  },
+  "3": {
+    "groups": [
+      [
+        "plant_height",
+        "seed_mass"
+      ],
+      [
+        "leaf_area"
+      ],
+      [
+        "lma"
+      ],
+      [
+        "leaf_n"
+      ]
+    ],
+    "reps": [
+      "plant_height",
+      "leaf_area",
+      "lma",
+      "leaf_n"
+    ],
+    "pi": [
+      0.95,
+      0.65,
+      0.56,
+      0.84
+    ],
+    "S_star": [
+      "plant_height",
+      "leaf_area",
+      "leaf_n"
+    ],
+    "S_maximin": [
+      "plant_height",
+      "leaf_area",
+      "lma"
+    ],
+    "S_midpoint": [
+      "plant_height",
+      "leaf_area",
+      "lma"
+    ],
+    "R_star": 0.00419,
+    "Gamma": -0.00419,
+    "two_eps": 0.02126,
+    "F_mid_best": 0.011,
+    "F_L_Sstar": 0.00053,
+    "F_U_Sstar": 0.02163,
+    "n_scenarios": 270
+  }
+}

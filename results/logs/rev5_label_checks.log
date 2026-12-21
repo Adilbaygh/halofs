@@ -1,0 +1,91 @@
+      unit  factor_to_mM  records_all  records_matched  records_labelled  excluded_all  excluded_matched
+        mM        1.0000          993              774               208             0                 0
+      dS/m       10.0000          617              465               150            10                 8
+      g/kg       17.1116          108               80                26             3                 3
+       PSU       17.1116          209              142                56             1                 1
+      mg/L        0.0171          104               82                31             1                 1
+         %      171.1157           97               79                20             4                 2
+(unparsed)           NaN            0                0                 0             0                 0
+                                  rule  n_labelled     classes  n_common_with_main  label_changed_in_common  main_only  alt_only
+main (200/500 mM, all units, synonyms)         352 109/135/108                 352                        0          0         0
+          thresholds 180/450 mM (-10%)         356  98/141/117                 344                        9          8        12
+          thresholds 220/550 mM (+10%)         363  150/135/78                 323                       31         29        40
+                    no percent records         355 110/143/102                 340                        0         12        15
+                    no synonym matches         314  103/124/87                 314                        0         38         0
+                       mM records only         268   54/141/73                 166                        0        186       102
+                           cap 2000 mM         350 109/136/105                 349                        0          3         1
+            no EC limit (5400 mM only)         352 108/135/109                 351                        0          1         1
+    earlier rule: 6100 mM, no EC limit         352 108/135/109                 351                        0          1         1
+                no plausibility filter         353 107/135/111                 350                        0          2         3
+{
+ "cap_mM": 5400,
+ "max_plausible_native": {
+  "dS/m": 250
+ },
+ "thresholds": [
+  200,
+  500
+ ],
+ "ehaloph_species": 1264,
+ "try_matched_any": 817,
+ "matched_with_value": 655,
+ "synonym_matched": 69,
+ "included": 352,
+ "included_synonym": 38,
+ "classes": {
+  "1": 109,
+  "2": 135,
+  "3": 108
+ },
+ "excluded": {
+  "n": 303,
+  "n_records": {
+   "2": 84,
+   "3": 81,
+   "4": 64,
+   "5": 39,
+   "6": 13,
+   "7": 12,
+   "8": 3,
+   "9": 3,
+   "10": 3,
+   "11": 1
+  },
+  "min_records": 2,
+  "class_sets": {
+   "{1,2}": 115,
+   "{1,2,3}": 97,
+   "{2,3}": 91
+  },
+  "median_U_over_L": 3.6,
+  "share_of_matched": 0.4626
+ },
+ "matched_all_values_excluded": [
+  "Allenrolfea patagonica",
+  "Eucalyptus bicolor",
+  "Sonneratia ovata"
+ ],
+ "records_excluded_all": 19,
+ "records_excluded_matched": 15,
+ "records_excluded_by_rule": {
+  "EC": 10,
+  "molar": 9
+ },
+ "included_single_record": 256,
+ "included_near_threshold": 78,
+ "included_with_percent": 19,
+ "percent_records_in_analysis": 20,
+ "percent_over_10pct": [
+  {
+   "species": "Caragana halodendron",
+   "token": "25.8 %",
+   "mM": 4415.0
+  },
+  {
+   "species": "Zostera angustifolia",
+   "token": "12.8 %",
+   "mM": 2190.0
+  }
+ ],
+ "included_with_over_2000": 3
+}

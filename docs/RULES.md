@@ -1,0 +1,152 @@
+# Computational rules and definitions (halofs, revision of 5 December 2026)
+
+This file lists every rule that the manuscript summarises in one line. Module names refer to
+`src/halofs/`; script names to `scripts/`.
+
+## 1. Data and labels
+
+1. **Unit of observation**: a species under its accepted eHALOPH name. Rows of TRY File Archive No. 81 at
+   species and at variety or subspecies level (genus rows are dropped) are reduced to a normalised binomial
+   (genus + epithet; authors and infraspecific parts removed), and rows with the same binomial are combined
+   trait by trait, each trait taking the first non-missing value in file order. The binomial is matched
+   first to the accepted eHALOPH name, then to the eHALOPH synonym list. If several binomials map to one
+   eHALOPH species, one is kept: the accepted-name match if there is one, otherwise one of the synonym
+   matches (Suaeda nigra keeps Suaeda suffrutescens); the values of the other binomials are not used
+   (`data/taxonomy.py: merge_sources`). Of the 352 species of the main analysis, 3 have TRY values only
+   from variety or subspecies rows (Chenopodium baccatum, Limonium delicatulum, Ludwigia adscendens);
+   4 matched species combine a species row with an infraspecific row, none of them in the main analysis
+   (one of them enters `thr_hi` and one `thr_lo`). The match type (`name`/`synonym`) is
+   stored for every species in `species_table.csv`.
+2. **Salinity values**: field "Maximum salinity tolerated/tested"; every token `value unit` is parsed.
+   Conversion to mM NaCl equivalents (`data/ehaloph_loader.py: UNIT_TO_MM`): mM ×1; dS/m ×10;
+   PSU ×1000/58.44; g/kg ×1000/58.44 (taken as g/L); mg/L ×1/58.44; % ×10000/58.44 (taken as w/v,
+   1 % = 10 g/L). These conversions are approximate; their effect is checked in `14_label_checks.py`.
+3. **Plausibility filter** (practical rule; revised on 2026-12-05 after the internal review): a value is
+   excluded if no NaCl solution can reach it, i.e. (a) its converted concentration is above 5400 mM, the
+   molar concentration of a saturated NaCl solution (about 26.4 % w/w, density about 1.20 g/mL, i.e. about
+   317 g/L or 5.4 mol/L at 25 °C; the often quoted solubility of about 360 g per kg of water is a molality,
+   6.16 mol/kg water, not a molarity), or (b) it is an EC above 250 dS/m, about the conductivity of saturated
+   NaCl brine at 25 °C (`configs/default.yaml: max_plausible_native`). Part (b) is needed because c = 10·EC
+   holds only for dilute solutions and maps saturated brine to about 2500 mM, so the molar limit alone kept
+   EC values of 290-450 dS/m. No EC value in the export lies between 203 and 290 dS/m, so any EC limit in
+   that range gives the same data. The filter removes 19 values in the whole export (10 by the EC limit,
+   9 by the molar limit), 15 of them for species matched to TRY; Allenrolfea patagonica, Eucalyptus bicolor
+   and Sonneratia ovata lose all their values. Compared with the molar limit alone (which gives the same
+   labels as the earlier 6100 mM rule), the EC limit removes Allenrolfea patagonica (single record
+   373 dS/m, class 3) and labels one more matched species (after its EC record above 250 dS/m is
+   removed); no other label changes (`label_checks.xlsx`, sheet `alternative_rules`).
+4. **Species interval**: `[L_i, U_i] = [min, max]` of the species' retained values (`ehaloph_mode: range`).
+5. **Classes**: thresholds 200 and 500 mM; `Y_i` = classes that intersect `[L_i, U_i]`; species with
+   `|Y_i| = 1` form the analysis set (352 of the 655 matched species with a retained value; the 303 others
+   all have at least two records spanning a threshold). Conclusions refer to this selected subset.
+
+## 2. Cross-validation and leakage control
+
+6. Outer CV: `StratifiedGroupKFold` with genus as the group, 5 folds, 3 repeats (`random_state` 42, 43, 44).
+   Inner CV: 3 folds of the same kind inside each outer training part (`random_state` = fold seed).
+   All preprocessing, grouping, representatives, `pi`, intervals, `k` selection and classifier fitting use
+   only the training part. Outer test labels are used only for the final evaluation (BA, held-out regret).
+7. Fold seed `s = 42 + 100*rep + fold`; `pi` bootstrap uses `s`, scenario bootstrap `s+1`, held-out
+   scenarios `s+7`, random baseline subsets `default_rng(s)` (outer) and `default_rng(s+12345)` (inner).
+   Fold and inner-split membership is stored in `results/tables/exp_<tag>_splits.json`. Row numbers index
+   the data set of that run (for `main`, `ssd_combined`, `no_syn` (the 314 name-matched species, rows 0-313)
+   and the `tau` sweep they equal `row` in `species_table.csv`; `mM_only`, `cap2000`, `thr_lo`, `thr_hi` and
+   `no_pct` number a different species set), so `test_species` and the `species` column of
+   `exp_<tag>_predictions.csv` give the eHALOPH name of every row in a rerun (the public version of the package
+   leaves both out; see `README_repro.md`, "Source data"). `y_true` and `y_pred` are 0-based class
+   codes for the thresholds of that run (`thresholds` in `exp_<tag>_meta.json`): 0 = below the first
+   threshold, 1 = between the thresholds, 2 = at or above the second (class label = code + 1); for the main
+   analysis 0 = below 200 mM, 1 = 200 to 500 mM, 2 = 500 mM and above, for `thr_lo` the thresholds are
+   180/450 mM and for `thr_hi` 220/550 mM.
+
+## 3. Selection pipeline (`pipeline.py`)
+
+8. **Candidates**: traits observed in at least `q_min = 0.3` of the training species. In the main data
+   stem specific density (17 % observed) never passes; leaf N (31 %) fails in some folds.
+9. **Log transform**: a trait whose observed training values are all positive and have
+   |skewness| > 1 (`scipy.stats.skew`) is log-transformed; the same mask is applied to test data.
+10. **Grouping**: pairwise-complete Spearman |rho| (pairs with < 20 common observations, or a constant
+    trait, get rho = 0); complete linkage with cut `1 - tau_rho`, `tau_rho = 0.5`.
+11. **Relevance** `r_j = I(X_j;Y)/H(Y)`: for the representatives (rule 12), `pi_g` (rule 13) and mRMR
+    (rule 17) the trait is median-imputed, and in each scenario of rules 14 and 21 it is imputed by that
+    scenario's imputer; in both cases it is discretised at quantile edges (4 bins) computed from the observed
+    values of the same sample; repeated quantile edges are merged (`np.unique`), which
+    can leave fewer bins; a constant or unobserved column gets `r = 0`. `H(Y) = 0` raises an error; block
+    bootstrap samples are redrawn (up to 100 times) until all classes are present.
+12. **Representative** of a group: `argmax q_j r_j`; ties go to the lowest column index.
+13. **`pi_g(k)`**: fraction of `B = 100` genus-block bootstrap samples in which group `g` is among the
+    top-`k` groups by `q r` of their representatives (stable sort: ties go to the lower group index).
+    It depends on `k` and is recomputed, together with all coefficients and `L`, `U`, for every `k`;
+    scores at different `k` are therefore not on a common scale.
+14. **Scenarios**: 30 block-bootstrap samples × imputers {median, KNN (5 neighbours), iterative
+    (`max_iter` 10)} × extra masking {0, 0.1, 0.2} = 270 matrices. `a_jg = q_g r_g pi_g |rho_{j,j_g}|`
+    with `q` of the representative (its observed fraction in the scenario's bootstrap sample after extra
+    masking), `r` of the representative (rule 11, on that sample imputed by the scenario's imputer) and
+    Spearman |rho| on the same imputed matrix (constant column → 0), all recomputed in every scenario;
+    clipped to [0, 1]. `L = min`, `U = max` over scenarios (`eta = 0`).
+15. **Optimisation**: exact enumeration of all `C(m,k)` subsets; `D(S,T)` by Theorem 1; `R(S) = max_T -D(S,T)`.
+    Minimax tie-break: smallest `R` (tolerance 1e-9), then larger midpoint score, then lexicographic order of
+    group indices. Maximin and midpoint: first maximiser in lexicographic order (`np.argmax`). All tied optima
+    are stored (`exp_<tag>_details.jsonl`, key `ties`) and their effect is analysed in `16_stability_ties.py`
+    (1000 draws, each taking one tied optimum per fold uniformly at random from `default_rng(2026)`, and, for
+    each of the 720 orderings of the six traits, the first tied subset when the groups are ordered by their
+    first trait in that ordering).
+16. **Certificate** `Gamma(S*) = min_{T != S*} D(S*,T)`. For `k = m` there is only one feasible subset,
+    `R = 0` and the competitor set is empty: `Gamma` is reported as `null` (convention `+inf`).
+    The certificate and the bound `R* <= 2 eps_bar` hold only for coefficient matrices inside the box.
+
+## 4. Baselines and classifiers
+
+17. **mRMR** (Peng et al., 2005, MID): median imputation and the discretisation of rule 11; greedy, first
+    the trait with maximal `I(X_j;Y)`, then maximal `I(X_j;Y) - mean_s I(X_j;X_s)`; ties → lowest index.
+    *Plain mRMR* chooses `k` traits among the candidates (two may fall into one group, so fewer than `k`
+    groups can be covered; its regret is still computed against the `k`-group competitors `T in F_k`).
+    *Group-constrained mRMR (mRMR-G)* runs the same criterion over the group representatives only and
+    therefore covers exactly `k` distinct groups.
+18. **Random**: 20 random `k`-trait subsets of the candidates; BA averaged. **All traits**: all 6 traits.
+19. **Classifiers**: log transform (rule 9) → median imputation → standardisation →
+    `LogisticRegression(class_weight="balanced", C=1, max_iter=2000)` (lbfgs, multinomial) or
+    `RandomForestClassifier(n_estimators=500, class_weight="balanced", random_state=s)`.
+20. **Choice of k** (manuscript Section 4): `BA_inner(k)` averaged over the 3 inner folds, with a lighter selector
+    (`B = 50`, 10 resamples, median + KNN, extra masking {0, 0.1, 0.2}: 60 scenarios);
+    `k* = min{k : BA_inner(k) >= max - 0.02}`, candidates `1..m_tr` with `m_tr` the number of groups of the
+    outer training part (an inner training part with fewer than `k` groups uses all of them). *Common budget*: the `k*` of minimax + logistic regression, applied to all methods.
+    *Own budget*: `k*` chosen separately for every method and classifier in the same inner folds.
+
+## 5. Evaluation
+
+21. **Held-out regret**: 20 block-bootstrap samples of the outer test part × 3 imputers (no extra masking),
+    training groups, representatives, `pi` and log mask kept; `reg_b(S) = max_{T in F_k} F_b(T) - F_b(S)`.
+    Box coverage of these matrices is stored per fold and `k`: the fraction of matrices fully inside `[L, U]`
+    (`cov_inside` in `exp_<tag>_folds.csv`) and the shares of entries below and above (`cov_below`, `cov_above`);
+    the share of entries inside, the "box coverage" of the paper, is `1 - cov_below - cov_above`. Test-part matrices are estimated from about 70 species, so the plug-in mutual
+    information is biased upwards relative to the training part (about 280 species).
+22. **Corrected resampled t-test** (Nadeau and Bengio, 2003; Bouckaert and Frank, 2004):
+    `t = mean(d) / sqrt((1/J + n_te/n_tr) var(d))`, `df = J - 1 = 14` for `J = 15` folds (`J = 10`,
+    `df = 9` at `k = 4`, which exists in 10 folds), `n_tr`, `n_te` the mean fold sizes. Error bars in Fig. 1 are plain standard errors across folds (descriptive only).
+23. **Stability** over the outer training parts in which `k <= m_tr` (all 15 for `k <= 3`; 10 for `k = 4` in
+    the main data, where the group-level index is degenerate: 9 of the 10 sets cover every full-data group, and it
+    is undefined when all sets do): Nogueira et al. (2018) over `d = 6` (all traits) or
+    `d = 5` (candidates in the full data); Sechidis et al. (2020) with similarity `C_ij = |rho_ij|` if
+    `|rho_ij| >= tau_rho` (the run's `tau_rho`: 0.5 in the main analysis, the row's value in the grouping sweep,
+    where for `tau_rho >= 0.6` no pair is similar and the index equals the Nogueira index), else 0 (full-data pairwise Spearman on the `d = 5` candidates; among them only plant
+    height and seed mass are similar, |rho| = 0.59; the SSD-LMA pair, |rho| = 0.59 on 36 species, lies outside this
+    universe); a trait that fails the observation threshold in an outer training part (SSD in all 15, leaf nitrogen
+    in 5 in the main data) is coded as not selected there; group-level Nogueira, where every selected trait is mapped to its full-data
+    group (fold-specific group numbers are never compared directly).
+
+## 6. Synthetic data
+
+24. `09_synthetic_correlated.py`: 4 latent factors × 3 traits, two informative factors; ablated selectors
+    are evaluated with the full score, informative-block recovery and BA. Selector: `q_min` 0.3, 15
+    genus-block bootstrap samples × 2 imputers (median, KNN) × extra masking {0, 0.1, 0.2} (90 scenarios);
+    held-out: 10 resamples of the test part × 2 imputers (20 scenarios). Replicate `r` uses seed `1000 + r`
+    for the data, `r` for the 75/25 block split, the `pi` bootstrap and the classifier, `r + 1` for the
+    training scenarios and `r + 5` for the held-out scenarios. `10_runtime.py` draws its random instances
+    from `default_rng(0)`.
+25. `15_synthetic_regimes.py` with `configs/synthetic_regimes.yaml`: 27 regimes (training size × missingness
+    of the strong block × signal), 40 replicates, `k = 1, 2`; population regret from an independent sample
+    of 3000 with the training groups, representatives, `pi` and log mask. The selector uses 15 genus-block
+    bootstrap samples × 2 imputers (median, KNN) × extra masking {0, 0.1, 0.2} (90 scenarios), as in rule 24.
+    Each replicate has four independent random streams, `SeedSequence([2026, regime, rep]).spawn(4)`, for the
+    loadings, the training sample, the population sample and the selector.

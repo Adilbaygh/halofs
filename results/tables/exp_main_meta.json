@@ -1,0 +1,281 @@
+{
+  "variant": "main",
+  "tag": "main",
+  "tau_rho": 0.5,
+  "ablate": [],
+  "inner_cv": true,
+  "inner_classifiers": [
+    "logreg",
+    "rf"
+  ],
+  "max_plausible_mM": 5400,
+  "max_plausible_native": {
+    "dS/m": 250
+  },
+  "thresholds": [
+    200,
+    500
+  ],
+  "units": [
+    "mM",
+    "dS/m",
+    "PSU",
+    "g/kg",
+    "mg/L",
+    "%"
+  ],
+  "exclude_synonym": false,
+  "n_species": 352,
+  "n_genera": 210,
+  "n_families": 61,
+  "n_synonym_matched": 38,
+  "classes": {
+    "1": 109,
+    "2": 135,
+    "3": 108
+  },
+  "m": 4,
+  "groups": [
+    [
+      "plant_height",
+      "seed_mass"
+    ],
+    [
+      "leaf_area"
+    ],
+    [
+      "lma"
+    ],
+    [
+      "leaf_n"
+    ]
+  ],
+  "observed_fraction": {
+    "plant_height": 0.713,
+    "stem_density": 0.17,
+    "leaf_area": 0.358,
+    "lma": 0.372,
+    "leaf_n": 0.307,
+    "seed_mass": 0.753
+  },
+  "stability_universe": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+  ],
+  "similarity_C": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5926732719
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.5861003861,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.5861003861,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.5926732719,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "stability": {
+    "1": {
+      "maximin": {
+        "n_sets": 15,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "midpoint": {
+        "n_sets": 15,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "minimax": {
+        "n_sets": 15,
+        "nogueira_d6": 1.0,
+        "nogueira_d5": 1.0,
+        "sechidis_d5": 1.0,
+        "nogueira_groups": 1.0
+      },
+      "mrmr": {
+        "n_sets": 15,
+        "nogueira_d6": 0.2343,
+        "nogueira_d5": 0.2024,
+        "sechidis_d5": 0.1521,
+        "nogueira_groups": 0.1492
+      },
+      "mrmr_g": {
+        "n_sets": 15,
+        "nogueira_d6": 0.2343,
+        "nogueira_d5": 0.2024,
+        "sechidis_d5": 0.1521,
+        "nogueira_groups": 0.1492
+      }
+    },
+    "2": {
+      "maximin": {
+        "n_sets": 15,
+        "nogueira_d6": 0.4929,
+        "nogueira_d5": 0.4365,
+        "sechidis_d5": 0.401,
+        "nogueira_groups": 0.3238
+      },
+      "midpoint": {
+        "n_sets": 15,
+        "nogueira_d6": 0.6143,
+        "nogueira_d5": 0.5714,
+        "sechidis_d5": 0.5444,
+        "nogueira_groups": 0.5519
+      },
+      "minimax": {
+        "n_sets": 15,
+        "nogueira_d6": 0.45,
+        "nogueira_d5": 0.3889,
+        "sechidis_d5": 0.3504,
+        "nogueira_groups": 0.3326
+      },
+      "mrmr": {
+        "n_sets": 15,
+        "nogueira_d6": 0.2286,
+        "nogueira_d5": 0.1429,
+        "sechidis_d5": 0.3589,
+        "nogueira_groups": 0.4857
+      },
+      "mrmr_g": {
+        "n_sets": 15,
+        "nogueira_d6": 0.4286,
+        "nogueira_d5": 0.3651,
+        "sechidis_d5": 0.3901,
+        "nogueira_groups": 0.3619
+      }
+    },
+    "3": {
+      "maximin": {
+        "n_sets": 15,
+        "nogueira_d6": 0.5492,
+        "nogueira_d5": 0.4365,
+        "sechidis_d5": 0.401,
+        "nogueira_groups": 0.0984
+      },
+      "midpoint": {
+        "n_sets": 15,
+        "nogueira_d6": 0.6063,
+        "nogueira_d5": 0.5079,
+        "sechidis_d5": 0.4769,
+        "nogueira_groups": 0.3304
+      },
+      "minimax": {
+        "n_sets": 15,
+        "nogueira_d6": 0.473,
+        "nogueira_d5": 0.3413,
+        "sechidis_d5": 0.2998,
+        "nogueira_groups": 0.0747
+      },
+      "mrmr": {
+        "n_sets": 15,
+        "nogueira_d6": 0.1619,
+        "nogueira_d5": -0.0476,
+        "sechidis_d5": 0.0364,
+        "nogueira_groups": 0.1198
+      },
+      "mrmr_g": {
+        "n_sets": 15,
+        "nogueira_d6": 0.4349,
+        "nogueira_d5": 0.2937,
+        "sechidis_d5": 0.3192,
+        "nogueira_groups": 0.0476
+      }
+    },
+    "4": {
+      "maximin": {
+        "n_sets": 10,
+        "nogueira_d6": 0.85,
+        "nogueira_d5": 0.75,
+        "sechidis_d5": 0.7342,
+        "nogueira_groups": -0.0256
+      },
+      "midpoint": {
+        "n_sets": 10,
+        "nogueira_d6": 0.85,
+        "nogueira_d5": 0.75,
+        "sechidis_d5": 0.7342,
+        "nogueira_groups": -0.0256
+      },
+      "minimax": {
+        "n_sets": 10,
+        "nogueira_d6": 0.85,
+        "nogueira_d5": 0.75,
+        "sechidis_d5": 0.7342,
+        "nogueira_groups": -0.0256
+      },
+      "mrmr": {
+        "n_sets": 10,
+        "nogueira_d6": 0.4667,
+        "nogueira_d5": 0.1111,
+        "sechidis_d5": 0.0551,
+        "nogueira_groups": 0.1239
+      },
+      "mrmr_g": {
+        "n_sets": 10,
+        "nogueira_d6": 0.85,
+        "nogueira_d5": 0.75,
+        "sechidis_d5": 0.7342,
+        "nogueira_groups": -0.0256
+      }
+    }
+  },
+  "m_train_counts": {
+    "3": 5,
+    "4": 10
+  },
+  "folds_per_k": {
+    "1": 15,
+    "2": 15,
+    "3": 15,
+    "4": 10
+  },
+  "repeats": 3,
+  "outer_splits": 5,
+  "minutes": 13.2
+}

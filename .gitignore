@@ -1,0 +1,50 @@
+# Allowlist: everything at the top level stays on this computer unless it is re-included below,
+# so paper/, delete/, venv-nargiza/ and any new local folder or file never go to GitHub.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/CITATION.cff
+!/MANIFEST.json
+!/pyproject.toml
+!/requirements.txt
+!/requirements-lock.txt
+!/run_revision5.sh
+!/configs/
+!/src/
+!/scripts/
+!/tests/
+!/docs/
+!/data/
+!/results/
+
+# Source data are never committed; only the instructions stay.
+/data/*
+!/data/raw/
+/data/raw/*
+!/data/raw/README.md
+
+# Local notes and outputs.
+/docs/formulalar_xaritasi.md
+/results/package/
+/results/logs/package_export.log
+/results/logs/rev5_done.flag
+.gitkeep
+
+# Local environment and editor files.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+~$*
+.~lock.*
+.DS_Store
+Thumbs.db
+
+# eHALOPH values have no open licence: the two species-level tables and the species names taken out of the
+# fold-level files are never committed, wherever they are written.
+species_table.csv
+label_checks.xlsx
+fold_species_names.json

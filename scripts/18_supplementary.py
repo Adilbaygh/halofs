@@ -1,0 +1,476 @@
+"""Supplementary material of the manuscript: Table S1-S10 (results/supplementary/Supplementary_Material.docx).
+
+Source: the results in results/tables/ (paper_tables.xlsx created by 07_paper_tables.py, which also holds
+stability_ties_main.json, and label_checks.json) and the small example (the same as in run_toy_example.py).
+Only public files are read, so the script also runs in the public package. Values are rounded once, here
+(the BA "mean ± SD" text of Table S5 once, in 07_paper_tables.py); values that the scripts store rounded
+(the stability indices in exp_<tag>_meta.json, the ablation and synthetic JSON summaries) are shown with
+their stored decimals, except that Tables S4 and S10 round stability to 2 decimals.
+No author names are written (so the file is also suitable for double-blind review).
+
+Run:  python scripts/18_supplementary.py   (after 07_paper_tables.py)
+"""
+import json
+
+import numpy as np
+import pandas as pd
+from _common import ROOT
+from docx import Document
+from docx.enum.section import WD_ORIENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Mm, Pt
+
+from halofs.optimization import separate_difference, solve_maximin, solve_midpoint, solve_minimax_regret
+from halofs.optimization.brute_force import brute_regrets
+from halofs.optimization.exact_diff import exact_difference
+
+T = ROOT / "results/tables"
+OUT = ROOT / "results/supplementary"
+OUT.mkdir(parents=True, exist_ok=True)
+TITLE = ("Minimax Regret Selection of Correlated Plant Trait Groups under Interval Uncertainty: "
+         "A Case Study on Halophyte Salinity Records")
+PT = pd.read_excel(T / "paper_tables.xlsx", sheet_name=None)
+LJ = json.loads((T / "label_checks.json").read_text(encoding="utf-8"))
+LC = {"units": pd.DataFrame(LJ["units"]), "alternative_rules": pd.DataFrame(LJ["alternatives"])}   # counts only
+TRAIT = {"plant_height": "height", "seed_mass": "seed mass", "leaf_area": "leaf area", "lma": "LMA",
+         "leaf_n": "leaf nitrogen", "stem_density": "SSD"}
+
+doc = Document()
+sec = doc.sections[0]
+sec.orientation = WD_ORIENT.LANDSCAPE
+sec.page_width, sec.page_height = Mm(297), Mm(210)
+for side in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+    setattr(sec, side, Mm(15))
+st = doc.styles["Normal"]
+st.font.name = "Times New Roman"
+st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+st.font.size = Pt(10)
+st.paragraph_format.space_after = Pt(4)
+
+
+def para(text, bold=False, italic=False, size=None, align=None, after=None):
+    p = doc.add_paragraph()
+    r = p.add_run(text)
+    r.bold, r.italic = bold, italic
+    if size:
+        r.font.size = Pt(size)
+    if align:
+        p.alignment = align
+    if after is not None:
+        p.paragraph_format.space_after = Pt(after)
+    return p
+
+
+def heading(text):
+    p = para(text, bold=True, size=11, after=3)
+    p.paragraph_format.space_before = Pt(10)
+    p.paragraph_format.keep_with_next = True
+    return p
+
+
+def fmt(v, nd=3):
+    if isinstance(v, str):
+        return v
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return "–"
+    if isinstance(v, (int, np.integer)):
+        return str(int(v))
+    return f"{v:.{nd}f}"
+
+
+def table(df, nd=None, widths=None, size=8):
+    nd = nd or {}
+    df = df.copy()
+    for c in df.columns:   # integer columns (repeat, fold, count) without a fractional part
+        if df[c].dtype.kind == "f" and df[c].notna().any() and np.allclose(df[c].dropna() % 1, 0):
+            df[c] = df[c].astype("Int64").astype(object).where(df[c].notna(), None)
+    t = doc.add_table(rows=1, cols=len(df.columns))
+    t.style = "Table Grid"
+    for j, c in enumerate(df.columns):
+        cell = t.rows[0].cells[j]
+        cell.text = ""
+        r = cell.paragraphs[0].add_run(str(c))
+        r.bold = True
+        r.font.size = Pt(size)
+    for _, row in df.astype(object).iterrows():   # object rows keep integers as integers
+        cells = t.add_row().cells
+        for j, c in enumerate(df.columns):
+            cells[j].text = ""
+            r = cells[j].paragraphs[0].add_run(fmt(row[c], nd.get(c, 3)))
+            r.font.size = Pt(size)
+    for row in t.rows:
+        tr_pr = row._tr.get_or_add_trPr()
+        cant = OxmlElement("w:cantSplit")
+        tr_pr.append(cant)
+        for cell in row.cells:
+            for p in cell.paragraphs:
+                p.paragraph_format.space_after = Pt(0)
+    hdr = t.rows[0]._tr.get_or_add_trPr()
+    th = OxmlElement("w:tblHeader")
+    hdr.append(th)
+    if widths is None:   # column width from the text length (a header may wrap onto two lines)
+        lens = []
+        for j, c in enumerate(df.columns):
+            vals = [len(fmt(v, nd.get(c, 3))) for v in df[c]]
+            head = max(len(str(c)) / 2, max((len(x) for x in str(c).split()), default=1))
+            lens.append(max([head] + vals))
+        widths = [min(max(n * 1.75 * size / 8 + 4, 9), 90) for n in lens]
+        total = sum(widths)
+        if total > 267:
+            widths = [wd * 267 / total for wd in widths]
+    t.autofit = False
+    for j, wd in enumerate(widths):
+        t.columns[j].width = Mm(wd)
+    for row in t.rows:
+        for j, wd in enumerate(widths):
+            row.cells[j].width = Mm(wd)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    return t
+
+
+def note(text):
+    p = para(text, italic=False, size=9, after=4)
+    return p
+
+
+def groups_text(g):
+    return "; ".join("{" + ", ".join(TRAIT.get(x, x) for x in grp.split("+")) + "}" for grp in g.split("; "))
+
+
+def kstar_text(v):
+    """'{"1": 5, "2": 8}' -> '1 (5), 2 (8)': each chosen k* with its number of outer folds; '–' if none."""
+    d = json.loads(v) if isinstance(v, str) else {}
+    return ", ".join(f"{a} ({b})" for a, b in d.items()) or "–"
+
+
+# ---------------------------------------------------------------- title
+para("Supplementary Material", bold=True, size=14, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
+para(TITLE, italic=True, size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=8)
+note("Tables S1–S10 complement the manuscript. All values were produced by the reproducibility package "
+     "(command bash run_revision5.sh, about 1.5 h on 4 cores); the corresponding files are in its results/tables folder, and "
+     "paper_tables.xlsx holds the tabulated values sheet by sheet. Values computed from the CSV result files, and "
+     "the tie-breaking results of Table S7, are stored unrounded and rounded once here, except BA, mean ± SD in "
+     "Table S5, which paper_tables.xlsx stores as this text with 3 decimals; the other stability indices "
+     "(4 decimals) and the summaries in ablation_fixed.json (regrets 6 decimals, the rest 4) and in the synthetic "
+     "JSON files (4 or 5 decimals) are stored rounded and are shown with their stored decimals, except that "
+     "Tables S4 and S10 round stability to 2 decimals. "
+     "Notation follows the manuscript: k is the budget, LR the "
+     "class-balanced logistic regression, RF the random forest, BA the balanced accuracy, and p values come from the "
+     "corrected resampled t-test with J = 15 outer folds (14 degrees of freedom), or J = 10 (9 degrees of freedom) "
+     "at k = 4, which exists in 10 outer folds only.")
+
+# ---------------------------------------------------------------- S1
+heading("Table S1. Unit conversion to NaCl-equivalent concentration and the plausibility filter")
+u = LC["units"].copy()
+u = u[u.unit != "(unparsed)"]
+u.columns = ["Unit", "Factor to mM", "Records, all", "Records, matched species", "Records used, labelled species",
+             "Excluded, all", "Excluded, matched species"]
+table(u, nd={"Factor to mM": 4})
+alt = LC["alternative_rules"].set_index("rule")
+ec = alt.loc["no EC limit (5400 mM only)"]
+lost = LJ["matched_all_values_excluded"]
+note("Conversions: c = 10·EC for EC in dS/m; c = 1000·s/58.44 = 17.11·s for s in g/kg or PSU (1 kg of a dilute "
+     "solution taken as 1 L; treating PSU as NaCl puts seawater of 35 PSU at 599 mM, an overestimate); c = s/58.44 for "
+     "mg/L; c = 171.1·s for percent read as w/v. The plausibility filter removes values that no NaCl solution can reach: "
+     "a converted value above 5,400 mM, the molarity of a saturated NaCl solution (26.4 % w/w, density about 1.20 g/mL, "
+     "about 317 g/L; the solubility of 360 g per kg of water is a molality, 6.16 mol/kg, and is not used), and an EC "
+     "above 250 dS/m, about the conductivity of saturated NaCl brine at 25 °C, because c = 10·EC holds only for dilute "
+     "solutions and maps that brine to about 2,500 mM. No EC value in the export lies between 203 and 290 dS/m, so any "
+     "EC limit in that range gives the same data. The filter removed the following "
+     f"{LJ['records_excluded_all']} values ({LJ['records_excluded_matched']} of them for species matched to TRY; "
+     f"{', '.join(lost)} lost all their values). Compared with the 5,400 mM rule alone, which gives the same labels as "
+     f"the earlier 6,100 mM rule, the EC limit removed {int(ec['alt_only'])} labelled species and labelled "
+     f"{int(ec['main_only'])} more, and changed the class of none of the {int(ec['n_common_with_main'])} species "
+     "labelled under both rules (Table S2).")
+ex = pd.DataFrame(LJ["records_excluded_list"])
+ex = ex[["species", "token", "mM", "exclusion", "in_matched"]]
+ex.columns = ["eHALOPH species", "Recorded value", "mM", "Rule", "Matched to TRY"]
+ex["Matched to TRY"] = ex["Matched to TRY"].map({True: "yes", False: "no"})
+table(ex, nd={"mM": 0})
+
+# ---------------------------------------------------------------- S2
+heading("Table S2. Label checks and alternative labelling rules")
+e = LJ["excluded"]
+note(f"Of {LJ['ehaloph_species']:,} eHALOPH species, {LJ['try_matched_any']} were matched to TRY and "
+     f"{LJ['matched_with_value']} had at least one retained salinity value ({LJ['synonym_matched']} matched through "
+     f"synonyms). {LJ['included']} species have a unique admissible class (classes "
+     f"{'/'.join(str(LJ['classes'][c]) for c in sorted(LJ['classes']))}; {LJ['included_synonym']} matched through "
+     f"synonyms); {e['n']} ({100 * e['share_of_matched']:.1f} %) have records on both sides of a threshold and were "
+     f"excluded (admissible class sets {', '.join(f'{a}: {b}' for a, b in e['class_sets'].items())}; all of them have at "
+     f"least {e['min_records']} records; median U/L {e['median_U_over_L']}); "
+     f"{len(LJ['matched_all_values_excluded'])} matched species lost all their values to the plausibility filter "
+     f"(Table S1). Among the labelled species, "
+     f"{LJ['included_single_record']} have a single record, {LJ['included_near_threshold']} have a value within 10 % of "
+     f"200 or 500 mM, {LJ['included_with_percent']} have percent records ({LJ['percent_records_in_analysis']} records) "
+     f"and {LJ['included_with_over_2000']} have a value above 2,000 mM. The table compares the main labels with "
+     "alternative rules; 'changed' counts species labelled under both rules whose class differs, and the last two "
+     "columns count species labelled under only one rule. The record-level values, the near-threshold species and the "
+     "percent records are listed in label_checks.xlsx, and species_table.csv gives the match type, records, [L, U], "
+     "admissible classes and the label or exclusion reason of every matched species with a salinity record; "
+     "14_label_checks.py writes both files from the TRY archive and the eHALOPH export, and they are not in the "
+     "public repository because eHALOPH values have no open licence.")
+a = LC["alternative_rules"].copy()
+a.columns = ["Rule", "Labelled", "Classes", "Common with main", "Changed", "Main only", "Alternative only"]
+table(a)
+
+# ---------------------------------------------------------------- S3
+heading("Table S3. Small verification example (p = m = 3, k = 2, w_j = 1/3)")
+L = np.array([[0.4, 0.3, 0.7], [0.5, 0.1, 0.6], [0.6, 0.7, 0.1]])
+U = np.array([[0.5, 0.5, 0.8], [1.0, 0.6, 1.0], [0.9, 0.9, 0.5]])
+w = np.full(3, 1 / 3)
+res = solve_minimax_regret(L, U, w, 2, keep_matrix=True)
+br = brute_regrets(L, U, w, 2)
+name = lambda S: "{" + ", ".join(str(g + 1) for g in S) + "}"
+note("Bounds (rows: traits, columns: groups): L = (0.4 0.3 0.7; 0.5 0.1 0.6; 0.6 0.7 0.1), "
+     "U = (0.5 0.5 0.8; 1.0 0.6 1.0; 0.9 0.9 0.5).")
+rows = []
+for i, S in enumerate(res.sets):
+    rows.append({"Subset S": name(S), "Worst score F_L(S)": res.worst_scores[i], "Midpoint score": res.mid_scores[i],
+                 "Regret R(S) by (11)": res.regrets[i], "Regret by 2^9 = 512 vertices": br[i],
+                 **{f"D(S, {name(T)})": res.D[i, j] for j, T in enumerate(res.sets)}})
+table(pd.DataFrame(rows))
+S13, S23 = (0, 2), (1, 2)
+note(f"The minimax regret rule selects {name(res.best_set)} (R* = {res.best_regret:.3f}, Γ = {res.certificate:.3f}); "
+     f"the maximin and midpoint rules select {name(solve_maximin(L, w, 2)[0])} and {name(solve_midpoint(L, U, w, 2)[0])}. "
+     f"For S = {{1, 3}} and T = {{2, 3}} the exact difference (10) equals {exact_difference(S13, S23, L, U, w):.3f}, "
+     f"whereas the separate estimate F_L(S) − F_U(T) equals {separate_difference(S13, S23, L, U, w):.3f}.")
+
+# ---------------------------------------------------------------- S4
+if "7_tau_rho" in PT:
+    heading("Table S4. Grouping threshold sweep (τ_ρ = 0.2–0.7; 2 repeats × 5 outer folds, no inner cross-validation)")
+    t = PT["7_tau_rho"].copy()
+    g = t.drop_duplicates("tau_rho")[["tau_rho", "m", "groups"]].copy()
+    g["groups"] = g["groups"].map(groups_text)
+    g.columns = ["τ_ρ", "m", "Groups on the full data"]
+    table(g, nd={"τ_ρ": 1})
+    note("k runs from 1 to the number of groups m_tr of each outer training set, so a row whose k exceeds m_tr in some "
+         "folds rests on fewer folds (column Folds). In the folds counted under 'Folds with m_tr = k' every group "
+         "method (minimax, maximin, midpoint, mRMR-G) selects all groups and has held-out regret 0, so ties between "
+         "them there are forced. The Sechidis index of a row treats trait pairs with |ρ_jl| ≥ τ_ρ of that row as "
+         "similar (Table S7 uses 0.5), so at τ_ρ ≥ 0.6, where no pair of the five traits is that strongly correlated, "
+         "it equals the Nogueira index. Stability needs at least two selections, so it is not defined for "
+         "τ_ρ = 0.2, k = 3 (one fold).")
+    folds = t.drop_duplicates(["tau_rho", "k"])[["tau_rho", "k", "n_folds", "folds_m_train_eq_k"]]
+    order = [x for x in ["Minimax regret", "Maximin", "Midpoint", "mRMR-G", "mRMR"] if x in set(t.method)]
+    for val, lab, nd_ in [("regret_test", "held-out regret ×10^−3", 3), ("BA", "BA of LR", 3),
+                          ("sechidis_d5", "Sechidis stability", 2)]:
+        if t[val].isna().all():
+            continue
+        w_ = t.pivot_table(index=["tau_rho", "k"], columns="method", values=val, aggfunc="first", dropna=False)
+        oo = [x for x in order if x in w_.columns]
+        w_ = w_[oo].reset_index().merge(folds, on=["tau_rho", "k"])
+        if val == "regret_test":
+            w_[oo] = w_[oo] * 1e3
+        w_ = w_[["tau_rho", "k", "n_folds", "folds_m_train_eq_k"] + oo]
+        w_.columns = ["τ_ρ", "k", "Folds", "Folds with m_tr = k"] + [f"{c}, {lab}" for c in oo]
+        table(w_, nd={**{c: nd_ for c in w_.columns[4:]}, "τ_ρ": 1})
+
+# ---------------------------------------------------------------- S5
+heading("Table S5. Balanced accuracy at the common and own budgets, tests against chance and paired differences")
+t = PT["3_table1_budgets"].copy()
+t["clf"] = t["clf"].map({"logreg": "LR", "rf": "RF"})
+t["k_star_counts"] = t["k_star_counts"].map(kstar_text)
+t = t[["clf", "budget", "method", "BA", "p_vs_chance", "diff_vs_minimax_common", "p_vs_minimax_common", "diff_vs_all",
+       "p_vs_all", "k_star_counts"]]
+t.columns = ["Classifier", "Budget", "Method", "BA, mean ± SD", "p vs 1/3 (one-sided)",
+             "Difference from minimax (common)", "p", "Difference from all six", "p ", "k* (folds)"]
+table(t, nd={"p vs 1/3 (one-sided)": 3, "p": 3, "p ": 3, "Difference from minimax (common)": 4,
+             "Difference from all six": 4})
+pf = PT["3b_paired_folds_logreg_common"].copy()
+formula = pf["test_formula"].iloc[0]
+note("Common budget: the k* selected by inner cross-validation for the minimax subset with LR, applied to every "
+     "selector; own budget: every selector and classifier choose their own k* in the same inner folds (smallest k "
+     "within 0.02 of the best inner BA); k* (folds) lists each chosen k* with its number of outer folds. The "
+     "own-budget minimax rows are compared with minimax at the common budget, which for LR is the same "
+     "selection in every fold. Test: " + formula + ". Per-fold BA of LR at the common budget:")
+cols = ["rep", "fold", "n_train", "n_test", "k_star"] + [c for c in pf.columns if c in
+                                                         ("Minimax regret", "Maximin", "Midpoint", "mRMR-G", "mRMR",
+                                                          "Random", "All six traits")]
+pf = pf[cols].rename(columns={"rep": "Repeat", "fold": "Fold", "n_train": "n_tr", "n_test": "n_te", "k_star": "k*"})
+table(pf)
+
+# ---------------------------------------------------------------- S6
+heading("Table S6. Regret on the training box and on held-out scenarios; box coverage of held-out coefficients")
+t = PT["4_regret"].copy()
+for c in ["regret_box", "regret_test_mean", "regret_test_max"]:
+    t[c] = t[c] * 1e3
+t = t[["k", "method", "n_folds", "regret_box", "regret_test_mean", "regret_test_max", "groups_covered",
+       "folds_fewer_than_k_groups", "folds_lower_than_minimax", "folds_higher_than_minimax", "p_test_vs_minimax"]]
+t.columns = ["k", "Method", "Folds", "Box regret ×10^−3", "Held-out regret ×10^−3 (mean)", "Held-out regret ×10^−3 (max)",
+             "Groups covered", "Folds with < k groups", "Folds lower than minimax", "Folds higher than minimax",
+             "p vs minimax"]
+table(t, nd={"Groups covered": 2, "p vs minimax": 3})
+note("Held-out scenarios: 20 genus-level bootstrap resamples of the outer test species × 3 imputation rules (60 per "
+     "fold), with the groups, representatives and π_g(k) of the training part; 'mean' and 'max' are the mean and the "
+     "largest regret over the 60 scenarios of a fold, each averaged over the folds. An mRMR subset enters as the set of "
+     "groups of its traits; "
+     "with fewer than k groups it is compared with k-group competitors. Box coverage (shares of held-out coefficient "
+     "entries below l_jg and above u_jg, so that the share inside reported in the manuscript is one minus their sum, "
+     "and share of held-out matrices entirely inside the box) is nearly the same for "
+     "every k, because π_g(k) multiplies the training and held-out coefficients alike (the small differences come from "
+     "groups with π_g(k) = 0, whose coefficients are zero in both, and from the 10 folds with m = 4 at k = 4); the plug-in mutual information on about "
+     "70 test species is biased upwards relative to about 280 training species.")
+cv = PT["11_coverage"].copy()
+cv.columns = ["k", "Folds", "Matrices entirely inside", "Entries below l", "Entries above u"]
+table(cv, nd={"Matrices entirely inside": 4, "Entries below l": 4, "Entries above u": 4})
+cg = PT["11b_coverage_by_group"]
+cg = cg[cg.k == 2].copy()
+cg["group"] = cg["group"].map(lambda g: "{" + ", ".join(TRAIT.get(x, x) for x in g.split("+")) + "}")
+cg = cg[["group", "n", "frac_outside"]]
+cg.columns = ["Group (outer training part)", "Folds", "Share of held-out entries outside the box"]
+table(cg, nd={"Share of held-out entries outside the box": 3})
+
+# ---------------------------------------------------------------- S7
+heading("Table S7. Selection stability over the 15 outer training sets and sensitivity to tie-breaking")
+t = PT["5_stability"].copy()
+t.columns = ["k", "Method", "Sets", "Nogueira (d = 6)", "Nogueira (d = 5)", "Sechidis (d = 5)", "Nogueira, groups"]
+table(t, nd={c: 4 for c in t.columns[3:]})
+note("Nogueira (d = 5): trait universe of the five traits that pass the observation threshold on the full data "
+     "(height, leaf area, LMA, leaf nitrogen, seed mass); d = 6 adds SSD, which is never selectable. Sechidis: "
+     "correlation-aware index with C_jl = |ρ_jl| (full-data pairwise Spearman correlations) for |ρ_jl| ≥ 0.5 and 0 "
+     "otherwise, so among these five traits only height and seed mass (0.59) are similar; with C = I it equals the "
+     "Nogueira index. A trait that fails the observation threshold in an outer training set (SSD in all 15, leaf "
+     "nitrogen in 5) is coded as not selected there. Groups: "
+     "Nogueira index of the selected groups matched to the full-data groups (each selected trait is mapped to the "
+     "full-data group that contains it; for the group methods the selected trait is the representative of its "
+     "fold-specific group, so a merged group such as {LMA, nitrogen} counts as the full-data group of its "
+     "representative). Tie-breaking: the midpoint "
+     "optimum was tied in some folds, and the deterministic rule returns the first tied subset in the order of the "
+     "groups; 'random' draws one tied optimum uniformly (1,000 draws), 'orderings' applies the deterministic rule under "
+     "all 720 orderings of the traits.")
+if "5b_ties" in PT:
+    t = PT["5b_ties"].copy()
+    t = t[t.k.isin([2, 3]) & (t.criterion != "minimax_R_only")]
+    t["criterion"] = t["criterion"].map({"midpoint": "Midpoint", "maximin": "Maximin", "minimax": "Minimax regret"})
+    t["measure"] = t["measure"].map({"nogueira_d5": "Nogueira (d = 5)", "sechidis_d5": "Sechidis",
+                                     "nogueira_groups": "Nogueira, groups"})
+    t["random"] = [f"{a:.4f} [{b:.4f}, {c:.4f}]" for a, b, c in zip(t.random_mean, t.random_q025, t.random_q975)]
+    t["orderings"] = [f"{a:.4f}–{b:.4f}" for a, b in zip(t.order_min, t.order_max)]
+    t = t[["k", "criterion", "measure", "folds_with_ties", "deterministic", "random", "orderings"]]
+    t.columns = ["k", "Criterion", "Measure", "Folds with ties", "Deterministic", "Random: mean [2.5 %, 97.5 %]",
+                 "Orderings: min–max"]
+    table(t, nd={"Deterministic": 4})
+
+# ---------------------------------------------------------------- S8
+if "8_ablation_fixed" in PT:
+    heading("Table S8. Ablation of the coefficient factors evaluated with the full score (15 outer folds)")
+    t = PT["8_ablation_fixed"].copy()
+    for c in [c for c in t.columns if c.startswith("regret")]:
+        t[c] = t[c] * 1e3
+    t = t.rename(columns={"variant": "Variant", "n_folds": "Folds", "same_as_full": "Same as full",
+                          "regret_box_full": "Box regret ×10^−3", "regret_test_full": "Held-out regret ×10^−3",
+                          "BA_logreg": "BA of LR", "BA_rf": "BA of RF", "nogueira_d5": "Nogueira (d = 5)",
+                          "sechidis_d5": "Sechidis (d = 5)", "p_regret_test_vs_full": "p, held-out regret vs full",
+                          "p_BA_vs_full": "p, BA of LR vs full"})
+    table(t, nd={c: (3 if "regret ×" in c else 4) for c in t.columns})
+    note("Each factor of (2) was replaced by one in turn; the ablated selection S_a was then evaluated with the full "
+         "coefficient (2) on the training box and on the held-out scenarios, so all variants are compared on one score. "
+         "'Same as full' counts folds in which S_a equals the full-model selection; p values compare each variant with "
+         "the full model.")
+
+# ---------------------------------------------------------------- S9
+if "9_synthetic" in PT or "10_regimes" in PT:
+    heading("Table S9. Synthetic benchmark with known blocks and pre-specified synthetic regimes")
+    if "9_synthetic" in PT:
+        t = PT["9_synthetic"].copy()
+        table(t, nd={c: 4 for c in t.columns})
+        note("Benchmark: 12 traits in four correlated blocks (loadings 0.75–0.90), 350 species in 60 genus-like blocks, "
+             "three classes depending on blocks A (strong effect, 55 % missing) and B (weak effect); 20 replicates, each "
+             "split once by genus (75 % training, 25 % test); 90 training and 20 held-out scenarios; k = 2. Ablated "
+             "selections (minimax without q, r, π or ρ) are evaluated with the full held-out score.")
+    if "10b_regimes_overall" in PT:
+        t = PT["10b_regimes_overall"].copy()
+        t["pop_regret"] = 1000 * t["pop_regret"]
+        t = t.rename(columns={"pop_regret": "pop_regret ×10^−3"})
+        table(t, nd={**{c: 5 for c in t.columns}, "pop_regret ×10^−3": 2})
+    if "10_regimes" in PT:
+        note("Regimes (configs/synthetic_regimes.yaml, fixed before the final run): training size 150, 300, 600; missing "
+             "rate of the strongest block 0.3, 0.45, 0.6; signal multiplier 0.7, 1.0, 1.3; 40 replicates per regime, each "
+             "with four independent random streams (loadings, training sample, population sample, selector); the selector "
+             "used 15 genus-level bootstrap resamples × 2 imputation rules × extra masking of 0, 10 or 20 % (90 "
+             "scenarios); population regret is computed with coefficients from 3,000 population species; 'when criteria differ' "
+             "averages over replicates in which the three interval criteria did not all select the same subset. Interval "
+             "width was not a design factor: at k = 2 the mean width u − l of the training box, taken over the entries "
+             "with u > 0 (a group with π_g(k) = 0 has l = u = 0), was 0.037 (regime means "
+             "0.013–0.075); it grew mainly with the signal (0.018, 0.036 and 0.058 for 0.7, 1.0 and 1.3) and fell with "
+             "the training size (0.043, 0.036 and 0.033 for 150, 300 and 600). All 27 regimes at k = 1 and 2 follow in two "
+             "parts (MM minimax, MX maximin, MD midpoint, mR mRMR, mRG mRMR-G; 'differ' is the share of replicates in which "
+             "the minimax subset differs from the maximin or midpoint subset; regret is population regret ×10^-3; "
+             "'optimal' is the share of replicates with a population-optimal subset; 'hit AB' is the number of the two "
+             "strongest blocks (A, B) represented in the subset divided by k, averaged over replicates (at k = 2, the "
+             "average share of the two blocks found); the full table is sheet 10_regimes of paper_tables.xlsx). "
+             "Part 1, regret and optimality:")
+        r = PT["10_regimes"].copy()
+        meth = [("minimax", "MM"), ("maximin", "MX"), ("midpoint", "MD"), ("mrmr", "mR"), ("mrmr_g", "mRG")]
+        base = pd.DataFrame({"k": r["k"], "n": r["n_train"], "missing A": r["missing_A"], "signal": r["signal"]})
+        ta = base.copy()
+        ta["width u − l"] = r["width"]
+        ta["differ MX, %"] = 100 * r["diff_mm_maximin"]
+        ta["differ MD, %"] = 100 * r["diff_mm_mid"]
+        for m, ab in meth:
+            ta[f"regret {ab}"] = 1000 * r[f"pop_regret_{m}"]
+        for m, ab in meth:
+            ta[f"optimal {ab}, %"] = 100 * r[f"pop_optimal_{m}"]
+        nd = {c: 2 for c in ta.columns}
+        nd.update({"missing A": 2, "signal": 1, "width u − l": 3})
+        nd.update({c: 1 for c in ta.columns if "%" in c})
+        table(ta, nd=nd, size=7)
+        note("Part 2, detection of the two strongest blocks and balanced accuracy on the population sample:")
+        tb = base.copy()
+        for m, ab in meth:
+            tb[f"hit AB {ab}, %"] = 100 * r[f"hit_AB_{m}"]
+        for m, ab in meth:
+            tb[f"BA {ab}"] = r[f"BA_{m}"]
+        nd = {c: 3 for c in tb.columns}
+        nd.update({"missing A": 2, "signal": 1})
+        nd.update({c: 1 for c in tb.columns if "%" in c})
+        table(tb, nd=nd, size=7)
+
+# ---------------------------------------------------------------- S10
+if "6_sensitivity" in PT:
+    heading("Table S10. Sensitivity variants (LR at the common budget; held-out regret at k = 2 and 3, stability at k = 2)")
+    t = PT["6_sensitivity"].copy()
+    ab = {"minimax": "MM", "maximin": "MX", "midpoint": "MD", "mrmr_g": "mRG", "mrmr": "mR", "random": "rand", "all": "all"}
+    keep = ["Variant", "Species", "Classes", "m", "k_star_counts"]
+    keep += [f"BA_{m}" for m in ab if f"BA_{m}" in t]
+    keep += [f"p_{m}" for m in ab if f"p_{m}" in t]
+    t1 = t[keep].copy()
+    t1["k_star_counts"] = t1["k_star_counts"].map(kstar_text)
+    ren = {"k_star_counts": "k* (folds)"}
+    ren.update({f"BA_{m}": f"BA {a}" for m, a in ab.items()})
+    ren.update({f"p_{m}": f"p {a}" for m, a in ab.items()})
+    t1 = t1.rename(columns=ren)
+    note("Part 1: BA and one-sided p values against chance (1/3) by the corrected resampled t-test for the seven feature "
+         "sets (MM minimax, MX maximin, MD midpoint, mRG mRMR-G, mR mRMR, rand random, all six traits); k* (folds) "
+         "lists each chosen k* with its number of outer folds.")
+    table(t1, nd={c: 3 for c in t1.columns if c.startswith(("BA", "p "))})
+    t2 = pd.DataFrame({"Variant": t["Variant"]})
+    for k in (2, 3):
+        for m in ["minimax", "maximin", "midpoint", "mrmr_g", "mrmr"]:
+            c = f"regret_k{k}_{m}"
+            if c in t:
+                t2[f"k={k} {ab[m]}"] = 1e3 * t[c]
+        if f"best_other_k{k}" in t:
+            t2[f"k={k} best other"] = t[f"best_other_k{k}"]
+    note("Part 2: mean held-out regret (×10^-3) over the outer folds; 'best other' is the competitor with the smallest regret.")
+    table(t2, nd={c: 3 for c in t2.columns})
+    t3 = pd.DataFrame({"Variant": t["Variant"]})
+    for m in ["minimax", "maximin", "midpoint", "mrmr_g", "mrmr"]:
+        for ix, nm in (("nogueira", "Nogueira"), ("sechidis", "Sechidis")):
+            c = f"{ix}_d5_k2_{m}"
+            if c in t:
+                t3[f"{nm} {ab[m]}"] = t[c]
+    note("Part 3: stability at k = 2 (Nogueira and Sechidis indices on the five candidate traits).")
+    table(t3, nd={c: 2 for c in t3.columns})
+    note("Variants: mM_only (records in mM only), ssd_combined (gap-filled SSD), cap2000 (filter at 2,000 mM), thr_lo "
+         "and thr_hi (thresholds 180/450 and 220/550 mM), no_pct (percent records removed), no_syn (synonym matches "
+         "removed). Each variant changes the data (the labelled species, their labels or, for ssd_combined, the SSD "
+         "values), so BA values are descriptive comparisons of different data sets. One-sided p < 0.05 occurs for 5 of "
+         "the 7 feature sets with mM_only and for 2 with no_pct; the smallest p value (0.005) is above the Holm threshold "
+         "0.05/56 for the 56 tests (8 data sets × 7 feature sets).")
+
+path = OUT / "Supplementary_Material.docx"
+doc.save(path)
+print("->", path)

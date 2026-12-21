@@ -1,0 +1,100 @@
+{
+  "n": 350,
+  "k": 2,
+  "reps": 20,
+  "p": 12,
+  "mean_m": 4.1,
+  "mean_ARI": 0.9891,
+  "summary": [
+    {
+      "method": "maximin",
+      "BA": 0.4765,
+      "regret_test": 0.0001,
+      "hit_informative": 0.975,
+      "both_informative": 0.95,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 0.9,
+      "stability_features": 0.1726
+    },
+    {
+      "method": "midpoint",
+      "BA": 0.4765,
+      "regret_test": 0.0001,
+      "hit_informative": 0.975,
+      "both_informative": 0.95,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 0.9,
+      "stability_features": 0.1726
+    },
+    {
+      "method": "minimax",
+      "BA": 0.4765,
+      "regret_test": 0.0001,
+      "hit_informative": 0.975,
+      "both_informative": 0.95,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 0.9,
+      "stability_features": 0.1726
+    },
+    {
+      "method": "minimax_no_pi",
+      "BA": 0.4717,
+      "regret_test": 0.0002,
+      "hit_informative": 0.95,
+      "both_informative": 0.9,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 0.8053,
+      "stability_features": 0.1568
+    },
+    {
+      "method": "minimax_no_q",
+      "BA": 0.4802,
+      "regret_test": 0.0001,
+      "hit_informative": 1.0,
+      "both_informative": 1.0,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 1.0,
+      "stability_features": 0.2011
+    },
+    {
+      "method": "minimax_no_r",
+      "BA": 0.4765,
+      "regret_test": 0.0001,
+      "hit_informative": 0.975,
+      "both_informative": 0.95,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 0.9,
+      "stability_features": 0.1726
+    },
+    {
+      "method": "minimax_no_rho",
+      "BA": 0.4802,
+      "regret_test": 0.0001,
+      "hit_informative": 1.0,
+      "both_informative": 1.0,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 1.0,
+      "stability_features": 0.2011
+    },
+    {
+      "method": "mrmr",
+      "BA": 0.4729,
+      "regret_test": 0.0001,
+      "hit_informative": 1.0,
+      "both_informative": 1.0,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 1.0,
+      "stability_features": 0.2547
+    },
+    {
+      "method": "mrmr_g",
+      "BA": 0.4733,
+      "regret_test": 0.0012,
+      "hit_informative": 0.975,
+      "both_informative": 0.95,
+      "distinct_true_groups": 2.0,
+      "stability_groups": 0.9,
+      "stability_features": 0.1758
+    }
+  ]
+}

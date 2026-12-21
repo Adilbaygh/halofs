@@ -1,0 +1,37 @@
+"""Coverage function (eq. (4)) and the feasible set of decisions F_k.
+
+Convention: the coefficient matrix A has shape (p, m);
+row j -- original trait, column g -- group (its representative trait). Indices start at 0.
+"""
+
+from __future__ import annotations
+
+from itertools import combinations
+from typing import Iterable, Sequence
+
+import numpy as np
+
+
+def feasible_sets(m: int, k: int) -> list[tuple[int, ...]]:
+    """Feasible set F_k = {S subset {0..m-1} : |S| = k}, in lexicographic order."""
+    if not 1 <= k <= m:
+        raise ValueError(f"1 <= k <= m is required, k={k}, m={m}")
+    return list(combinations(range(m), k))
+
+
+def row_max(M: np.ndarray, idx: Iterable[int]) -> np.ndarray:
+    """Row-wise maximum over the columns idx; 0 for an empty idx, as in eqs. (7)-(9)."""
+    idx = list(idx)
+    if not idx:
+        return np.zeros(M.shape[0])
+    return M[:, idx].max(axis=1)
+
+
+def coverage_score(A: np.ndarray, S: Sequence[int], w: np.ndarray) -> float:
+    """Eq. (4): F_A(S) = sum_j w_j max_{g in S} a_jg,  F_A(empty) = 0."""
+    return float(np.asarray(w) @ row_max(np.asarray(A, dtype=float), S))
+
+
+def default_weights(p: int) -> np.ndarray:
+    """Default choice: w_j = 1/p."""
+    return np.full(p, 1.0 / p)

@@ -15,6 +15,7 @@ Run:  python scripts/13_ablation_fixed.py --repeats 3  ->  results/tables/ablati
 import argparse
 import copy
 import json
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -27,7 +28,7 @@ from halofs.evaluation.heldout import heldout_regret, heldout_scenarios
 from halofs.evaluation.stability_index import indicators, nogueira_stability, sechidis_stability, similarity_matrix
 from halofs.grouping import pairwise_spearman_abs
 from halofs.optimization.minimax import regret_of
-from halofs.pipeline import fit_selector
+from halofs.pipeline import fit_selector, n_groups
 
 VARIANTS = {"full": (), "no_q": ("q",), "no_r": ("r",), "no_pi": ("pi",), "no_rho": ("rho",)}
 
@@ -35,11 +36,16 @@ VARIANTS = {"full": (), "no_q": ("q",), "no_r": ("r",), "no_pi": ("pi",), "no_rh
 def one(X, y, b, tr, te, cfg, rep, fold, seed, ks, n_test):
     rows = []
     opts = dict(log=cfg["selection"].get("log_transform", True), skew_threshold=cfg["selection"].get("skew_threshold", 1.0))
+    m = n_groups(X[tr], cfg)
     for k in ks:
+        if k > m:
+            warnings.warn(f"Skipping infeasible ablation (rep={rep}, fold={fold}, k={k}, m={m})",
+                          RuntimeWarning, stacklevel=2)
+            continue
         try:
             full = fit_selector(X[tr], y[tr], b[tr], k, cfg, seed)
-        except ValueError:
-            continue
+        except ValueError as exc:
+            raise ValueError(f"Ablation selection failed (rep={rep}, fold={fold}, k={k}): {exc}") from exc
         L, U, w = full.intervals.L, full.intervals.U, full.extras["w"]
         scen = heldout_scenarios(full, X[te], y[te], b[te], cfg, n_test, seed + 7)
         for name, abl in VARIANTS.items():
@@ -81,6 +87,8 @@ def main():
     out = Parallel(n_jobs=args.jobs)(delayed(one)(X, y, b, tr, te, cfg, rep, fold, s, args.k, args.test_scenarios)
                                      for tr, te, rep, fold, s in tasks)
     df = pd.DataFrame([r for o in out for r in o])
+    if df.empty:
+        raise ValueError("No feasible ablation folds for the requested k values")
     T = ROOT / "results/tables"
     T.mkdir(parents=True, exist_ok=True)
     df.to_csv(T / "ablation_fixed.csv", index=False)

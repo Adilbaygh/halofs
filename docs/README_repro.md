@@ -14,12 +14,12 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | Path | Content |
 |---|---|
 | `src/halofs/` | library: data loading and label construction, grouping, relevance, scenarios and interval bounds, exact minimax regret solver (Theorem 1), baselines (mRMR, mRMR-G, random), evaluation (CV, held-out regret, box coverage, stability, corrected t-test) |
-| `scripts/` | numbered scripts; `06_experiments.py` is the main nested cross-validation |
+| `scripts/` | numbered scripts; `06_experiments.py` is the main nested cross-validation; `verify_inputs.py` checks the two source-data files and `verify_public_results.py` audits the published fold-level results (see "Checking inputs and creating an archive") |
 | `configs/` | `default.yaml` (main parameters; settings fixed in the scripts, such as the lighter inner-CV selector and the held-out scenarios, are listed in `RULES.md`), `synthetic_regimes.yaml` (pre-specified synthetic grid) |
 | `docs/` | this guide and `RULES.md`; `17_export_package.py` copies both into the standalone package it builds |
-| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter) |
-| `run_revision5.sh` | one command that regenerates every result except the solver run times (`10_runtime.py`) and exports a standalone copy of the public package to `results/package/`, which is not tracked (about 1.5 h on 4 cores) |
-| `results/tables/species_table.csv` | not in the public version (see "Source data"; `.gitignore` keeps it out); written by `14_label_checks.py`: all 655 eHALOPH species matched to TRY with at least one retained salinity value, and the 3 matched species whose values were all removed by the plausibility filter: match type (accepted name / synonym), retained records and units, `[L, U]` in mM, admissible classes, label or exclusion reason, flags (near a threshold, percent records, records above 2000 mM); `row` is the row number used in the folds and predictions of the main analysis (the same numbering is used by `ssd_combined`, `no_syn` and the `tau` sweep; `mM_only`, `cap2000`, `thr_lo`, `thr_hi` and `no_pct` number other species sets; in a rerun, the predictions and splits give the species name in `species` / `test_species`, which the public version leaves out) |
+| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter; since the code review of 21 December 2026 also cross-validation folds, ablation, public export, the corrected t-tests in `paper_tables.xlsx`, edge cases of the selectors and the tie rule of the minimax solver) |
+| `run_revision5.sh` | one command that checks the source data, regenerates every result except the solver run times (`10_runtime.py`), audits the new fold-level results and exports a standalone copy of the public package to `results/package/`, which is not tracked (about 1.5 h on 4 cores) |
+| `results/tables/species_table.csv` | not in the public version (see "Source data"; `.gitignore` keeps it out); written by `14_label_checks.py`: all 655 eHALOPH species matched to TRY with at least one retained salinity value, and the 3 matched species whose values were all removed by the plausibility filter: match type (accepted name / synonym), retained records and units, `[L, U]` in mM, admissible classes, label or exclusion reason, flags (near a threshold, percent records, records above 2000 mM); `row` is the row number used in the folds and predictions of the main analysis (the same numbering is used by `ssd_combined`, `no_syn` and the `tau` sweep; `mM_only`, `cap2000`, `thr_lo`, `thr_hi` and `no_pct` number other species sets; the predictions and splits give row numbers only, also in a rerun; with `--private-species`, `06_experiments.py` writes the row-to-name map `data/interim/<tag>/fold_species_names.json`, which is never committed or exported) |
 | `results/tables/label_checks.xlsx` | not in the public version; written and kept out in the same way: unit table, alternative labelling rules and class changes, record-level values for matched species, near-threshold and percent records |
 | `results/tables/exp_main_*` | main experiment: `folds.csv` (BA, regret on the training box and on held-out scenarios, per fold, `k` and method; box coverage as `cov_inside`, the share of held-out matrices entirely inside `[L, U]`, and `cov_below`, `cov_above`, the shares of entries below and above, so the share of entries inside reported in the paper is `1 - cov_below - cov_above`), `kstar.csv` (common and own `k*` per method and classifier, inner BA, fold sizes), `selections.csv`, `details.jsonl` (per fold and `k`: groups, representatives, `pi`, `L` and `U` (stored with 6 decimals), selected sets, regrets, certificate, all tied optima, held-out box coverage), `predictions.csv` (test predictions; `y_true`, `y_pred` are 0-based class codes, class = code + 1; the public version has no `species` column), `splits.json` (outer test rows and inner test rows, seeds; the public version has no `test_species`), `meta.json` (data summary and stability measures) |
 | `results/tables/exp_<variant>_*` | sensitivity variants: `mM_only`, `ssd_combined`, `cap2000`, `thr_lo` (180/450 mM), `thr_hi` (220/550 mM), `no_pct`, `no_syn`, and the grouping sweep `tau0.2` ... `tau0.7` |
@@ -30,7 +30,7 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the paper, sheet by sheet: unrounded where they are computed from the CSV files (except the column `BA` of sheets `2_main_by_k` and `3_table1_budgets`, a text "mean ± SD" with 3 decimals; sheet `3_table1_budgets` also gives the unrounded mean as `BA_mean`), and with the rounding of the source where they are read from a JSON summary (for example, the stability indices with 4 decimals from `exp_<tag>_meta.json` and the regrets with 6 decimals from `ablation_fixed.json`); the Section 2.1 counts are in `label_checks.json` and the run times in `runtime.json` |
 | `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S10 cited in the manuscript (`18_supplementary.py`) |
 | `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`) |
-| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
+| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log` and `rev5_tests.log`, written again on 21 December 2026 after the code review, and the new `rev5_public_check.log` and `rev5_result_audit.log` (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
 
 ## Source data (not redistributed)
 
@@ -53,7 +53,8 @@ eHALOPH export. The public version also leaves the species names out of the fold
 the classes of the main analysis with those of the threshold and cap variants species by species would
 narrow some species' eHALOPH values (to bands 20–50 mM wide at the class thresholds, or to values above
 2000 mM); these files still give the row number and the true and predicted class of every
-test row, and a rerun with the raw files writes them with the species names. We have asked the eHALOPH
+test row, and a rerun writes them in the same form (see "Checking inputs and creating an archive" for a
+local map of the names). We have asked the eHALOPH
 team for permission to publish the species-level files. Apart from the classes of these unnamed rows, the
 public files quote 21 eHALOPH values with their species: the 19 values removed by the plausibility filter
 (`label_checks.json`,
@@ -70,27 +71,50 @@ Python 3.10 or later; the run in this package used the versions recorded in `MAN
 minimum versions).
 
 ```bash
-python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                   # or requirements-lock.txt for the exact versions
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-lock.txt              # or requirements.txt for minimum versions
 python -m pytest -q                               # unit tests
 bash run_revision5.sh                             # all results except the solver run times (about 1.5 h on 4 cores)
 ```
 
-The command blocks in this file are for bash; on Windows, run them in WSL (Windows Subsystem for Linux)
-with a Linux Python environment. In PowerShell (not Command Prompt), the three lines before
-`bash run_revision5.sh` also work if `python -m venv .venv` and `.venv\Scripts\activate` are typed as two
-commands; if PowerShell refuses to run the activation script, first run
-`Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
-A rerun writes into `results/` and overwrites the published files, the fold-level files now with the
-species names; `git status` shows what changed, and `git checkout -- results` restores the published
-files. `10_runtime.py` is run on its own; `run_revision5.sh` ends by exporting the public package
-(`17_export_package.py --public`) to `results/package/`, which is not tracked.
+The command blocks in this file are for bash. On Windows, the Python commands also work in PowerShell with
+the environment's Python called directly (`.venv\Scripts\python.exe -m pytest -q`, see `README.md`), and the full
+rerun works in Git Bash (part of Git for Windows): `PYTHON=.venv/Scripts/python.exe PYTHONUTF8=1 bash run_revision5.sh`
+(`PYTHONUTF8=1` makes the logs UTF-8, as on Linux). A rerun writes into `results/` and overwrites the published
+files; `git status` shows what changed, and `git checkout -- results` restores the published files. On Windows the
+rewritten text files have CRLF line ends, so `git status` lists them even where their content is the same.
+`10_runtime.py` is run on its own. `run_revision5.sh` first checks the source data (`verify_inputs.py`) and ends by
+auditing the new fold-level results (`verify_public_results.py`, `tests/test_result_audit.py`) and exporting the
+public package (`17_export_package.py --public --from-rerun`) to `results/package/`, which is not tracked.
 
 Without the source data, the tables, figures and supplement can be rebuilt from the published results:
 
 ```bash
+python scripts/verify_public_results.py
 python scripts/16_stability_ties.py --tag main && python scripts/07_paper_tables.py && python scripts/18_supplementary.py
 ```
+
+### Checking inputs and creating an archive
+
+`python scripts/verify_inputs.py` checks that both source-data files in `data/raw/` have the sizes and SHA-256
+checksums given in `MANIFEST.json` (`raw_inputs`); a later export of either database may have the same file
+name and other contents. `run_revision5.sh` runs this check before it changes any result.
+
+`python scripts/verify_public_results.py` needs no source data. It reads the published fold-level files,
+checks the row partitions of the folds, recomputes the balanced accuracy of the non-random selectors from the
+predictions and replays the minimax, maximin and midpoint choices from the stored interval bounds (6 decimals)
+with uniform weights; it does not retrain models, check genus membership or recompute the random subsets.
+
+`python scripts/17_export_package.py --public` (the default) copies the code, the documentation and the
+published results into `results/package/halofs_reproducibility_package/`, with a dated ZIP beside it and a
+`MANIFEST.json` that lists every packaged file; the export section of that manifest records the software and
+whether the source data were checked (`raw_inputs_verified`; without the source data the export still works).
+The package leaves out the source data, the two species-level tables and every species name. It includes
+`LICENSE`, `README.md` and `CITATION.cff`, so it names the authors: it is not a copy for double-blind review.
+`run_revision5.sh` passes `--from-rerun`, which records the environment of the new run. `--private` builds a
+separate local copy with the two species-level tables; `06_experiments.py --private-species` writes, for the
+variant and settings given, a local row-to-name map, `data/interim/<tag>/fold_species_names.json`, which no
+export includes.
 
 ## Where each reported result comes from
 
@@ -109,13 +133,28 @@ python scripts/16_stability_ties.py --tag main && python scripts/07_paper_tables
 | Supplementary Tables S1–S10 | `18_supplementary.py` | `results/supplementary/Supplementary_Material.docx` |
 | Grouping threshold sweep | `06_experiments.py --tau-rho <t> --no-inner --repeats 2 --tag tau<t>` | `exp_tau<t>_*`, sheet `7_tau_rho` |
 
-All random seeds are fixed (see `RULES.md`, rules 6, 7, 15, 19, 24 and 25, and `seeds` in `MANIFEST.json`), so a
-rerun with the same software versions reproduces the computed values exactly; files that also record the run
-time or the time of writing differ in those fields only (`minutes` in `exp_*_meta.json` and in the 14
-experiment logs that print it, the test duration in `rev5_tests.log`, the creation and modification times in
-`paper_tables.xlsx` and the zip entry times in `Supplementary_Material.docx`). `paper_tables.xlsx` was
-written by pandas with XlsxWriter, which pandas uses when it is installed; without it (it is not in
-`requirements-lock.txt`), pandas writes the same values with openpyxl, in a file whose bytes differ. The
-PNG figures can also differ in their pixels, though not in the values they show, from one operating system
-to another (font rendering): `fig1_BA_vs_k.png` was drawn on Windows 11 and `fig2_regret_stability.png`
-on Linux. Other versions of the numerical libraries can change the last digits.
+All random seeds are fixed (see `RULES.md`, rules 6, 7, 15, 19, 24 and 25, and `seeds` in `MANIFEST.json`), so
+a rerun with the same software versions on Linux, where the published files were computed, reproduces the
+computed values exactly; files that also record the run time or the time of writing differ in those fields
+only (`minutes` in `exp_*_meta.json` and in the 14 experiment logs that print it, the test duration in
+`rev5_tests.log`, the creation and modification times in `paper_tables.xlsx` and the zip entry times in
+`Supplementary_Material.docx`). On another operating system the numerical libraries can round differently in
+the last digits, and iterative steps can carry such differences further. A full rerun on Windows 11 on 21
+December 2026, after the code review of that day (software versions in `updated` in `MANIFEST.json`), gave the
+same folds, selections, predictions, outer-fold balanced accuracies, label checks, full-data fit and tie
+results as the published files; the interval bounds differed in the sixth decimal and, with them, regrets and
+p-values in the third or fourth significant digit and the box coverages by the few held-out entries near a
+bound. A few near-ties went the other way, mostly in the inner cross-validation: this changed some inner
+balanced accuracies and, in one fold of `thr_lo`, the chosen `k*` (3 instead of 2); in the synthetic regimes,
+three of the 2,160 pairs of replicate and budget gave another selection for one method (at `k` = 2 the
+criteria then disagree in 105 replicates instead of 104). On that computer, the code before the review gave
+the same results as the code after it for `mM_only` and `thr_lo`, two of the variants with such differences,
+so the differences come from the operating system, not from the review. On Linux, the code after the review
+reproduces the published synthetic files (`synthetic_correlated_k2.*` and `synthetic_regimes*`) byte for byte.
+The published result files are those of the Linux run of 7 December 2026; `paper_tables.xlsx`,
+`rev5_tables.log` and `rev5_tests.log` were written again from them on 21 December 2026. `paper_tables.xlsx`
+was first written by pandas with XlsxWriter, which pandas uses when it is installed; without it (it is not in
+`requirements-lock.txt`), pandas writes the same values with openpyxl, in a file whose bytes differ, as for
+the copy of 21 December 2026. The PNG figures can also differ in their pixels, though not in the values they
+show, from one operating system to another (font rendering): `fig1_BA_vs_k.png` was drawn on Windows 11 and
+`fig2_regret_stability.png` on Linux. Other versions of the numerical libraries can change the last digits.

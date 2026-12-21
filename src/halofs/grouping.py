@@ -9,19 +9,24 @@ from scipy.stats import spearmanr
 
 
 def spearman_abs(X: np.ndarray) -> np.ndarray:
-    """|rho_jl|; correlation 0 for a constant column, 1 with itself (see Section 2.2)."""
+    """|rho_jl|; constant columns get zero throughout, varying columns have diagonal 1 (see Section 2.2)."""
+    X = np.asarray(X, dtype=float)
     p = X.shape[1]
-    const = np.nanstd(X, axis=0) == 0
-    rho = np.eye(p)
-    if p > 1:
-        r = spearmanr(X, nan_policy="omit").statistic
-        r = np.atleast_2d(np.asarray(r, dtype=float))
-        if r.shape != (p, p):  # spearmanr returns a scalar when p == 2
-            r = np.array([[1.0, float(r)], [float(r), 1.0]])
-        rho = np.nan_to_num(np.abs(r), nan=0.0)
-    rho[const, :] = 0.0
-    rho[:, const] = 0.0
-    np.fill_diagonal(rho, (~const).astype(float))
+    # A repeated non-integer value can have a nonzero floating-point std.
+    # Exclude constant and empty columns before calling scipy.stats.spearmanr.
+    observed = ~np.isnan(X)
+    lower = np.min(X, axis=0, where=observed, initial=np.inf)
+    upper = np.max(X, axis=0, where=observed, initial=-np.inf)
+    varying = np.flatnonzero(upper > lower)
+    rho = np.zeros((p, p))
+    if varying.size > 1:
+        data = X if varying.size == p else X[:, varying]
+        r = np.asarray(spearmanr(data, nan_policy="omit").statistic, dtype=float)
+        if varying.size == 2:  # SciPy returns a single off-diagonal coefficient.
+            value = r.item()
+            r = np.array([[1.0, value], [value, 1.0]])
+        rho[np.ix_(varying, varying)] = np.nan_to_num(np.abs(r), nan=0.0)
+    rho[varying, varying] = 1.0
     return rho
 
 

@@ -5,7 +5,7 @@ Structure (in every replicate):
   * the class (3 classes) depends only on factors 1 and 2: factor 1 is strong, factor 2 weak;
   * the traits of group 1 are heavily missing (55 %), the others 15 %;
   * genus blocks (60) -- grouped bootstrap as in the real data.
-Evaluation: correct recovery of the groups (ARI), share of informative groups found,
+Evaluation: correct recovery of the groups (ARI on retained traits), share of informative groups found,
 decision loss on independent scenarios, BA and stability (Nogueira).
 Methods: minimax, maximin, midpoint, mRMR-G (k groups among the representatives), mRMR (k traits
 among the candidate traits). Ablation (revision of 5 December 2026): minimax selectors with q, r, pi
@@ -57,15 +57,25 @@ def true_groups_of(fs, feats):
     return {int(f) // P_PER for f in feats}
 
 
+def grouping_ari(kept, groups):
+    """Compute ARI on the traits retained by q_min. Groups use indices local to kept."""
+    kept = np.asarray(kept, dtype=int)
+    labels = np.full(len(kept), -1, dtype=int)
+    for g, group in enumerate(groups):
+        for j in group:
+            if not 0 <= j < len(kept) or labels[j] != -1:
+                raise ValueError("Groups must partition the retained traits")
+            labels[j] = g
+    if np.any(labels == -1):
+        raise ValueError("Groups must cover all retained traits")
+    return adjusted_rand_score(kept // P_PER, labels)
+
+
 def one_rep(r, cfg, n, k):
     X, y, blocks = make_data(n, 1000 + r)
     tr, te = outer_splits(y, blocks, 4, r)[0]
     fs = fit_selector(X[tr], y[tr], blocks[tr], k, cfg, r)
-    labels = np.empty(X.shape[1], int)
-    for g, G in enumerate(fs.groups):
-        for j in G:
-            labels[fs.kept[j]] = g
-    ari = adjusted_rand_score(np.arange(X.shape[1]) // P_PER, labels)
+    ari = grouping_ari(fs.kept, fs.groups)
     scen = heldout_scenarios(fs, X[te], y[te], blocks[te], cfg, 10, r + 5)
     w = fs.extras["w"]
     out = {"rep": r, "m": len(fs.groups), "ARI": ari}

@@ -51,9 +51,10 @@ This file lists every rule that the manuscript summarises in one line. Module na
    Fold and inner-split membership is stored in `results/tables/exp_<tag>_splits.json`. Row numbers index
    the data set of that run (for `main`, `ssd_combined`, `no_syn` (the 314 name-matched species, rows 0-313)
    and the `tau` sweep they equal `row` in `species_table.csv`; `mM_only`, `cap2000`, `thr_lo`, `thr_hi` and
-   `no_pct` number a different species set), so `test_species` and the `species` column of
-   `exp_<tag>_predictions.csv` give the eHALOPH name of every row in a rerun (the public version of the package
-   leaves both out; see `README_repro.md`, "Source data"). `y_true` and `y_pred` are 0-based class
+   `no_pct` number a different species set). Splits and predictions hold row numbers only; with
+   `--private-species`, `06_experiments.py` also writes a local row-to-name map,
+   `data/interim/<tag>/fold_species_names.json`, which is never committed or exported (see `README_repro.md`,
+   "Source data"). `y_true` and `y_pred` are 0-based class
    codes for the thresholds of that run (`thresholds` in `exp_<tag>_meta.json`): 0 = below the first
    threshold, 1 = between the thresholds, 2 = at or above the second (class label = code + 1); for the main
    analysis 0 = below 200 mM, 1 = 200 to 500 mM, 2 = 500 mM and above, for `thr_lo` the thresholds are
@@ -85,9 +86,11 @@ This file lists every rule that the manuscript summarises in one line. Module na
     Spearman |rho| on the same imputed matrix (constant column → 0), all recomputed in every scenario;
     clipped to [0, 1]. `L = min`, `U = max` over scenarios (`eta = 0`).
 15. **Optimisation**: exact enumeration of all `C(m,k)` subsets; `D(S,T)` by Theorem 1; `R(S) = max_T -D(S,T)`.
-    Minimax tie-break: smallest `R` (tolerance 1e-9), then larger midpoint score, then lexicographic order of
-    group indices. Maximin and midpoint: first maximiser in lexicographic order (`np.argmax`). All tied optima
-    are stored (`exp_<tag>_details.jsonl`, key `ties`) and their effect is analysed in `16_stability_ties.py`
+    Minimax tie-break: smallest `R`, where values within `1e-12 * max(1, |R_min|)` of the minimum count as
+    equal (they differ only by floating-point rounding; a real difference is never rounded away), then larger
+    midpoint score, then lexicographic order of group indices. Maximin and midpoint: first maximiser in
+    lexicographic order (`np.argmax`). A separate diagnostic tolerance of 1e-9 lists all tied and near-tied
+    optima (`exp_<tag>_details.jsonl`, key `ties`); their effect is analysed in `16_stability_ties.py`
     (1000 draws, each taking one tied optimum per fold uniformly at random from `default_rng(2026)`, and, for
     each of the 720 orderings of the six traits, the first tied subset when the groups are ordered by their
     first trait in that ordering).
@@ -123,7 +126,7 @@ This file lists every rule that the manuscript summarises in one line. Module na
     information is biased upwards relative to the training part (about 280 species).
 22. **Corrected resampled t-test** (Nadeau and Bengio, 2003; Bouckaert and Frank, 2004):
     `t = mean(d) / sqrt((1/J + n_te/n_tr) var(d))`, `df = J - 1 = 14` for `J = 15` folds (`J = 10`,
-    `df = 9` at `k = 4`, which exists in 10 folds), `n_tr`, `n_te` the mean fold sizes. Error bars in Fig. 1 are plain standard errors across folds (descriptive only).
+    `df = 9` at `k = 4`, which exists in 10 folds), `n_tr`, `n_te` the mean sizes of the folds in each comparison. Error bars in Fig. 1 are plain standard errors across folds (descriptive only).
 23. **Stability** over the outer training parts in which `k <= m_tr` (all 15 for `k <= 3`; 10 for `k = 4` in
     the main data, where the group-level index is degenerate: 9 of the 10 sets cover every full-data group, and it
     is undefined when all sets do): Nogueira et al. (2018) over `d = 6` (all traits) or

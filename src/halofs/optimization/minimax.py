@@ -27,9 +27,16 @@ class MinimaxResult:
     D: np.ndarray | None = field(default=None, repr=False)  # full D(S,T) (optional)
 
 
-def _tiebreak_key(i: int, regrets: np.ndarray, mid: np.ndarray, tol: float):
-    # Smallest R; on ties, the larger midpoint score; then the predefined order.
-    return (round(regrets[i] / tol), -mid[i], i)
+def _argmin_regret(regrets: np.ndarray, mid: np.ndarray, rtol: float = 1e-12) -> int:
+    """Index of S*: smallest R; on ties, the larger midpoint score; then the predefined order.
+
+    Regrets within rtol * max(1, |R_min|) of the minimum differ only by floating-point rounding and
+    count as ties. A real difference, however small (e.g. 2e-10), is never rounded away.
+    """
+    r = np.asarray(regrets, dtype=float)
+    r_min = float(r.min())
+    tied = np.flatnonzero(r <= r_min + rtol * max(1.0, abs(r_min)))
+    return int(min(tied, key=lambda i: (-mid[i], i)))
 
 
 def solve_minimax_regret(L: np.ndarray, U: np.ndarray, w: np.ndarray, k: int,
@@ -60,7 +67,8 @@ def solve_minimax_regret(L: np.ndarray, U: np.ndarray, w: np.ndarray, k: int,
 
     worst = np.array([coverage_score(L, S, w) for S in sets])
     mids = np.array([coverage_score(mid, S, w) for S in sets])
-    best = min(range(N), key=lambda i: _tiebreak_key(i, regrets, mids, 1e-9))
+    # tol above validates the box; ties in R are resolved by _argmin_regret (RULES.md, rule 15).
+    best = _argmin_regret(regrets, mids)
     cert = None if N == 1 else float(gammas[best])
     return MinimaxResult(sets, regrets, best, sets[best], float(regrets[best]) + 0.0, cert,
                          worst, mids, D_full)

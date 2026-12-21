@@ -141,7 +141,11 @@ for k in sorted(lg.k.unique()):
     for mth in SEL:
         s = g[g.method == mth].set_index(["rep", "fold"])
         d = (s.regret_test - mm.regret_test.reindex(s.index)).values
-        t, p = corrected_ttest(d, ntr, nte) if mth != "minimax" else (np.nan, np.nan)
+        # A budget may be feasible in only some folds. Use those same pairs for the
+        # correction factor, including at k = 4, where ten folds contribute.
+        matched = ks_main.set_index(["rep", "fold"]).loc[s.index[np.isfinite(d)]]
+        t, p = (corrected_ttest(d, matched.n_train.mean(), matched.n_test.mean())
+                if mth != "minimax" else (np.nan, np.nan))
         rows.append({"k": k, "method": NAMES[mth], "n_folds": len(s), "regret_box": s.regret.mean(),
                      "regret_test_mean": s.regret_test.mean(),
                      "regret_test_max": s.regret_test_max.mean(),

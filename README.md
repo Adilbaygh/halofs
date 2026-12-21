@@ -21,28 +21,32 @@ release; the DOI will also be added here.
 ## Quick start
 
 ```bash
-python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                   # exact versions: requirements-lock.txt (Python >= 3.12)
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-lock.txt              # exact versions (Python >= 3.12); minimum versions: requirements.txt
 python -m pytest -q                               # unit tests
+python scripts/verify_public_results.py           # audit of the published fold-level results (no source data needed)
 bash run_revision5.sh                             # all results except the solver run times (about 1.5 h on 4 cores)
 ```
 
-These commands are for bash; on Windows, run them in WSL (Windows Subsystem for Linux) with a Linux Python
-environment. In PowerShell (not Command Prompt), the three lines before `bash run_revision5.sh` also work if
-`python -m venv .venv` and `.venv\Scripts\activate` are typed as two commands; if PowerShell refuses to run
-the activation script, first run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`.
+On Windows, in PowerShell, create the environment with `python -m venv .venv` and call its Python directly:
+`.venv\Scripts\python.exe -m pip install -r requirements-lock.txt`, `.venv\Scripts\python.exe -m pytest -q` and
+`.venv\Scripts\python.exe scripts\verify_public_results.py`. The full rerun needs bash: in Git Bash (part of Git for
+Windows), run `PYTHON=.venv/Scripts/python.exe PYTHONUTF8=1 bash run_revision5.sh` in the repository folder.
 
 The full rerun needs the two source-data files in `data/raw/`. They are not part of this repository;
-`docs/README_repro.md` gives their sources, versions and file names, and `MANIFEST.json` their checksums. A
-rerun writes into `results/` and overwrites the published files there; `git status` shows what changed, and
-`git checkout -- results` restores the published files.
+`docs/README_repro.md` gives their sources, versions and file names, and `MANIFEST.json` their checksums;
+`scripts/verify_inputs.py` checks both files against these checksums, and `run_revision5.sh` runs that check
+before it writes anything. A rerun writes into `results/` and overwrites the published files there; `git status`
+shows what changed, and `git checkout -- results` restores the published files.
 
 Two derived files that hold the species-level eHALOPH values of all matched species,
 `results/tables/species_table.csv` and `results/tables/label_checks.xlsx`, are not included either, because
 eHALOPH values have no open licence; `scripts/14_label_checks.py` writes them from the TRY archive and the
 eHALOPH export, and `.gitignore` keeps them out of the repository. For the same reason, the fold-level
-predictions and splits in `results/tables/` give row numbers but no species names (a rerun writes the names
-into these files). We have asked the eHALOPH team for permission to publish the species-level files. Apart
+predictions and splits in `results/tables/` give row numbers but no species names, also after a rerun;
+`scripts/06_experiments.py --private-species` writes the names to a separate local file,
+`data/interim/<tag>/fold_species_names.json`, which `.gitignore` and the package export leave out. We have
+asked the eHALOPH team for permission to publish the species-level files. Apart
 from the classes of these unnamed rows, the public files quote only 21 eHALOPH values with their species
 (`docs/README_repro.md`, "Source data").
 

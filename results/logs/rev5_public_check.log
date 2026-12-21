@@ -1,0 +1,14 @@
+k=2, folds=15, mean held-out regret=0.0004815166, matrix coverage=0.6667%, mean within-fold entry coverage=50.1227%
+k=3, folds=15, mean held-out regret=0.0004506235, matrix coverage=0.6667%, mean within-fold entry coverage=50.1227%
+Main minimax mean BA by k (available folds only)
+          size      mean
+k clf                   
+1 logreg    15  0.354385
+  rf        15  0.322751
+2 logreg    15  0.346292
+  rf        15  0.331819
+3 logreg    15  0.345502
+  rf        15  0.348464
+4 logreg    10  0.315225
+  rf        10  0.350108
+PASS: inner choices=810, solver cases=642, k<m=462, same minimax (L=0)=462, detail rows=6420, variants=14, folds=180, predictions=464998, BA=6780

@@ -28,7 +28,8 @@
 * Variants: main | mM_only | ssd_combined | cap2000 | thr_lo | thr_hi | no_pct | no_syn.
 * For the reproducibility package: exp_{tag}_details.jsonl (per fold and k: groups, representatives,
   pi, L, U, selections, regret, certificate, ties, box coverage), exp_{tag}_predictions.csv,
-  exp_{tag}_splits.json (outer and inner folds, seeds).
+  exp_{tag}_splits.json (outer and inner folds, seeds). These files use row indices only.
+  --private-species saves a separate local row-to-name map under data/interim/{tag}/.
 
 Seeds: outer split seed+rep; fold seed s = seed + 100*rep + fold; inner split s;
 pi bootstrap s; scenarios s+1; test scenarios s+7; outer random subsets default_rng(s);
@@ -41,6 +42,7 @@ Run:
 import argparse
 import copy
 import json
+import re
 import time
 
 import numpy as np
@@ -142,7 +144,7 @@ def tied_sets(values, sets, best):
     return [list(sets[i]) for i in np.flatnonzero(np.abs(np.asarray(values) - best) <= tol)]
 
 
-def run_fold(X, y, blocks, tr, te, cfg, ks, rep, fold, seed, do_inner, n_test_scen, inner_clfs, traits, species=None):
+def run_fold(X, y, blocks, tr, te, cfg, ks, rep, fold, seed, do_inner, n_test_scen, inner_clfs, traits):
     rows, sel_rows, det_rows, pred_rows = [], [], [], []
     rng = np.random.default_rng(seed)
     p = X.shape[1]
@@ -158,14 +160,13 @@ def run_fold(X, y, blocks, tr, te, cfg, ks, rep, fold, seed, do_inner, n_test_sc
 
     def record_pred(k, method, clf, r):
         pred_rows.extend(dict(rep=rep, fold=fold, k=k, method=method, clf=clf, row=int(i),
-                              species=None if species is None else str(species[i]), y_true=int(t),
-                              y_pred=int(pp)) for i, t, pp in zip(te, y[te], r["pred"]))
+                              y_true=int(t), y_pred=int(pp)) for i, t, pp in zip(te, y[te], r["pred"]))
 
     for k in ks:
         try:
             fs = fit_selector(X[tr], y[tr], blocks[tr], k, cfg, seed)
-        except ValueError:
-            continue
+        except ValueError as exc:
+            raise ValueError(f"Outer selection failed (rep={rep}, fold={fold}, k={k}): {exc}") from exc
         L, U, w = fs.intervals.L, fs.intervals.U, fs.extras["w"]
         scen = heldout_scenarios(fs, X[te], y[te], blocks[te], cfg, n_test_scen, seed + 7)
         cov = box_coverage(scen, L, U)
@@ -225,7 +226,6 @@ def run_fold(X, y, blocks, tr, te, cfg, ks, rep, fold, seed, do_inner, n_test_sc
                  n_train=len(tr), n_test=len(te), m_train=m_tr, n_candidates=len(cand),
                  test_support=np.bincount(y[te], minlength=3).tolist())
     split = dict(rep=rep, fold=fold, seed=seed, test_rows=[int(i) for i in te],
-                 test_species=None if species is None else [str(species[i]) for i in te],
                  inner_test_rows=[[int(tr[i]) for i in ite] for _, ite in inner])
     return rows, sel_rows, kinfo, det_rows, pred_rows, split
 
@@ -274,6 +274,8 @@ def main():
     ap.add_argument("--inner-rf", action="store_true", help="also select each method's own k* for the random forest")
     ap.add_argument("--test-scenarios", type=int, default=20, help="number of test-part bootstrap resamples")
     ap.add_argument("--tag", default=None, help="name of the result files (default: variant)")
+    ap.add_argument("--private-species", action="store_true",
+                    help="save a private row-to-species map under data/interim/<tag>/ only")
     args = ap.parse_args()
     cfg = load_config(args.config)
     v = dict(VARIANTS[args.variant])
@@ -284,6 +286,8 @@ def main():
     if args.ablate:
         cfg["selection"]["ablate"] = args.ablate
     tag = args.tag or args.variant
+    if args.private_species and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", tag):
+        ap.error("--private-species requires a simple tag, e.g. 'main' or 'tau0.3'")
     inner_clfs = ["logreg", "rf"] if args.inner_rf else ["logreg"]
     t0 = time.time()
     print(f"[{tag}] data:")
@@ -298,8 +302,7 @@ def main():
         for fold, (tr, te) in enumerate(outer_splits(y, blocks, cfg["evaluation"]["outer_splits"], cfg["seed"] + rep)):
             tasks.append((tr, te, rep, fold, cfg["seed"] + 100 * rep + fold))
     out = Parallel(n_jobs=args.jobs)(delayed(run_fold)(X, y, blocks, tr, te, cfg, ks, rep, fold, s,
-                                                       not args.no_inner, args.test_scenarios, inner_clfs, traits,
-                                                       ds["eh_species"].to_numpy())
+                                                       not args.no_inner, args.test_scenarios, inner_clfs, traits)
                                      for tr, te, rep, fold, s in tasks)
     res = pd.DataFrame([r for o in out for r in o[0]])
     sel = pd.DataFrame([r for o in out for r in o[1]])
@@ -315,6 +318,11 @@ def main():
                 fh.write(json.dumps(d, default=float) + "\n")
     pd.DataFrame([r for o in out for r in o[4]]).to_csv(od / f"exp_{tag}_predictions.csv", index=False)
     (od / f"exp_{tag}_splits.json").write_text(json.dumps([o[5] for o in out]), encoding="utf-8")
+    if args.private_species:
+        private_dir = ROOT / "data/interim" / tag
+        private_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        names = {str(i): str(name) for i, name in enumerate(ds["eh_species"])}
+        (private_dir / "fold_species_names.json").write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
     # stability: reference groups and similarity matrix from the full data
     rho_full = pairwise_spearman_abs(X, cfg["selection"].get("min_pairs", 20))
     C = similarity_matrix(rho_full, cfg["selection"]["tau_rho"])

@@ -5,8 +5,8 @@ Interval Uncertainty: A Case Study on Halophyte Salinity Records" by Adilbay Kud
 Oteshova (Karakalpak State University named after Berdakh, Nukus, Uzbekistan), prepared for the
 International Conference on Applied Innovations in IT (ICAIIT).
 
-A release of this repository will be archived on Zenodo, and the published paper will cite the DOI of that
-release; the DOI will also be added here.
+Version 1.0.0 of this repository is archived on Zenodo, doi:
+[10.5281/zenodo.25511593](https://doi.org/10.5281/zenodo.25511593); the paper cites this DOI.
 
 ## Start here
 
@@ -86,8 +86,8 @@ match.
 
 ## How to cite
 
-Cite this repository as given in `CITATION.cff` (on GitHub: "Cite this repository"); once the Zenodo
-release exists, cite the DOI shown on its Zenodo record. Please also cite the source data, that is, TRY as
+Cite this repository as given in `CITATION.cff` (on GitHub: "Cite this repository"), with the DOI of its
+Zenodo record, 10.5281/zenodo.25511593. Please also cite the source data, that is, TRY as
 described in `docs/README_repro.md`, "Source data", and eHALOPH as J. Santos, M. Al-Azzawi, J. Aronson and
 T. J. Flowers (2016), Plant and Cell Physiology 57(1): e10, doi: 10.1093/pcp/pcv155, with
 https://ehaloph.uc.pt.

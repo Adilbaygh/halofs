@@ -27,6 +27,23 @@ class MinimaxResult:
     D: np.ndarray | None = field(default=None, repr=False)  # full D(S,T) (optional)
 
 
+def _check_inputs(L, U, w, tol: float = 1e-12):
+    """Inputs of the solvers: finite L and U of the same shape p x m with 0 <= L <= U <= 1, and p finite,
+    nonnegative weights w that sum to 1 (RULES.md, rule 26). NaN would pass the comparisons silently."""
+    L = np.asarray(L, dtype=float)
+    U = L if U is None else np.asarray(U, dtype=float)
+    if L.ndim != 2 or L.shape != U.shape:
+        raise ValueError("L and U must have the same shape")
+    if not (np.isfinite(L).all() and np.isfinite(U).all()):
+        raise ValueError("L and U must be finite")
+    if np.any(L > U + tol) or L.min() < -tol or U.max() > 1 + tol:
+        raise ValueError("condition 0 <= L <= U <= 1 is violated")
+    w = np.asarray(w, dtype=float)
+    if w.shape != (L.shape[0],) or not np.isfinite(w).all() or np.any(w < 0) or abs(w.sum() - 1.0) > 1e-9:
+        raise ValueError("w must hold p finite nonnegative weights that sum to 1")
+    return L, U, w
+
+
 def _argmin_regret(regrets: np.ndarray, mid: np.ndarray, rtol: float = 1e-12) -> int:
     """Index of S*: smallest R; on ties, the larger midpoint score; then the predefined order.
 
@@ -42,12 +59,7 @@ def _argmin_regret(regrets: np.ndarray, mid: np.ndarray, rtol: float = 1e-12) ->
 def solve_minimax_regret(L: np.ndarray, U: np.ndarray, w: np.ndarray, k: int,
                          keep_matrix: bool = False, tol: float = 1e-12) -> MinimaxResult:
     """Eq. (6) with eq. (11): S* in argmin_S max_T {-D(S,T)}, with the certificate Gamma(S*)."""
-    L = np.asarray(L, dtype=float)
-    U = np.asarray(U, dtype=float)
-    if L.shape != U.shape:
-        raise ValueError("L and U must have the same shape")
-    if np.any(L > U + tol) or L.min() < -tol or U.max() > 1 + tol:
-        raise ValueError("condition 0 <= L <= U <= 1 is violated")
+    L, U, w = _check_inputs(L, U, w, tol)
     p, m = L.shape
     sets = feasible_sets(m, k)
     N = len(sets)
@@ -76,6 +88,7 @@ def solve_minimax_regret(L: np.ndarray, U: np.ndarray, w: np.ndarray, k: int,
 
 def solve_maximin(L: np.ndarray, w: np.ndarray, k: int) -> tuple[tuple[int, ...], float]:
     """Maximin rule: S_low in argmax_S F_L(S)."""
+    L, _, w = _check_inputs(L, None, w)
     sets = feasible_sets(L.shape[1], k)
     scores = [coverage_score(L, S, w) for S in sets]
     i = int(np.argmax(scores))
@@ -85,7 +98,8 @@ def solve_maximin(L: np.ndarray, w: np.ndarray, k: int) -> tuple[tuple[int, ...]
 def solve_midpoint(L: np.ndarray, U: np.ndarray, w: np.ndarray,
                    k: int) -> tuple[tuple[int, ...], float]:
     """S_mid: exact optimum for the midpoint matrix (used in eq. (12))."""
-    mid = (np.asarray(L) + np.asarray(U)) / 2.0
+    L, U, w = _check_inputs(L, U, w)
+    mid = (L + U) / 2.0
     sets = feasible_sets(mid.shape[1], k)
     scores = [coverage_score(mid, S, w) for S in sets]
     i = int(np.argmax(scores))
@@ -93,7 +107,11 @@ def solve_midpoint(L: np.ndarray, U: np.ndarray, w: np.ndarray,
 
 
 def regret_of(S: Sequence[int], L: np.ndarray, U: np.ndarray, w: np.ndarray, k: int) -> float:
-    """Eq. (11): R(S) for an arbitrary S."""
+    """Eq. (11): R(S) for a set S of at most k distinct groups, such as the groups of an mRMR subset. Then
+    R(S) >= 0: a feasible k-set that contains S covers at least as much (Corollary 1)."""
+    L, U, w = _check_inputs(L, U, w)
     S = tuple(sorted(S))
+    if len(set(S)) != len(S) or len(S) > k or any(not 0 <= g < L.shape[1] for g in S):
+        raise ValueError(f"S must hold at most k = {k} distinct groups of 0..{L.shape[1] - 1}: {S}")
     return max(0.0 if T == S else -exact_difference(S, T, L, U, w)
                for T in feasible_sets(L.shape[1], k))

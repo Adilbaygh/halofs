@@ -15,7 +15,11 @@ authors:
   - family-names: Oteshova
     given-names: Nargiza
     affiliation: "Karakalpak State University named after Berdakh"
+    orcid: "https://orcid.org/0009-0005-5136-9750"
 license: MIT
+version: 1.0.0
+date-released: 2026-12-22
+doi: 10.5281/zenodo.25511593
 keywords:
   - feature selection
   - minimax regret

@@ -39,6 +39,9 @@ def evaluate_subset(X_tr, y_tr, X_te, y_te, features: list[int], clf_name: str =
     are positive with |skewness| > skew_threshold in the training part are log-transformed, and the
     same mask is applied to the test part (test data are not used to determine the mask).
     This is followed by median imputation and standardization (the make_classifier pipeline).
+    The columns keep the order of `features`, the selector's output order. Logistic regression does not
+    depend on it; the random forest does, through its feature subsampling, so the same traits in another order
+    can give a slightly different RF score (RULES.md, rule 27).
     """
     A_tr, A_te = X_tr[:, features], X_te[:, features]
     if log:

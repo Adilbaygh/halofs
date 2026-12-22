@@ -1,14 +1,15 @@
 """Supplementary material of the manuscript: Table S1-S10 (results/supplementary/Supplementary_Material.docx).
 
 Source: the results in results/tables/ (paper_tables.xlsx created by 07_paper_tables.py, which also holds
-stability_ties_main.json, and label_checks.json) and the small example (the same as in run_toy_example.py).
+stability_ties_main.json, label_checks.json, exp_<variant>_meta.json and, when present, posthoc_checks.json
+from 19_posthoc_checks.py) and the small example (the same as in run_toy_example.py).
 Only public files are read, so the script also runs in the public package. Values are rounded once, here
 (the BA "mean ± SD" text of Table S5 once, in 07_paper_tables.py); values that the scripts store rounded
 (the stability indices in exp_<tag>_meta.json, the ablation and synthetic JSON summaries) are shown with
 their stored decimals, except that Tables S4 and S10 round stability to 2 decimals.
 No author names are written (so the file is also suitable for double-blind review).
 
-Run:  python scripts/18_supplementary.py   (after 07_paper_tables.py)
+Run:  python scripts/18_supplementary.py   (after 07_paper_tables.py and 19_posthoc_checks.py)
 """
 import json
 
@@ -33,6 +34,8 @@ TITLE = ("Minimax Regret Selection of Correlated Plant Trait Groups under Interv
          "A Case Study on Halophyte Salinity Records")
 PT = pd.read_excel(T / "paper_tables.xlsx", sheet_name=None)
 LJ = json.loads((T / "label_checks.json").read_text(encoding="utf-8"))
+# Post hoc checks (19_posthoc_checks.py); the parts that use them are left out when the file is absent.
+PH = json.loads((T / "posthoc_checks.json").read_text(encoding="utf-8")) if (T / "posthoc_checks.json").exists() else None
 LC = {"units": pd.DataFrame(LJ["units"]), "alternative_rules": pd.DataFrame(LJ["alternatives"])}   # counts only
 TRAIT = {"plant_height": "height", "seed_mass": "seed mass", "leaf_area": "leaf area", "lma": "LMA",
          "leaf_n": "leaf nitrogen", "stem_density": "SSD"}
@@ -321,6 +324,26 @@ cg["group"] = cg["group"].map(lambda g: "{" + ", ".join(TRAIT.get(x, x) for x in
 cg = cg[["group", "n", "frac_outside"]]
 cg.columns = ["Group (outer training part)", "Folds", "Share of held-out entries outside the box"]
 table(cg, nd={"Share of held-out entries outside the box": 3})
+if PH:
+    mn, rk = PH["main"], PH["upper_ranking_and_k1"]
+    same, cases = (sum(v[c] for v in rk.values()) for c in ("minimax_equals_upper_ranking", "cases_k_below_m"))
+    note(f"Post hoc checks (scripts/19_posthoc_checks.py, not pre-specified). The held-out regret of the minimax "
+         f"subset exceeded R* for at least one held-out matrix in {mn['2']['folds_heldout_max_above_R_star']} of "
+         f"{mn['2']['folds']} folds at k = 2 and {mn['3']['folds_heldout_max_above_R_star']} of {mn['3']['folds']} "
+         f"at k = 3 ({mn['3']['folds_R_star_positive']} folds with R* > 0); Corollary 1 bounds the regret only for "
+         "matrices inside the box. In "
+         + ("all " if rk["main"]["minimax_equals_upper_ranking"] == rk["main"]["cases_k_below_m"]
+            else f"{rk['main']['minimax_equals_upper_ranking']} of the ")
+         + f"{rk['main']['cases_k_below_m']} fold-budget cases with k < m ({same} of {cases} over the eight data sets "
+         "of Table S10), the minimax subset was the set of the k groups with the largest upper score "
+         "F_U({g}) = Σ_j w_j u_jg. Difference of the mean held-out regret of each selector from that of the minimax "
+         "subset (×10^−3), with its 95 % confidence interval from the corrected resampled t-test (the p values above):")
+    names = {"maximin": "Maximin", "midpoint": "Midpoint", "mrmr_g": "mRMR-G", "mrmr": "mRMR"}
+    rows = [{"k": int(k), "Method": names[m], "Difference ×10^−3": v["mean"],
+             "95 % CI ×10^−3": f"{fmt(v['ci95'][0])} to {fmt(v['ci95'][1])}", "p vs minimax": v["p"]}
+            for k, r in mn.items() for m, v in sorted(r["difference_from_minimax_e3"].items(),
+                                                      key=lambda kv: list(names).index(kv[0]))]
+    table(pd.DataFrame(rows), nd={"Difference ×10^−3": 3, "p vs minimax": 3})
 
 # ---------------------------------------------------------------- S7
 heading("Table S7. Selection stability over the 15 outer training sets and sensitivity to tie-breaking")
@@ -340,6 +363,18 @@ note("Nogueira (d = 5): trait universe of the five traits that pass the observat
      "optimum was tied in some folds, and the deterministic rule returns the first tied subset in the order of the "
      "groups; 'random' draws one tied optimum uniformly (1,000 draws), 'orderings' applies the deterministic rule under "
      "all 720 orderings of the traits.")
+if PH:
+    t2, t3 = PH["main"]["2"]["midpoint_ties"], PH["main"]["3"]["midpoint_ties"]
+    r2, r3 = t2["mean_heldout_regret_e3"], t3["mean_heldout_regret_e3"]
+    note(f"Post hoc (scripts/19_posthoc_checks.py): breaking the midpoint ties by the upper score F_U({{g}}) instead of "
+         f"the group order changes the midpoint subset in {t2['folds_choice_changed']} folds at k = 2 and "
+         f"{t3['folds_choice_changed']} at k = 3 (the new subset is the minimax subset in "
+         f"{t2['folds_new_choice_equals_minimax']} and {t3['folds_new_choice_equals_minimax']} of the 15 folds) and "
+         f"lowers the mean held-out regret of the midpoint subset from {r2['midpoint']:.3f} to "
+         f"{r2['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 2 and from {r3['midpoint']:.3f} to "
+         f"{r3['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 3 (minimax subset: {r2['minimax']:.3f} and "
+         f"{r3['minimax']:.3f}), removing {100 * t2['share_of_gap_removed']:.1f} % and "
+         f"{100 * t3['share_of_gap_removed']:.1f} % of the gap.")
 if "5b_ties" in PT:
     t = PT["5b_ties"].copy()
     t = t[t.k.isin([2, 3]) & (t.criterion != "minimax_R_only")]
@@ -457,19 +492,38 @@ if "6_sensitivity" in PT:
     note("Part 2: mean held-out regret (×10^-3) over the outer folds; 'best other' is the competitor with the smallest regret.")
     table(t2, nd={c: 3 for c in t2.columns})
     t3 = pd.DataFrame({"Variant": t["Variant"]})
+    # d: the traits of the stability universe (06_experiments.py extends the candidates of the full data by any
+    # trait selected in an outer fold; the stored keys keep the name *_d5)
+    uni = {v: json.loads((T / f"exp_{v}_meta.json").read_text(encoding="utf-8"))["stability_universe"]
+           for v in t["Variant"]}
+    t3["d"] = [len(uni[v]) for v in t["Variant"]]
     for m in ["minimax", "maximin", "midpoint", "mrmr_g", "mrmr"]:
         for ix, nm in (("nogueira", "Nogueira"), ("sechidis", "Sechidis")):
             c = f"{ix}_d5_k2_{m}"
             if c in t:
                 t3[f"{nm} {ab[m]}"] = t[c]
-    note("Part 3: stability at k = 2 (Nogueira and Sechidis indices on the five candidate traits).")
-    table(t3, nd={c: 2 for c in t3.columns})
+    words = {4: "four", 5: "five", 6: "six"}
+    base = uni[t["Variant"].iloc[0]]
+    wider = [f"for {v} by " + " and ".join(TRAIT.get(x, x) for x in uni[v] if x not in base) + f" (d = {len(uni[v])})"
+             for v in t["Variant"] if set(uni[v]) - set(base)]
+    note(f"Part 3: stability at k = 2: Nogueira and Sechidis indices on the d traits of the stability universe, the "
+         f"{words.get(len(base), len(base))} candidate traits of the full data (d = {len(base)}), extended by any trait "
+         "that was selected in an outer fold" + (": " + "; ".join(wider) if wider else "") + ".")
+    table(t3, nd={c: 2 for c in t3.columns if c != "d"})
+    pv = t1[[c for c in t1.columns if c.startswith("p ")]].to_numpy(dtype=float)
+    n_tests, (n_sets, n_feats) = int(np.isfinite(pv).sum()), pv.shape
+    hits = [(v, int(n)) for v, n in zip(t1["Variant"], (pv < 0.05).sum(axis=1)) if n]
+    low = ("One-sided p < 0.05 occurs " + " and ".join(
+        (f"for {n} of the {n_feats} feature sets with {v}" if i == 0 else f"for {n} with {v}")
+        for i, (v, n) in enumerate(hits)) if hits else "No one-sided p value is below 0.05")
+    p_min = float(np.nanmin(pv))
+    holm = (f"the smallest p value ({p_min:.3f}) is above the Holm threshold 0.05/{n_tests}" if p_min > 0.05 / n_tests
+            else f"the smallest p value ({p_min:.3g}) is not above the Holm threshold 0.05/{n_tests}")
     note("Variants: mM_only (records in mM only), ssd_combined (gap-filled SSD), cap2000 (filter at 2,000 mM), thr_lo "
          "and thr_hi (thresholds 180/450 and 220/550 mM), no_pct (percent records removed), no_syn (synonym matches "
          "removed). Each variant changes the data (the labelled species, their labels or, for ssd_combined, the SSD "
-         "values), so BA values are descriptive comparisons of different data sets. One-sided p < 0.05 occurs for 5 of "
-         "the 7 feature sets with mM_only and for 2 with no_pct; the smallest p value (0.005) is above the Holm threshold "
-         "0.05/56 for the 56 tests (8 data sets × 7 feature sets).")
+         f"values), so BA values are descriptive comparisons of different data sets. {low}; {holm} for the "
+         f"{n_tests} tests ({n_sets} data sets × {n_feats} feature sets).")
 
 path = OUT / "Supplementary_Material.docx"
 doc.save(path)

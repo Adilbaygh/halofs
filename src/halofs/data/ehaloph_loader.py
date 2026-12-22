@@ -84,16 +84,21 @@ def implausible(val: float, unit: str, mM: float, max_plausible_mM: float = 5400
 
 
 def binomial(genus: str, species: str) -> str:
-    return f"{str(genus).strip().capitalize()} {str(species).strip().lower()}"
+    """Genus + epithet; a hybrid sign is written as a separate x, as in taxonomy.normalize_name."""
+    epithet = re.sub(r"\s+", " ", str(species).replace("\u00d7", " x ")).strip().lower()
+    return f"{str(genus).strip().capitalize()} {epithet}"
 
 
 def parse_synonyms(cell) -> list[str]:
-    """List of synonyms; a trailing period is removed and only genus + species epithet are kept."""
+    """List of synonyms; a trailing period is removed and only genus + species epithet are kept
+    (a hybrid keeps its epithet: "Genus x epithet", as in taxonomy.normalize_name)."""
     out = []
     for s in split_multi(cell):
-        parts = s.rstrip(".").split()
+        parts = s.rstrip(".").replace("\u00d7", " x ").split()
         if len(parts) >= 2 and parts[0][0].isupper():
-            out.append(f"{parts[0].capitalize()} {parts[1].lower()}")
+            hybrid = len(parts) >= 3 and parts[1].lower() == "x"
+            out.append(f"{parts[0].capitalize()} x {parts[2].lower()}" if hybrid
+                       else f"{parts[0].capitalize()} {parts[1].lower()}")
     return out
 
 
@@ -198,7 +203,11 @@ def ehaloph_records(path: str | Path, factors: dict[str, float] | None = None) -
 
 
 def synonym_index(eh: pd.DataFrame) -> dict[str, str]:
-    """Any name (accepted or synonym) -> the species name in eHALOPH."""
+    """Any name (accepted or synonym) -> the species name in eHALOPH.
+
+    A synonym listed under several species goes to the first of them in the table's (alphabetical)
+    order; in the export of 4 December 2026 this decides the label of one species of the main analysis
+    (RULES.md, rule 29)."""
     idx = {}
     for sp, syns in zip(eh["species"], eh["synonyms"]):
         for s in syns:

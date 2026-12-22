@@ -90,6 +90,45 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "files": [
+    "CITATION.cff",
+    "README.md",
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/logs/rev5_posthoc.log",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "results/tables/posthoc_checks.json",
+    "run_revision5.sh",
+    "scripts/17_export_package.py",
+    "scripts/18_supplementary.py",
+    "scripts/19_posthoc_checks.py",
+    "src/halofs/data/ehaloph_loader.py",
+    "src/halofs/data/taxonomy.py",
+    "src/halofs/evaluation/cv.py",
+    "src/halofs/optimization/minimax.py",
+    "tests/test_posthoc_checks.py",
+    "tests/test_solver_inputs.py",
+    "tests/test_taxonomy.py"
+   ],
+   "change": "Review of 22 December 2026: input checks of the solvers (minimax.py), name rules for hybrids and ties with a pinned row order (taxonomy.py, ehaloph_loader.py; the eight analysis tables are unchanged), post hoc checks (19_posthoc_checks.py, posthoc_checks.json, rev5_posthoc.log) and notes to Tables S6, S7 and S10 in the supplement, RULES.md rules 23 and 26-29, README_repro, three test files; DOI 10.5281/zenodo.25511593 in README.md and CITATION.cff",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -172,13 +211,13 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 18863,
-   "sha256": "120e79045a93d710bb92f40725ba9add26f58f6d403e9705cbbf85cf0f0c9cfa"
+   "bytes": 19529,
+   "sha256": "60aa728c6eb31d2818b347e86cb14476a0d8b4ea00730ed31688d7c050edca95"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 13969,
-   "sha256": "e2c7c3e212413aa703654cbec46f3712787eb7d71356c8855d2581d12d42325b"
+   "bytes": 17611,
+   "sha256": "5fa94a6fcd1ffa732752f554a5d97d6f853174ccd8422e8604b4180c78971d45"
   },
   {
    "path": "pyproject.toml",
@@ -244,6 +283,11 @@
    "path": "results/logs/rev5_no_syn.log",
    "bytes": 5002,
    "sha256": "c969ac89c47cfeb2802b2c2fc90aee9b76f9d525ee999788aa69ff83840d8732"
+  },
+  {
+   "path": "results/logs/rev5_posthoc.log",
+   "bytes": 2463,
+   "sha256": "2931b7080e915e46a69c4f27616e937da2ba1bbadfaa35f32d7c51dd78411fc7"
   },
   {
    "path": "results/logs/rev5_public_check.log",
@@ -313,7 +357,7 @@
   {
    "path": "results/logs/rev5_tests.log",
    "bytes": 180,
-   "sha256": "ecc99fbfa0542b48f825047ce1c9263a0fa40df2d4c1dc52566831353905ef20"
+   "sha256": "26a011280fe35f57c00c93157e4c86e6835c9dca368b0bb5cc0d5d67948c042a"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -332,8 +376,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 62885,
-   "sha256": "b659a411b419c55da0ad7d021c297f48b03a82177a89d1fbdfe4e53fa964b82b"
+   "bytes": 63999,
+   "sha256": "a2a7e9c0747a524874cadef07dd9b1865468265379017b3dcc07f59a00438bce"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -851,6 +895,11 @@
    "sha256": "38d4b28cc7e5203c9f5812fdf21ad23c6edc9bef2e843a1a487c213157923517"
   },
   {
+   "path": "results/tables/posthoc_checks.json",
+   "bytes": 3843,
+   "sha256": "06dc03d1df91eeb48fb512f2fe93d6985ceaa93357bc7a6c785d398fa0164e40"
+  },
+  {
    "path": "results/tables/runtime.json",
    "bytes": 693,
    "sha256": "2d7be514490f8bc35affa77a658f0a7098f1d85431ab7645d7f67cd43da49b99"
@@ -887,8 +936,8 @@
   },
   {
    "path": "run_revision5.sh",
-   "bytes": 3382,
-   "sha256": "02f075af97fa1cdeb992e4fdc54107cc5db3dfb4aad28a5ead6bc344971aa8ab"
+   "bytes": 3563,
+   "sha256": "9f4d7d15f762b6ff5faed7effd5a967fdc77ebc9f2e0941b64549af725aaf6a5"
   },
   {
    "path": "scripts/06_experiments.py",
@@ -937,13 +986,18 @@
   },
   {
    "path": "scripts/17_export_package.py",
-   "bytes": 10282,
-   "sha256": "754123912cdc168a606b2a9c937a28b5965342883670a7d1fe7bbcb368f7b4dc"
+   "bytes": 10345,
+   "sha256": "0de845bfb30517be5b5d73ceae1ea609f54eb0ca7ed9373f1fb215aa81edae9a"
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 30785,
-   "sha256": "6ff0b2ba38976393d14c960435cc51c936724d65fc4116f4771d521c90ba5197"
+   "bytes": 35546,
+   "sha256": "6b33997d96f1cfc9e0aa2666e8fce7a96034bc8bc440eaaabe52a3af1ad017e9"
+  },
+  {
+   "path": "scripts/19_posthoc_checks.py",
+   "bytes": 9047,
+   "sha256": "fb1911841a49c2efd777caabbce8e670625da3765f972e4007193ac8073ed612"
   },
   {
    "path": "scripts/_common.py",
@@ -992,8 +1046,8 @@
   },
   {
    "path": "src/halofs/data/ehaloph_loader.py",
-   "bytes": 9887,
-   "sha256": "61328d56e73f46451269074b65e4268ca7872e2859e6ba285a81a4b0325a2d2e"
+   "bytes": 10542,
+   "sha256": "dddd86fa78667260b957346341a86c90a5097672aadc9c005422602a87076ae9"
   },
   {
    "path": "src/halofs/data/labels.py",
@@ -1007,8 +1061,8 @@
   },
   {
    "path": "src/halofs/data/taxonomy.py",
-   "bytes": 2151,
-   "sha256": "c7e061eaddbdae42626439cd5756732ea9dfe2a1991252a4852119ccf96b96ac"
+   "bytes": 2937,
+   "sha256": "93dc391002c3a419471fb749d46dd97c71e14d0fd53c51045c9d8ba06cdcda08"
   },
   {
    "path": "src/halofs/data/try_loader.py",
@@ -1022,8 +1076,8 @@
   },
   {
    "path": "src/halofs/evaluation/cv.py",
-   "bytes": 2663,
-   "sha256": "e228cd16d7acfa1b02cf45b5096a4d0b644c2b76814779fdfbe9d0473c173bc2"
+   "bytes": 2942,
+   "sha256": "b090c7f3a301083248423963a87bcdfd7f818764cd0e206f2fe148d400136df6"
   },
   {
    "path": "src/halofs/evaluation/heldout.py",
@@ -1077,8 +1131,8 @@
   },
   {
    "path": "src/halofs/optimization/minimax.py",
-   "bytes": 4155,
-   "sha256": "130ba6c3fdfb410ec10b0ba34040a6139e18ca0c5800cd36599a03751bc8493c"
+   "bytes": 5278,
+   "sha256": "aab5976e6fb5e95a853135346d3ed6a6fed83286ddc77c95f32bb185929e6aba"
   },
   {
    "path": "src/halofs/pipeline.py",
@@ -1156,6 +1210,11 @@
    "sha256": "5c849036b0f489a15ccecf7e6ef38af844d2261d020099438fbe06548556b3a5"
   },
   {
+   "path": "tests/test_posthoc_checks.py",
+   "bytes": 2372,
+   "sha256": "c86892125fd715175fbfa47913db5d6d3503d09b543d8bfd794ce433fd31eada"
+  },
+  {
    "path": "tests/test_public_export.py",
    "bytes": 9522,
    "sha256": "017b40fcd4960234351969584d12f27e3904ada3f5439983f42db7b6c1715947"
@@ -1179,6 +1238,16 @@
    "path": "tests/test_selection_edges.py",
    "bytes": 1795,
    "sha256": "2be89856150342749bc22247a8d514b48398bf2dd8a39408f89dc0d339548e5b"
+  },
+  {
+   "path": "tests/test_solver_inputs.py",
+   "bytes": 1794,
+   "sha256": "5857a512ad92ae4dee017277f133ca43a8aaa24ffbce862c412f2a01b961c5a1"
+  },
+  {
+   "path": "tests/test_taxonomy.py",
+   "bytes": 2818,
+   "sha256": "24af883d85ffa9fd8b8592e9fdbe5b43aa2e3443204d88159eb1e88dc702d4ae"
   },
   {
    "path": "tests/test_toy_example.py",

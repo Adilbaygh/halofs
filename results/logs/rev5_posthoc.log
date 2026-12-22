@@ -1,0 +1,34 @@
+1-2. Minimax subset vs the k groups with the largest upper score (cases with k < m); k = 1: folds where minimax, maximin and midpoint agree
+   main          upper ranking 40/40; k = 1 agreement 15/15
+   mM_only       upper ranking 41/41; k = 1 agreement 13/15
+   ssd_combined  upper ranking 39/40; k = 1 agreement 15/15
+   cap2000       upper ranking 37/38; k = 1 agreement 15/15
+   thr_lo        upper ranking 37/38; k = 1 agreement 15/15
+   thr_hi        upper ranking 41/41; k = 1 agreement 15/15
+   no_pct        upper ranking 41/41; k = 1 agreement 15/15
+   no_syn        upper ranking 35/35; k = 1 agreement 15/15
+   all eight data sets: 311/314
+
+Main analysis, k = 1 (15 folds)
+   5. maximin  minus minimax: 0.0000 x1e-3, 95% CI [0.0000, 0.0000], p = -
+   5. midpoint minus minimax: 0.0000 x1e-3, 95% CI [0.0000, 0.0000], p = -
+   5. mrmr     minus minimax: 15.7276 x1e-3, 95% CI [1.1786, 30.2766], p = 0.036
+   5. mrmr_g   minus minimax: 15.7276 x1e-3, 95% CI [1.1786, 30.2766], p = 0.036
+
+Main analysis, k = 2 (15 folds)
+   3. held-out regret of the minimax subset above R* for some held-out matrix: 8/15 folds (15 folds with R* > 0)
+   4. midpoint ties in 9 folds; the upper-score tie-break changes 6 choices (13 equal the minimax subset); mean held-out regret x1e-3: minimax 0.4815, midpoint 0.9214, midpoint with the upper-score tie-break 0.5177; share of the gap removed 91.8%
+   5. maximin  minus minimax: 0.7262 x1e-3, 95% CI [-1.7359, 3.1884], p = 0.537
+   5. midpoint minus minimax: 0.4399 x1e-3, 95% CI [-0.3883, 1.2681], p = 0.274
+   5. mrmr     minus minimax: 1.4110 x1e-3, 95% CI [-2.8755, 5.6974], p = 0.492
+   5. mrmr_g   minus minimax: 2.7812 x1e-3, 95% CI [-4.5961, 10.1586], p = 0.432
+
+Main analysis, k = 3 (15 folds)
+   3. held-out regret of the minimax subset above R* for some held-out matrix: 5/15 folds (10 folds with R* > 0)
+   4. midpoint ties in 7 folds; the upper-score tie-break changes 6 choices (13 equal the minimax subset); mean held-out regret x1e-3: minimax 0.4506, midpoint 0.6424, midpoint with the upper-score tie-break 0.4713; share of the gap removed 89.2%
+   5. maximin  minus minimax: 0.7966 x1e-3, 95% CI [-2.4357, 4.0290], p = 0.605
+   5. midpoint minus minimax: 0.1918 x1e-3, 95% CI [-0.3597, 0.7433], p = 0.468
+   5. mrmr     minus minimax: 2.3593 x1e-3, 95% CI [-1.6595, 6.3781], p = 0.229
+   5. mrmr_g   minus minimax: 1.0569 x1e-3, 95% CI [-2.4552, 4.5689], p = 0.529
+
+-> results/tables/posthoc_checks.json

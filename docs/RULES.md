@@ -10,8 +10,8 @@ This file lists every rule that the manuscript summarises in one line. Module na
    (genus + epithet; authors and infraspecific parts removed), and rows with the same binomial are combined
    trait by trait, each trait taking the first non-missing value in file order. The binomial is matched
    first to the accepted eHALOPH name, then to the eHALOPH synonym list. If several binomials map to one
-   eHALOPH species, one is kept: the accepted-name match if there is one, otherwise one of the synonym
-   matches (Suaeda nigra keeps Suaeda suffrutescens); the values of the other binomials are not used
+   eHALOPH species, one is kept: the accepted-name match if there is one, otherwise the synonym match
+   whose binomial comes first alphabetically (rule 29); the values of the other binomials are not used
    (`data/taxonomy.py: merge_sources`). Of the 352 species of the main analysis, 3 have TRY values only
    from variety or subspecies rows (Chenopodium baccatum, Limonium delicatulum, Ludwigia adscendens);
    4 matched species combine a species row with an infraspecific row, none of them in the main analysis
@@ -130,7 +130,8 @@ This file lists every rule that the manuscript summarises in one line. Module na
 23. **Stability** over the outer training parts in which `k <= m_tr` (all 15 for `k <= 3`; 10 for `k = 4` in
     the main data, where the group-level index is degenerate: 9 of the 10 sets cover every full-data group, and it
     is undefined when all sets do): Nogueira et al. (2018) over `d = 6` (all traits) or
-    `d = 5` (candidates in the full data); Sechidis et al. (2020) with similarity `C_ij = |rho_ij|` if
+    `d = 5` (candidates in the full data, extended by any trait selected in an outer training part: SSD in
+    `ssd_combined`, where `d = 6`; the stored keys keep the names `nogueira_d5` and `sechidis_d5`); Sechidis et al. (2020) with similarity `C_ij = |rho_ij|` if
     `|rho_ij| >= tau_rho` (the run's `tau_rho`: 0.5 in the main analysis, the row's value in the grouping sweep,
     where for `tau_rho >= 0.6` no pair is similar and the index equals the Nogueira index), else 0 (full-data pairwise Spearman on the `d = 5` candidates; among them only plant
     height and seed mass are similar, |rho| = 0.59; the SSD-LMA pair, |rho| = 0.59 on 36 species, lies outside this
@@ -153,3 +154,38 @@ This file lists every rule that the manuscript summarises in one line. Module na
     bootstrap samples × 2 imputers (median, KNN) × extra masking {0, 0.1, 0.2} (90 scenarios), as in rule 24.
     Each replicate has four independent random streams, `SeedSequence([2026, regime, rep]).spawn(4)`, for the
     loadings, the training sample, the population sample and the selector.
+
+## 7. Checks added after the review of 22 December 2026
+
+26. **Solver inputs** (`minimax.py`): `L` and `U` finite, of the same shape `p × m`, with `0 <= L <= U <= 1`
+    (tolerance 1e-12); `w` of length `p`, finite, nonnegative and summing to 1 (tolerance 1e-9); `regret_of`
+    takes a set `S` of at most `k` distinct groups, for which `R(S) >= 0` because a feasible `k`-set that contains
+    `S` covers at least as much. Invalid input raises `ValueError` (NaN would otherwise pass the comparisons
+    silently). The published inputs all satisfy these conditions, so no result changes.
+27. **Column order of the classifier inputs**: `evaluate_subset` keeps the selector's order of the traits.
+    Logistic regression does not depend on it; the random forest does (its feature subsampling follows the
+    column order), so the same traits in another order can give a slightly different RF score. All selections of
+    the main analysis are in ascending order (`tests/test_posthoc_checks.py`), so this does not arise there. In five
+    sensitivity variants the same trait set was selected in different orders in one fold and budget and gave
+    different RF scores in 23 cases (`mM_only` 6, `cap2000` 1, `thr_lo` 3, `thr_hi` 10, `no_syn` 3); the paper
+    reports RF results only for the main analysis, and Table S10 uses LR. The published runs are kept as computed.
+28. **Post hoc checks** (`19_posthoc_checks.py`; not pre-specified): on the archived endpoints (six decimals) and
+    `w_j = 1/p`, (a) how often the minimax subset is the set of the `k` groups with the largest upper score
+    `F_U({g})` (ties: group order), (b) how often the three interval criteria agree at `k = 1`, (c) the folds in
+    which the held-out regret of the minimax subset exceeds `R*` for some held-out matrix, (d) the midpoint ties
+    broken by `F_U({g})` instead of the group order, with the held-out regret of the new choice taken from a method
+    that chose the same groups in that fold, and (e) 95 % confidence intervals of the differences in mean held-out
+    regret from the minimax subset, with the variance of the corrected t-test of rule 22.
+29. **Names** (`data/taxonomy.py`, `data/ehaloph_loader.py`): a hybrid written with a separate x or the
+    multiplication sign keeps its epithet (`Genus x epithet`) in the TRY binomial, the eHALOPH name and the
+    synonym list; 2 TRY binomials and 7 accepted eHALOPH names of the source files are hybrids, and none of them
+    is matched, before or after this rule. When several TRY binomials reach one eHALOPH species only through
+    synonyms, the alphabetically first is kept (rule 1); this concerns 1 species, which is in none of the eight
+    analysis sets, and the published runs had kept its other binomial, so no result changes
+    (a rerun of `14_label_checks.py` gives the other TRY name for it in `species_table.csv`). The rows of the
+    analysis tables are in the order of numpy's quicksort of the match type, as in the published runs; pandas
+    sorts a text column with another, stable routine when pyarrow is installed, which would change the row
+    order and, since the random draws go by row position, the numbers, so the code calls numpy directly. A
+    synonym listed under two eHALOPH species goes to the alphabetically first of them (`synonym_index`); in
+    the export of 4 December 2026 this decides the label of one of the 352 species of the main analysis, whose
+    other candidate species is in another class.

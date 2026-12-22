@@ -8,13 +8,18 @@
 * Record table (sheet records_matched): every value of the species matched to TRY, unit, mM, whether it
   was excluded by the physical limit (> 5400 mM or EC > 250 dS/m) and by which rule, whether it lies within
   +-10 % of 200/500 mM.
+* Excluded records (sheet excluded_records): every value removed by the physical limit, of all eHALOPH species,
+  with the rule it failed first (EC before molarity) and whether its species is matched to TRY.
 * Alternative rules and class changes: thresholds 180/450 and 220/550 mM, no percent records,
   no synonyms, mM only, 2000 mM cap, no EC limit, the earlier 6100 mM rule, no filter.
 Revision of 5 December 2026: species matched to TRY whose values were all removed by the filter also
 count as "matched" and are listed in the species table with the status
 "excluded: all values above the plausibility limits"; "records_labelled" in the units table counts only
-the records used for labelling (those that pass the filter); percent_over_10pct lists the percent
-records that really exceed 10 %.
+the records used for labelling (those that pass the filter).
+Revision of 22 December 2026: label_checks.json and the console log give counts only and name no species;
+the excluded records, the species that lost all their values and the percent records (those above 10 %
+included) are listed only in label_checks.xlsx, which stays local like species_table.csv (README_repro.md,
+"Source data").
 * Description of the excluded species (|Y_i| > 1); agreement of mM-only and main labels on shared species.
 
 Run:  python scripts/14_label_checks.py  ->  results/tables/label_checks.xlsx, .json, species_table.csv
@@ -141,6 +146,11 @@ excl = dict(n=len(exc), n_records=exc.n_records.value_counts().sort_index().to_d
 inc = sp[sp.status == "included"]
 pct = ok[ok.percent & ok.in_analysis][["species", "token", "mM"]].sort_values("mM", ascending=False)
 near = inc[inc.near_threshold.fillna(False)]
+removed = recs[recs.parsed & recs.excluded_cap].sort_values(["exclusion", "mM"])[
+    ["species", "token", "mM", "exclusion", "in_matched"]].copy()
+removed.insert(4, "rule", removed.exclusion.str.extract(r"(mM|dS/m)$")[0].map({"mM": "molar", "dS/m": "EC"}))
+if removed.rule.isna().any():
+    raise ValueError("an excluded record has no recognised exclusion rule")
 
 summary = dict(
     cap_mM=CAP, max_plausible_native=NATIVE_EFF, thresholds=THR,
@@ -149,19 +159,17 @@ summary = dict(
     included=int(len(inc)), included_synonym=int((inc.match == "synonym").sum()),
     classes={int(c): int((inc.label == c).sum()) for c in (1, 2, 3)},
     excluded=excl,
-    matched_all_values_excluded=sorted(allcap.eh_species),
+    matched_all_values_excluded_count=int(allcap.eh_species.nunique()),
     records_excluded_all=int((recs.parsed & recs.excluded_cap).sum()),
     records_excluded_matched=int((recs.parsed & recs.excluded_cap & recs.in_matched).sum()),
     records_excluded_by_rule=recs[recs.excluded_cap].exclusion.str.extract(r"(mM|dS/m)$")[0]
     .map({"mM": "molar", "dS/m": "EC"}).value_counts().to_dict(),
-    records_excluded_list=recs[recs.parsed & recs.excluded_cap]
-    .sort_values(["exclusion", "mM"])[["species", "token", "mM", "exclusion", "in_matched"]]
-    .round(0).to_dict("records"),
+    records_excluded_matched_by_rule=removed[removed.in_matched].rule.value_counts().to_dict(),
     included_single_record=int((inc.n_records == 1).sum()),
     included_near_threshold=int(len(near)),
     included_with_percent=int(inc.has_percent.fillna(False).sum()),
     percent_records_in_analysis=int(len(pct)),
-    percent_over_10pct=pct[pct.mM > 10 * UNIT_TO_MM["%"]].round(0).to_dict("records"),
+    percent_over_10pct_count=int((pct.mM > 10 * UNIT_TO_MM["%"]).sum()),
     included_with_over_2000=int(inc.has_over_2000.fillna(False).sum()),
     units=units_tab.astype(object).where(units_tab.notna(), None).to_dict("records"),
     alternatives=alts.to_dict("records"))
@@ -170,10 +178,10 @@ with pd.ExcelWriter(T / "label_checks.xlsx") as xw:
     alts.to_excel(xw, sheet_name="alternative_rules", index=False)
     species_table.to_excel(xw, sheet_name="species", index=False)
     recs[recs.in_matched].to_excel(xw, sheet_name="records_matched", index=False)
+    removed.to_excel(xw, sheet_name="excluded_records", index=False)
     near.to_excel(xw, sheet_name="near_threshold", index=False)
     pct.to_excel(xw, sheet_name="percent_records", index=False)
-(T / "label_checks.json").write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8")
+(T / "label_checks.json").write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8", newline="\n")
 print(units_tab.to_string(index=False))
 print(alts.to_string(index=False))
-print(json.dumps({k: v for k, v in summary.items() if k not in ("alternatives", "records_excluded_list", "units")},
-                 indent=1, default=str))
+print(json.dumps({k: v for k, v in summary.items() if k not in ("alternatives", "units")}, indent=1, default=str))

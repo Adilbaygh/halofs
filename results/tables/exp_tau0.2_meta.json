@@ -175,7 +175,7 @@
         "nogueira_d6": 0.25,
         "nogueira_d5": 0.1667,
         "sechidis_d5": 0.4733,
-        "nogueira_groups": NaN
+        "nogueira_groups": null
       },
       "mrmr_g": {
         "n_sets": 10,

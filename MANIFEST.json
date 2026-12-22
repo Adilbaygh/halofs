@@ -163,6 +163,51 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "files": [
+    "README.md",
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/logs/rev5_label_checks.log",
+    "results/logs/rev5_result_audit.log",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "results/tables/exp_cap2000_meta.json",
+    "results/tables/exp_no_pct_meta.json",
+    "results/tables/exp_no_syn_meta.json",
+    "results/tables/exp_tau0.2_meta.json",
+    "results/tables/exp_tau0.3_meta.json",
+    "results/tables/exp_tau0.4_meta.json",
+    "results/tables/exp_tau0.5_meta.json",
+    "results/tables/exp_tau0.6_meta.json",
+    "results/tables/exp_tau0.7_meta.json",
+    "results/tables/exp_thr_hi_meta.json",
+    "results/tables/exp_thr_lo_meta.json",
+    "results/tables/label_checks.json",
+    "scripts/06_experiments.py",
+    "scripts/14_label_checks.py",
+    "scripts/18_supplementary.py",
+    "src/halofs/data/ehaloph_loader.py",
+    "tests/test_result_audit.py",
+    "tests/test_revision4.py"
+   ],
+   "change": "Second review of 22 December 2026 and the authors' decision of the same day. Standard JSON in the result files: 06_experiments.py stores an undefined stability index (fewer than two sets or a zero denominator) as null and writes its metadata with allow_nan=False; the 64 NaN values of 11 exp_<variant>_meta.json files set to null (no other value changed; the stability values of all 14 metadata files, recomputed from the published selections, are those stored). No eHALOPH value with its species in the public files: the 21 values quoted until now (the 19 values removed by the plausibility filter and the 2 percent records above 10 %) are replaced by counts in label_checks.json, Supplementary Table S1 and rev5_label_checks.log (14_label_checks.py lists them with their species only in the local label_checks.xlsx, sheet excluded_records; 18_supplementary.py). RULES.md rules 3, 23 and 30, README.md, README_repro; four new tests (146); rev5_result_audit.log written again",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -245,13 +290,13 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 20150,
-   "sha256": "0664cc0545978e8438f8ed258abcef168095fa6e6ff95884d5f15588fdd6a222"
+   "bytes": 21116,
+   "sha256": "512316a15197d0789039a04038b9c5775042d3fc66ba7d6a3c7c42193ac33a99"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 17859,
-   "sha256": "6ef371c92cfd652ee325eb1b451bec10183b41fbb03928e41b6b5251b3c5a427"
+   "bytes": 19152,
+   "sha256": "4b687190d11eb1c61076fc01e8af7c0a468bcc7d52573b6a729efc9c3d51a34b"
   },
   {
    "path": "pyproject.toml",
@@ -295,8 +340,8 @@
   },
   {
    "path": "results/logs/rev5_label_checks.log",
-   "bytes": 3467,
-   "sha256": "bb10dc949d8b6c22be352e9ac441d74ac2717310a3144b2f0d743a1edf278052"
+   "bytes": 3298,
+   "sha256": "16aa5384ebfddfe1f454f3a69a95396cd7268cce524b99b4ceef6dcb44daf8ba"
   },
   {
    "path": "results/logs/rev5_mM_only.log",
@@ -331,7 +376,7 @@
   {
    "path": "results/logs/rev5_result_audit.log",
    "bytes": 98,
-   "sha256": "2d412f3df16c5f709b619806707a68d21250dfb6c6e59c369f9eabfb89f7c42c"
+   "sha256": "3aac9caf8fdae96e731b25e3048194e28a32269b8304ccceec740a847968d203"
   },
   {
    "path": "results/logs/rev5_ssd_combined.log",
@@ -390,8 +435,8 @@
   },
   {
    "path": "results/logs/rev5_tests.log",
-   "bytes": 181,
-   "sha256": "8040bae45c270cdf1acc47b5b123fde934598ff3cc974b36f4596bf1068ee43a"
+   "bytes": 260,
+   "sha256": "08754815c64b9010746ec83af3673cfd3d3bc0fc8e4b1203b5e2e25c5339b6a3"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -410,8 +455,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 64212,
-   "sha256": "102703d1983ad4b275e8a3d68f0b548908d2ca61f743341fdc72e85614d9d90c"
+   "bytes": 63731,
+   "sha256": "4fdd8fe4b4fd294978213eb3a59d18cd13ae244f801fb0049366b2c75bb1a918"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -440,8 +485,8 @@
   },
   {
    "path": "results/tables/exp_cap2000_meta.json",
-   "bytes": 5213,
-   "sha256": "718e7d23f1333daf2849563ec582f89f1d7d5d0bc658ace0681cccb0303acb1f"
+   "bytes": 5217,
+   "sha256": "e690faf6109caeef460560c56c05bc68e679aad37eed8b88f4a9bd0b06419f0e"
   },
   {
    "path": "results/tables/exp_cap2000_predictions.csv",
@@ -545,8 +590,8 @@
   },
   {
    "path": "results/tables/exp_no_pct_meta.json",
-   "bytes": 5183,
-   "sha256": "e2bc4b3f76d231be6ff86b66d1bd4d6b621f40b64cc5118a8cad76764184de74"
+   "bytes": 5187,
+   "sha256": "99bc3c50785ab73ad85228fb381481d89b617a39208573902d104e2ddce69bbe"
   },
   {
    "path": "results/tables/exp_no_pct_predictions.csv",
@@ -580,8 +625,8 @@
   },
   {
    "path": "results/tables/exp_no_syn_meta.json",
-   "bytes": 5233,
-   "sha256": "5b4491c25fadeeebdf7064f60d3f1c7a053c29890afa0ea89e59390bb77473f8"
+   "bytes": 5237,
+   "sha256": "b9b6c1a6f744caa7c336de442f3a8add83db87bd739bb49db2329cd9b8e69961"
   },
   {
    "path": "results/tables/exp_no_syn_predictions.csv",
@@ -650,8 +695,8 @@
   },
   {
    "path": "results/tables/exp_tau0.2_meta.json",
-   "bytes": 4434,
-   "sha256": "69bf2dc5b8bdc7631920e59a9f346be23efbc4ae749daf15248b8c8878276c83"
+   "bytes": 4435,
+   "sha256": "daf82f2e985d16b1027a27217cd169281a257b9eddf8b1836a0c29e831934489"
   },
   {
    "path": "results/tables/exp_tau0.2_predictions.csv",
@@ -685,8 +730,8 @@
   },
   {
    "path": "results/tables/exp_tau0.3_meta.json",
-   "bytes": 4399,
-   "sha256": "3ee6b086c9a507c1d0f9500a28a55f29177031b89b0fbdf03ab6bbd9dbd93e25"
+   "bytes": 4403,
+   "sha256": "e712000f03894072e504b7d291cc12666ddbedafaf4b3c1fb8db9e1248c725d2"
   },
   {
    "path": "results/tables/exp_tau0.3_predictions.csv",
@@ -720,8 +765,8 @@
   },
   {
    "path": "results/tables/exp_tau0.4_meta.json",
-   "bytes": 5150,
-   "sha256": "858d06e9e37652713f09d0f44dfd059538ab6993f3f107c6cdbf089d05a6e12d"
+   "bytes": 5155,
+   "sha256": "f57080cbcc0f564241eec8135d11baac0c2b87948f2f7459db9679b5f9b44555"
   },
   {
    "path": "results/tables/exp_tau0.4_predictions.csv",
@@ -755,8 +800,8 @@
   },
   {
    "path": "results/tables/exp_tau0.5_meta.json",
-   "bytes": 5163,
-   "sha256": "0e7976e3b53d546f5282216f940fcc65dda80857a5770b1939e563356ff9cf9c"
+   "bytes": 5167,
+   "sha256": "3cb9e44f7bd70cd076e76ab79fb1f8c84568aa32c942183f0cb5f51340b79631"
   },
   {
    "path": "results/tables/exp_tau0.5_predictions.csv",
@@ -790,8 +835,8 @@
   },
   {
    "path": "results/tables/exp_tau0.6_meta.json",
-   "bytes": 6021,
-   "sha256": "90236293d7508dba6e17677179956b978dcf7975c2965e961356fb5afe20d229"
+   "bytes": 6036,
+   "sha256": "e384ebe58b67c8b2bed593118333ca22fc346fb0cc5fd126ea617368253f695c"
   },
   {
    "path": "results/tables/exp_tau0.6_predictions.csv",
@@ -825,8 +870,8 @@
   },
   {
    "path": "results/tables/exp_tau0.7_meta.json",
-   "bytes": 6032,
-   "sha256": "185425944de62c4349d84c04860409772bb32ae33319a1eeacd65975e4e0a6b2"
+   "bytes": 6047,
+   "sha256": "07f76f33343e252d6cb7b996e8c8bad872543d7f2f39b28eed6fe75f4ff9af84"
   },
   {
    "path": "results/tables/exp_tau0.7_predictions.csv",
@@ -860,8 +905,8 @@
   },
   {
    "path": "results/tables/exp_thr_hi_meta.json",
-   "bytes": 5263,
-   "sha256": "224cd640d659793bbd2fcf023f0a3609440dfe115f9f514679b5cd818905f430"
+   "bytes": 5267,
+   "sha256": "12fc5e3d3d95b14f8f3240b3192faeb93d6cc42a1e296eb102b40afca5d0927e"
   },
   {
    "path": "results/tables/exp_thr_hi_predictions.csv",
@@ -895,8 +940,8 @@
   },
   {
    "path": "results/tables/exp_thr_lo_meta.json",
-   "bytes": 5238,
-   "sha256": "0e6fc65785155cf5d8f9b64b2a27d790b04e9fd342012dfc3712ccfbcf2fea53"
+   "bytes": 5242,
+   "sha256": "93db0674f5bfc276990f1b65164828bc09767d7ca301f5e0e6069009a133ec25"
   },
   {
    "path": "results/tables/exp_thr_lo_predictions.csv",
@@ -920,8 +965,8 @@
   },
   {
    "path": "results/tables/label_checks.json",
-   "bytes": 7125,
-   "sha256": "ea17dee9f8107eb90da100ba517ea37c9348ba067af921a4e339a19fc750da5e"
+   "bytes": 4303,
+   "sha256": "833d246beefa65e272cb521a001015d71b5315d09bff92b9be559fc7888396ff"
   },
   {
    "path": "results/tables/paper_tables.xlsx",
@@ -975,8 +1020,8 @@
   },
   {
    "path": "scripts/06_experiments.py",
-   "bytes": 22307,
-   "sha256": "cb39cb42851c952f8187cf372c61841bf6d3ba09df1827cfcc6f312c76c0b135"
+   "bytes": 23143,
+   "sha256": "3aa84034e66ceb56353403b3fbb273c58e731d148e3bac1bca04d68e1e4cd9ac"
   },
   {
    "path": "scripts/07_paper_tables.py",
@@ -1005,8 +1050,8 @@
   },
   {
    "path": "scripts/14_label_checks.py",
-   "bytes": 10293,
-   "sha256": "e18461e34e70fa690c5244fdcf68ccac3f419e60bda2aa3ad709dc9c2f7e8f05"
+   "bytes": 11072,
+   "sha256": "1400d8f8807446925f85396a388352d3ba6d7e2e506dc4cb149ac5a57e0cfefb"
   },
   {
    "path": "scripts/15_synthetic_regimes.py",
@@ -1025,8 +1070,8 @@
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 35857,
-   "sha256": "7b107b1a250d8ff718b9c2fbe507e130b4e2eaf67a5c93da3533206f90f22021"
+   "bytes": 36605,
+   "sha256": "ada3c076a0ebb374db55b85cb5dd1fd12887c24f0242be685e0094e7bce57933"
   },
   {
    "path": "scripts/19_posthoc_checks.py",
@@ -1080,8 +1125,8 @@
   },
   {
    "path": "src/halofs/data/ehaloph_loader.py",
-   "bytes": 10542,
-   "sha256": "dddd86fa78667260b957346341a86c90a5097672aadc9c005422602a87076ae9"
+   "bytes": 10579,
+   "sha256": "edaa53987ef3a6bfc9f8ef957856b925e30d416ed0d318ce223e72c24442a1fe"
   },
   {
    "path": "src/halofs/data/labels.py",
@@ -1260,13 +1305,13 @@
   },
   {
    "path": "tests/test_result_audit.py",
-   "bytes": 1861,
-   "sha256": "3abe0a132c1209393e158d9cd3bdb6c0e63f114ced69275fc429898bf1e9f443"
+   "bytes": 6095,
+   "sha256": "eecca9c70bb10b23148d0fd05589c98b32f128d803c58d298aa199f5cf2c8c09"
   },
   {
    "path": "tests/test_revision4.py",
-   "bytes": 6419,
-   "sha256": "d7b0ac2484be346fa5d9208a688f089a6654e1cb5bb9bcbd4f6ac58315b5a06b"
+   "bytes": 6494,
+   "sha256": "df29b3efc0988e4a11ac731240307554b67e11f108ef2533d0b4db0cb3563fcb"
   },
   {
    "path": "tests/test_selection_edges.py",

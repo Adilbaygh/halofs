@@ -24,7 +24,7 @@
 * Stability over the selections on the outer training parts (meta.json):
     Nogueira (trait level: d = 6 traits and d = 5 candidate traits), the Sechidis (2020) correlation-aware
     index (C: |rho| >= tau_rho on the full data), group-level Nogueira (each selected trait is mapped to
-    its reference group on the full data).
+    its reference group on the full data). An undefined index is stored as null (RULES.md, rule 23).
 * Variants: main | mM_only | ssd_combined | cap2000 | thr_lo | thr_hi | no_pct | no_syn.
 * For the reproducibility package: exp_{tag}_details.jsonl (per fold and k: groups, representatives,
   pi, L, U, selections, regret, certificate, ties, box coverage), exp_{tag}_predictions.csv,
@@ -230,6 +230,15 @@ def run_fold(X, y, blocks, tr, te, cfg, ks, rep, fold, seed, do_inner, n_test_sc
     return rows, sel_rows, kinfo, det_rows, pred_rows, split
 
 
+def _stability_value(value: float) -> float | None:
+    """An index as stored in meta.json: rounded to 4 decimals, or None (JSON null) when it is undefined.
+
+    The index functions return NaN when the denominator is zero (every set holds all items of the universe, or
+    none); JSON has no NaN (RULES.md, rules 23 and 30). A value of 0 is defined and is kept.
+    """
+    return None if np.isnan(value) else round(float(value), 4)
+
+
 def stability_report(sel: pd.DataFrame, p: int, universe: list[int], C: np.ndarray,
                      ref_groups: list[list[int]]) -> dict:
     """Stability of the selections on the outer training parts (per k and method).
@@ -238,6 +247,7 @@ def stability_report(sel: pd.DataFrame, p: int, universe: list[int], C: np.ndarr
     nogueira_d5 -- the candidate traits that pass q_min on the full data (universe);
     sechidis_d5 -- on the same universe, with C = the full-data similarity |rho| >= tau_rho;
     nogueira_groups -- at the level of the full-data reference groups.
+    An index is None (null in meta.json) when fewer than two sets exist or its denominator is zero.
     """
     uni = list(universe)
     extra = sorted({int(f) for fs in sel.features for f in fs} - set(uni))
@@ -255,10 +265,10 @@ def stability_report(sel: pd.DataFrame, p: int, universe: list[int], C: np.ndarr
         Zu = indicators([[pos[int(j)] for j in f] for f in feats], len(uni))
         out.setdefault(int(k), {})[m] = dict(
             n_sets=len(feats),
-            nogueira_d6=round(nogueira_stability(indicators(feats, p)), 4),
-            nogueira_d5=round(nogueira_stability(Zu), 4),
-            sechidis_d5=round(sechidis_stability(Zu, Cu), 4),
-            nogueira_groups=round(nogueira_stability(group_indicators(feats, ref)), 4))
+            nogueira_d6=_stability_value(nogueira_stability(indicators(feats, p))),
+            nogueira_d5=_stability_value(nogueira_stability(Zu)),
+            sechidis_d5=_stability_value(sechidis_stability(Zu, Cu)),
+            nogueira_groups=_stability_value(nogueira_stability(group_indicators(feats, ref))))
     return out, extra
 
 
@@ -350,8 +360,11 @@ def main():
                              .groupby("k").size().items()},
                 repeats=args.repeats, outer_splits=cfg["evaluation"]["outer_splits"],
                 minutes=round((time.time() - t0) / 60, 1))
-    (od / f"exp_{tag}_meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-    print(json.dumps({k: v for k, v in meta.items() if k not in ("similarity_C",)}, ensure_ascii=False, default=str))
+    # allow_nan=False: standard JSON only (rule 30); a NaN left anywhere in meta stops the run here
+    (od / f"exp_{tag}_meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False, default=str,
+                                                        allow_nan=False), encoding="utf-8")
+    print(json.dumps({k: v for k, v in meta.items() if k not in ("similarity_C",)}, ensure_ascii=False, default=str,
+                     allow_nan=False))
     print(res[res.clf == "logreg"].groupby(["k", "method"])[["BA", "regret", "regret_test", "n_groups"]]
           .mean().round(4).to_string())
     if not args.no_inner:

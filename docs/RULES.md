@@ -30,11 +30,12 @@ This file lists every rule that the manuscript summarises in one line. Module na
    holds only for dilute solutions and maps saturated brine to about 2500 mM, so the molar limit alone kept
    EC values of 290-450 dS/m. No EC value in the export lies between 203 and 290 dS/m, so any EC limit in
    that range gives the same data. The filter removes 19 values in the whole export (10 by the EC limit,
-   9 by the molar limit), 15 of them for species matched to TRY; Allenrolfea patagonica, Eucalyptus bicolor
-   and Sonneratia ovata lose all their values. Compared with the molar limit alone (which gives the same
-   labels as the earlier 6100 mM rule), the EC limit removes Allenrolfea patagonica (single record
-   373 dS/m, class 3) and labels one more matched species (after its EC record above 250 dS/m is
-   removed); no other label changes (`label_checks.xlsx`, sheet `alternative_rules`).
+   9 by the molar limit), 15 of them for species matched to TRY, and 3 matched species lose all their values;
+   the removed values are listed with their species only in the local `label_checks.xlsx` (sheet
+   `excluded_records`). Compared with the molar limit alone (which gives the same labels as the earlier
+   6100 mM rule), the EC limit removes one species of class 3 (its single record is an EC above 250 dS/m)
+   and labels one more matched species (after its EC record above 250 dS/m is removed); no other label
+   changes (`label_checks.xlsx`, sheet `alternative_rules`).
 4. **Species interval**: `[L_i, U_i] = [min, max]` of the species' retained values (`ehaloph_mode: range`).
 5. **Classes**: thresholds 200 and 500 mM; `Y_i` = classes that intersect `[L_i, U_i]`; species with
    `|Y_i| = 1` form the analysis set (352 of the 655 matched species with a retained value; the 303 others
@@ -138,7 +139,9 @@ This file lists every rule that the manuscript summarises in one line. Module na
     height and seed mass are similar, |rho| = 0.59; the SSD-LMA pair, |rho| = 0.59 on 36 species, lies outside this
     universe); a trait that fails the observation threshold in an outer training part (SSD in all 15, leaf nitrogen
     in 5 in the main data) is coded as not selected there; group-level Nogueira, where every selected trait is mapped to its full-data
-    group (fold-specific group numbers are never compared directly).
+    group (fold-specific group numbers are never compared directly). An index is undefined when it rests on fewer
+    than two sets or its denominator is zero (for the Nogueira index: every set holds all `d` items, or none);
+    `exp_<tag>_meta.json` stores it as `null` (rule 30). An index of 0 is defined.
 
 ## 6. Synthetic data
 
@@ -192,3 +195,12 @@ This file lists every rule that the manuscript summarises in one line. Module na
     synonym listed under two eHALOPH species goes to the alphabetically first of them (`synonym_index`); in
     the export of 4 December 2026 this decides the label of one of the 352 species of the main analysis, whose
     other candidate species is in another class.
+30. **JSON result files**: every `.json` and `.jsonl` file in `results/tables/` is standard JSON (RFC 8259),
+    without `NaN` or `Infinity` (`tests/test_result_audit.py`). `06_experiments.py` writes an undefined
+    stability index (rule 23) as `null` and writes its metadata with `allow_nan=False`. Before 22 December 2026 it
+    wrote an index with a zero denominator as `NaN`: 64 values in 11 metadata files (`cap2000`, `no_pct`,
+    `no_syn`, `thr_lo`, `thr_hi` and the grouping sweep `tau0.2` ... `tau0.7`; 44 group-level and 10 trait-level
+    Nogueira values, 10 Sechidis values); none of them is used in the paper, the supplement or `paper_tables.xlsx`.
+    They were set to `null` in the files; recomputed from the published selections with the current code, the stability
+    values of all 14 metadata files are those stored (`tests/test_result_audit.py`). The logs keep the console
+    output of the original runs, where such an index is printed as `NaN`.

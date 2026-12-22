@@ -41,168 +41,22 @@
   "median_U_over_L": 3.6,
   "share_of_matched": 0.4626
  },
- "matched_all_values_excluded": [
-  "Allenrolfea patagonica",
-  "Eucalyptus bicolor",
-  "Sonneratia ovata"
- ],
+ "matched_all_values_excluded_count": 3,
  "records_excluded_all": 19,
  "records_excluded_matched": 15,
  "records_excluded_by_rule": {
   "EC": 10,
   "molar": 9
  },
- "records_excluded_list": [
-  {
-   "species": "Lycium humile",
-   "token": "290 dS/m",
-   "mM": 2900.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": false
-  },
-  {
-   "species": "Haloxylon persicum",
-   "token": "300 dS/m",
-   "mM": 3000.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Cyperus papyrus",
-   "token": "340.94 dS/m",
-   "mM": 3409.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": false
-  },
-  {
-   "species": "Allenrolfea patagonica",
-   "token": "373 dS/m",
-   "mM": 3730.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Suaeda glauca",
-   "token": "400 dS/m",
-   "mM": 4000.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Scaevola taccada",
-   "token": "400 dS/m",
-   "mM": 4000.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Paspalum vaginatum",
-   "token": "400 dS/m",
-   "mM": 4000.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Puccinellia maritima",
-   "token": "450 dS/m",
-   "mM": 4500.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Salicornia procumbens",
-   "token": "700 dS/m",
-   "mM": 7000.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Taraxacum mongolicum",
-   "token": "895 dS/m",
-   "mM": 8950.0,
-   "exclusion": "> 250 dS/m",
-   "in_matched": true
-  },
-  {
-   "species": "Oceana serrulata",
-   "token": "35.5 %",
-   "mM": 6075.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": false
-  },
-  {
-   "species": "Salicornia virginica",
-   "token": "386000 mg/L",
-   "mM": 6605.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": true
-  },
-  {
-   "species": "Triglochin maritima",
-   "token": "400 g/kg",
-   "mM": 6845.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": true
-  },
-  {
-   "species": "Kosteletzkya pentacarpos",
-   "token": "400 PSU",
-   "mM": 6845.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": true
-  },
-  {
-   "species": "Eucalyptus bicolor",
-   "token": "400 g/kg",
-   "mM": 6845.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": true
-  },
-  {
-   "species": "Crithmum maritimum",
-   "token": "800 g/kg",
-   "mM": 13689.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": true
-  },
-  {
-   "species": "Sonneratia ovata",
-   "token": "121 %",
-   "mM": 20705.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": true
-  },
-  {
-   "species": "Sonneratia x  hainanensis",
-   "token": "209 %",
-   "mM": 35763.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": false
-  },
-  {
-   "species": "Nitraria schoberi",
-   "token": "400 %",
-   "mM": 68446.0,
-   "exclusion": "> 5400 mM",
-   "in_matched": true
-  }
- ],
+ "records_excluded_matched_by_rule": {
+  "EC": 8,
+  "molar": 7
+ },
  "included_single_record": 256,
  "included_near_threshold": 78,
  "included_with_percent": 19,
  "percent_records_in_analysis": 20,
- "percent_over_10pct": [
-  {
-   "species": "Caragana halodendron",
-   "token": "25.8 %",
-   "mM": 4415.0
-  },
-  {
-   "species": "Zostera angustifolia",
-   "token": "12.8 %",
-   "mM": 2190.0
-  }
- ],
+ "percent_over_10pct_count": 2,
  "included_with_over_2000": 3,
  "units": [
   {

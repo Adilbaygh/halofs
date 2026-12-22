@@ -231,21 +231,21 @@
         "nogueira_d6": 1.0,
         "nogueira_d5": 1.0,
         "sechidis_d5": 1.0,
-        "nogueira_groups": NaN
+        "nogueira_groups": null
       },
       "midpoint": {
         "n_sets": 11,
         "nogueira_d6": 1.0,
         "nogueira_d5": 1.0,
         "sechidis_d5": 1.0,
-        "nogueira_groups": NaN
+        "nogueira_groups": null
       },
       "minimax": {
         "n_sets": 11,
         "nogueira_d6": 1.0,
         "nogueira_d5": 1.0,
         "sechidis_d5": 1.0,
-        "nogueira_groups": NaN
+        "nogueira_groups": null
       },
       "mrmr": {
         "n_sets": 11,
@@ -259,7 +259,7 @@
         "nogueira_d6": 1.0,
         "nogueira_d5": 1.0,
         "sechidis_d5": 1.0,
-        "nogueira_groups": NaN
+        "nogueira_groups": null
       }
     }
   },

@@ -136,7 +136,8 @@ def load_ehaloph(path: str | Path, mode: str = "strict",
     hence ~317 g/L, i.e. ~5.4 mol/L = 5400 mM. All conversions (UNIT_TO_MM) give approximately
     mmol/L, so the molar limit is used (revision of 5 December 2026; the earlier value of 6100
     confused molality with molarity -- the analysis set does not change).
-    For example, "400 %", "800 g/kg", "895 dS/m" are excluded. 2000 mM is only a sensitivity variant.
+    For example, "45 %" (7700 mM) and "350 g/kg" (5989 mM) would be excluded (invented values). 2000 mM is only a
+    sensitivity variant.
     max_plausible_native -- limit on the unit's own scale (default MAX_PLAUSIBLE_NATIVE:
     EC > 250 dS/m is excluded, because c = 10*EC is wrong at high concentrations and the molar limit
     has no physical basis for EC; revision of 5 December 2026). Excluded values are counted in `n_excluded`.

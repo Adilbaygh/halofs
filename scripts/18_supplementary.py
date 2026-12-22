@@ -175,7 +175,7 @@ u.columns = ["Unit", "Factor to mM", "Records, all", "Records, matched species",
 table(u, nd={"Factor to mM": 4})
 alt = LC["alternative_rules"].set_index("rule")
 ec = alt.loc["no EC limit (5400 mM only)"]
-lost = LJ["matched_all_values_excluded"]
+lost = LJ["matched_all_values_excluded_count"]
 note("Conversions: c = 10·EC for EC in dS/m; c = 1000·s/58.44 = 17.11·s for s in g/kg or PSU (1 kg of a dilute "
      "solution taken as 1 L; treating PSU as NaCl puts seawater of 35 PSU at 599 mM, an overestimate); c = s/58.44 for "
      "mg/L; c = 171.1·s for percent read as w/v. The plausibility filter removes values that no NaCl solution can reach: "
@@ -183,17 +183,24 @@ note("Conversions: c = 10·EC for EC in dS/m; c = 1000·s/58.44 = 17.11·s for s
      "about 317 g/L; the solubility of 360 g per kg of water is a molality, 6.16 mol/kg, and is not used), and an EC "
      "above 250 dS/m, about the conductivity of saturated NaCl brine at 25 °C, because c = 10·EC holds only for dilute "
      "solutions and maps that brine to about 2,500 mM. No EC value in the export lies between 203 and 290 dS/m, so any "
-     "EC limit in that range gives the same data. The filter removed the following "
-     f"{LJ['records_excluded_all']} values ({LJ['records_excluded_matched']} of them for species matched to TRY; "
-     f"{', '.join(lost)} lost all their values). Compared with the 5,400 mM rule alone, which gives the same labels as "
-     f"the earlier 6,100 mM rule, the EC limit removed {int(ec['alt_only'])} labelled species and labelled "
-     f"{int(ec['main_only'])} more, and changed the class of none of the {int(ec['n_common_with_main'])} species "
-     "labelled under both rules (Table S2).")
-ex = pd.DataFrame(LJ["records_excluded_list"])
-ex = ex[["species", "token", "mM", "exclusion", "in_matched"]]
-ex.columns = ["eHALOPH species", "Recorded value", "mM", "Rule", "Matched to TRY"]
-ex["Matched to TRY"] = ex["Matched to TRY"].map({True: "yes", False: "no"})
-table(ex, nd={"mM": 0}, widths=[65, 42, 28, 44, 40])
+     "EC limit in that range gives the same data. The filter removed "
+     f"{LJ['records_excluded_all']} values ({LJ['records_excluded_matched']} of them for species matched to TRY, "
+     f"and {lost} matched species lost all their values); the second table counts them by the limit that each value "
+     "exceeded first (the EC limit is checked before the molar limit). Compared with the 5,400 mM rule alone, which "
+     "gives the same labels as the earlier 6,100 mM rule, the EC limit removed "
+     f"{int(ec['alt_only'])} labelled species and labelled {int(ec['main_only'])} more, and changed the class of "
+     f"none of the {int(ec['n_common_with_main'])} species labelled under both rules (Table S2). The removed values "
+     "are not listed here: 14_label_checks.py lists them with their species in label_checks.xlsx (sheet "
+     "excluded_records), which it writes from the source data (README.md) and which is not in the public "
+     "repository.")
+by_rule, matched_by_rule = LJ["records_excluded_by_rule"], LJ["records_excluded_matched_by_rule"]
+ex = pd.DataFrame([[label, by_rule.get(key, 0), matched_by_rule.get(key, 0)]
+                   for key, label in (("EC", "EC above 250 dS/m"), ("molar", "NaCl equivalent above 5,400 mM"))]
+                  + [["Total", LJ["records_excluded_all"], LJ["records_excluded_matched"]]],
+                  columns=["Plausibility limit", "Values removed", "Of them, species matched to TRY"])
+if ex.iloc[:-1, 1:].sum().tolist() != ex.iloc[-1, 1:].tolist():
+    raise ValueError("the values removed by each limit do not add up to the totals in label_checks.json")
+table(ex, widths=[80, 40, 60])
 
 # ---------------------------------------------------------------- S2
 heading("Table S2. Label checks and alternative labelling rules")
@@ -205,7 +212,7 @@ note(f"Of {LJ['ehaloph_species']:,} eHALOPH species, {LJ['try_matched_any']} wer
      f"synonyms); {e['n']} ({100 * e['share_of_matched']:.1f} %) have records on both sides of a threshold and were "
      f"excluded (admissible class sets {', '.join(f'{a}: {b}' for a, b in e['class_sets'].items())}; all of them have at "
      f"least {e['min_records']} records; median U/L {e['median_U_over_L']}); "
-     f"{len(LJ['matched_all_values_excluded'])} matched species lost all their values to the plausibility filter "
+     f"{LJ['matched_all_values_excluded_count']} matched species lost all their values to the plausibility filter "
      f"(Table S1). Among the labelled species, "
      f"{LJ['included_single_record']} have a single record, {LJ['included_near_threshold']} have a value within 10 % of "
      f"200 or 500 mM, {LJ['included_with_percent']} have percent records ({LJ['percent_records_in_analysis']} records) "

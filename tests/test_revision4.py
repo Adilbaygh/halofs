@@ -67,7 +67,7 @@ def test_box_coverage_counts():
 
 def test_cap_5400_excludes_values_above_saturation_molarity(tmp_path):
     cols = ["Genus", "Species", "Family", "Maximum salinity tolerated/tested", "Synonyms"]
-    rows = [["Aa", "bb", "F", '"35.5 %"', ""],          # 6075 mM > 5400 -> excluded
+    rows = [["Aa", "bb", "F", '"32 %"', ""],            # 5476 mM > 5400 -> excluded (invented value)
             ["Cc", "dd", "F", '"30 % |200 mM"', ""]]    # 30 % = 5134 mM is kept
     f = tmp_path / "eh.tsv"
     f.write_text("\t".join(cols) + "\n" + "\n".join("\t".join(r) for r in rows) + "\n", encoding="utf-8")
@@ -77,19 +77,19 @@ def test_cap_5400_excludes_values_above_saturation_molarity(tmp_path):
 
 
 def test_ec_limit_excludes_conductivity_above_saturated_brine(tmp_path):
-    """EC > 250 dS/m (above the EC of saturated NaCl solution) is excluded even though 3730 mM < 5400."""
+    """EC > 250 dS/m (above the EC of saturated NaCl solution) is excluded even though 2510 mM < 5400."""
     cols = ["Genus", "Species", "Family", "Maximum salinity tolerated/tested", "Synonyms"]
-    rows = [["Aa", "bb", "F", '"373 dS/m"', ""],
-            ["Cc", "dd", "F", '"203 dS/m |0.3 g/kg"', ""]]
+    rows = [["Aa", "bb", "F", '"251 dS/m"', ""],                # invented values on both sides of the limit
+            ["Cc", "dd", "F", '"249 dS/m |0.7 g/kg"', ""]]
     f = tmp_path / "eh.tsv"
     f.write_text("\t".join(cols) + "\n" + "\n".join("\t".join(r) for r in rows) + "\n", encoding="utf-8")
     df = load_ehaloph(f, "range").set_index("species")
     assert df.loc["Aa bb", "n_excluded"] == 1 and np.isnan(df.loc["Aa bb", "L"])
-    assert df.loc["Cc dd", "n_excluded"] == 0 and df.loc["Cc dd", "U"] == pytest.approx(2030)
+    assert df.loc["Cc dd", "n_excluded"] == 0 and df.loc["Cc dd", "U"] == pytest.approx(2490)
     off = load_ehaloph(f, "range", max_plausible_native={}).set_index("species")
-    assert off.loc["Aa bb", "n_excluded"] == 0 and off.loc["Aa bb", "U"] == pytest.approx(3730)
-    assert implausible(373, "dS/m", 3730) == "> 250 dS/m" and implausible(35.5, "%", 6075) == "> 5400 mM"
-    assert implausible(203, "dS/m", 2030) is None
+    assert off.loc["Aa bb", "n_excluded"] == 0 and off.loc["Aa bb", "U"] == pytest.approx(2510)
+    assert implausible(251, "dS/m", 2510) == "> 250 dS/m" and implausible(32, "%", 5476) == "> 5400 mM"
+    assert implausible(249, "dS/m", 2490) is None
 
 
 def test_coefficient_parts_equal_scenario_coefficients():

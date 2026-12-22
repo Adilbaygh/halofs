@@ -60,32 +60,21 @@ main (200/500 mM, all units, synonyms)         352 109/135/108                 3
   "median_U_over_L": 3.6,
   "share_of_matched": 0.4626
  },
- "matched_all_values_excluded": [
-  "Allenrolfea patagonica",
-  "Eucalyptus bicolor",
-  "Sonneratia ovata"
- ],
+ "matched_all_values_excluded_count": 3,
  "records_excluded_all": 19,
  "records_excluded_matched": 15,
  "records_excluded_by_rule": {
   "EC": 10,
   "molar": 9
  },
+ "records_excluded_matched_by_rule": {
+  "EC": 8,
+  "molar": 7
+ },
  "included_single_record": 256,
  "included_near_threshold": 78,
  "included_with_percent": 19,
  "percent_records_in_analysis": 20,
- "percent_over_10pct": [
-  {
-   "species": "Caragana halodendron",
-   "token": "25.8 %",
-   "mM": 4415.0
-  },
-  {
-   "species": "Zostera angustifolia",
-   "token": "12.8 %",
-   "mM": 2190.0
-  }
- ],
+ "percent_over_10pct_count": 2,
  "included_with_over_2000": 3
 }

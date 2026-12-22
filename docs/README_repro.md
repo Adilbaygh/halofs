@@ -17,11 +17,11 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `scripts/` | numbered scripts; `06_experiments.py` is the main nested cross-validation; `verify_inputs.py` checks the two source-data files and `verify_public_results.py` audits the published fold-level results (see "Checking inputs and creating an archive") |
 | `configs/` | `default.yaml` (main parameters; settings fixed in the scripts, such as the lighter inner-CV selector and the held-out scenarios, are listed in `RULES.md`), `synthetic_regimes.yaml` (pre-specified synthetic grid) |
 | `docs/` | this guide and `RULES.md`; `17_export_package.py` copies both into the standalone package it builds |
-| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter; since the code review of 21 December 2026 also cross-validation folds, ablation, public export, the corrected t-tests in `paper_tables.xlsx`, edge cases of the selectors and the tie rule of the minimax solver; since 22 December 2026 also the check of other versions of the source data, the input checks of the solvers, the name matching and the post hoc checks) |
+| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter; since the code review of 21 December 2026 also cross-validation folds, ablation, public export, the corrected t-tests in `paper_tables.xlsx`, edge cases of the selectors and the tie rule of the minimax solver; since 22 December 2026 also the check of other versions of the source data, the input checks of the solvers, the name matching, the post hoc checks and the JSON format of the result files) |
 | `run_revision5.sh` | one command that checks the source data, regenerates every result except the solver run times (`10_runtime.py`), audits the new fold-level results and exports a standalone copy of the public package to `results/package/`, which is not tracked (about 1.5 h on 4 cores); with `OTHER_INPUTS=1`, it also runs with other versions of the source data (see "Checking inputs and creating an archive") |
 | `results/tables/species_table.csv` | not in the public version (see "Source data"; `.gitignore` keeps it out); written by `14_label_checks.py`: all 655 eHALOPH species matched to TRY with at least one retained salinity value, and the 3 matched species whose values were all removed by the plausibility filter: match type (accepted name / synonym), retained records and units, `[L, U]` in mM, admissible classes, label or exclusion reason, flags (near a threshold, percent records, records above 2000 mM); `row` is the row number used in the folds and predictions of the main analysis (the same numbering is used by `ssd_combined`, `no_syn` and the `tau` sweep; `mM_only`, `cap2000`, `thr_lo`, `thr_hi` and `no_pct` number other species sets; the predictions and splits give row numbers only, also in a rerun; with `--private-species`, `06_experiments.py` writes the row-to-name map `data/interim/<tag>/fold_species_names.json`, which is never committed or exported) |
-| `results/tables/label_checks.xlsx` | not in the public version; written and kept out in the same way: unit table, alternative labelling rules and class changes, record-level values for matched species, near-threshold and percent records |
-| `results/tables/exp_main_*` | main experiment: `folds.csv` (BA, regret on the training box and on held-out scenarios, per fold, `k` and method; box coverage as `cov_inside`, the share of held-out matrices entirely inside `[L, U]`, and `cov_below`, `cov_above`, the shares of entries below and above, so the share of entries inside reported in the paper is `1 - cov_below - cov_above`), `kstar.csv` (common and own `k*` per method and classifier, inner BA, fold sizes), `selections.csv`, `details.jsonl` (per fold and `k`: groups, representatives, `pi`, `L` and `U` (stored with 6 decimals), selected sets, regrets, certificate, all tied optima, held-out box coverage), `predictions.csv` (test predictions; `y_true`, `y_pred` are 0-based class codes, class = code + 1; the public version has no `species` column), `splits.json` (outer test rows and inner test rows, seeds; the public version has no `test_species`), `meta.json` (data summary and stability measures) |
+| `results/tables/label_checks.xlsx` | not in the public version; written and kept out in the same way: unit table, alternative labelling rules and class changes, record-level values for matched species, the values removed by the plausibility filter (sheet `excluded_records`), near-threshold and percent records; `label_checks.json` gives the counts |
+| `results/tables/exp_main_*` | main experiment: `folds.csv` (BA, regret on the training box and on held-out scenarios, per fold, `k` and method; box coverage as `cov_inside`, the share of held-out matrices entirely inside `[L, U]`, and `cov_below`, `cov_above`, the shares of entries below and above, so the share of entries inside reported in the paper is `1 - cov_below - cov_above`), `kstar.csv` (common and own `k*` per method and classifier, inner BA, fold sizes), `selections.csv`, `details.jsonl` (per fold and `k`: groups, representatives, `pi`, `L` and `U` (stored with 6 decimals), selected sets, regrets, certificate, all tied optima, held-out box coverage), `predictions.csv` (test predictions; `y_true`, `y_pred` are 0-based class codes, class = code + 1; the public version has no `species` column), `splits.json` (outer test rows and inner test rows, seeds; the public version has no `test_species`), `meta.json` (data summary and stability measures; an undefined index is `null`, `RULES.md`, rules 23 and 30) |
 | `results/tables/exp_<variant>_*` | sensitivity variants: `mM_only`, `ssd_combined`, `cap2000`, `thr_lo` (180/450 mM), `thr_hi` (220/550 mM), `no_pct`, `no_syn`, and the grouping sweep `tau0.2` ... `tau0.7` |
 | `results/tables/ablation_fixed.*` | ablation of the coefficient factors, every selection evaluated with the full score |
 | `results/tables/synthetic_*` | synthetic benchmark with known blocks (`synthetic_correlated_k2`) and the 27 pre-specified regimes (`synthetic_regimes*`) |
@@ -31,7 +31,7 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the paper, sheet by sheet: unrounded where they are computed from the CSV files (except the column `BA` of sheets `2_main_by_k` and `3_table1_budgets`, a text "mean ± SD" with 3 decimals; sheet `3_table1_budgets` also gives the unrounded mean as `BA_mean`), and with the rounding of the source where they are read from a JSON summary (for example, the stability indices with 4 decimals from `exp_<tag>_meta.json` and the regrets with 6 decimals from `ablation_fixed.json`); the Section 2.1 counts are in `label_checks.json` and the run times in `runtime.json` |
 | `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S10 cited in the manuscript (`18_supplementary.py`) |
 | `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`) |
-| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, `rev5_tests.log`, written again on 22 December 2026 with the new tests, the new `rev5_public_check.log` and `rev5_result_audit.log`, and `rev5_posthoc.log` of 22 December 2026 (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
+| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, the new `rev5_public_check.log` of that review, `rev5_tests.log` and `rev5_result_audit.log`, written again on 22 December 2026 with the new tests, and `rev5_posthoc.log` and `rev5_label_checks.log` of 22 December 2026 (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
 
 ## Source data (not redistributed)
 
@@ -59,12 +59,13 @@ narrow some species' eHALOPH values (to bands 20–50 mM wide at the class thres
 test row, and a rerun writes them in the same form (see "Checking inputs and creating an archive" for a
 local map of the names). We have asked the eHALOPH
 team for permission to publish the species-level files. Apart from the classes of these unnamed rows, the
-public files quote 21 eHALOPH values with their species: the 19 values removed by the plausibility filter
-(`label_checks.json`,
-`records_excluded_list`, and Supplementary Table S1; one of them also in `RULES.md`, rule 3) and the
-2 percent records above 10 % (`label_checks.json`, `percent_over_10pct`, and
-`results/logs/rev5_label_checks.log`). One more value is given without a species: the largest EC value kept,
-203 dS/m (`RULES.md`, rule 3, the note to Table S1 and `src/halofs/data/ehaloph_loader.py`).
+public files give no eHALOPH value with its species. The 19 values removed by the plausibility filter, the
+3 matched species that lost all their values and the 2 percent records above 10 % are only counted
+(`label_checks.json`, Supplementary Table S1 and `results/logs/rev5_label_checks.log`); `14_label_checks.py`
+lists them with their species in `label_checks.xlsx` (sheets `excluded_records`, `species` and
+`percent_records`), which stays local. Three EC values are given without a species, to document the EC
+limit: the largest value kept, 203 dS/m, and the range of the values that only the EC limit removes,
+290–450 dS/m (`RULES.md`, rule 3, the note to Table S1 and `src/halofs/data/ehaloph_loader.py`).
 
 ## Environment
 
@@ -129,8 +130,8 @@ published results into `results/package/halofs_reproducibility_package/`, with a
 `MANIFEST.json` that lists every packaged file; the export section of that manifest records the software and
 whether the source data were checked (`raw_inputs_verified`; without the source data the export still works).
 The package leaves out the two source-data files, the two species-level tables and the species names of the
-fold-level predictions and splits; the 21 eHALOPH values quoted with their species (see "Source data") are
-in it. It includes
+fold-level predictions and splits, and it gives no eHALOPH value with its species (see "Source data"). It
+includes
 `LICENSE`, `README.md` and `CITATION.cff`, so it names the authors: it is not a copy for double-blind review.
 `run_revision5.sh` passes `--from-rerun`, which records the environment of the new run. `--private` builds a
 separate local copy with the two species-level tables; `06_experiments.py --private-species` writes, for the
@@ -176,7 +177,12 @@ reproduces the published synthetic files (`synthetic_correlated_k2.*` and `synth
 The published result files are those of the Linux run of 7 December 2026; `paper_tables.xlsx` and
 `rev5_tables.log` were written again from them on 21 December 2026, and `rev5_tests.log` was written again on
 22 December 2026, when `19_posthoc_checks.py` added `posthoc_checks.json` and `rev5_posthoc.log` from the same
-files and `18_supplementary.py` wrote `Supplementary_Material.docx` again (notes to Tables S6, S7 and S10). `paper_tables.xlsx` was first written by pandas with XlsxWriter, which pandas uses when it is
+files and `18_supplementary.py` wrote `Supplementary_Material.docx` again (notes to Tables S6, S7 and S10). On the
+same day, the 64 stability indices with a zero denominator in 11 `exp_<variant>_meta.json` files were changed from
+`NaN`, which is not valid JSON, to `null`, as `06_experiments.py` now writes them; no other value changed
+(`RULES.md`, rule 30). Also on 22 December 2026, `14_label_checks.py` wrote `label_checks.json` and
+`rev5_label_checks.log` again with counts in place of the 21 eHALOPH values quoted with their species (all
+other entries unchanged), and `18_supplementary.py` wrote Table S1 with these counts. `paper_tables.xlsx` was first written by pandas with XlsxWriter, which pandas uses when it is
 installed; without it (it is not in
 `requirements-lock.txt`), pandas writes the same values with openpyxl, in a file whose bytes differ, as for
 the copy of 21 December 2026. The PNG figures can also differ in their pixels, though not in the values they

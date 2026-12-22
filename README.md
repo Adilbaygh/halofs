@@ -75,8 +75,8 @@ predictions and splits in `results/tables/` give row numbers but no species name
 `scripts/06_experiments.py --private-species` writes the names to a separate local file,
 `data/interim/<tag>/fold_species_names.json`, which `.gitignore` and the package export leave out. We have
 asked the eHALOPH team for permission to publish the species-level files. Apart
-from the classes of these unnamed rows, the public files quote only 21 eHALOPH values with their species
-(`docs/README_repro.md`, "Source data").
+from the classes of these unnamed rows, the public files give no eHALOPH value with its species; the values
+removed by the plausibility filter are only counted (`docs/README_repro.md`, "Source data").
 
 ## Checking the files
 
@@ -102,6 +102,5 @@ to the documentation, results or supplement. The documentation, result tables, f
 supplementary material are released under the Creative Commons Attribution 4.0 International licence
 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The source data are not part of this repository
 and keep their own terms (`docs/README_repro.md`, "Source data"). Values and classes derived from eHALOPH,
-that is, the 21 eHALOPH values quoted with their species (`label_checks.json`, Supplementary Table S1,
-`results/logs/rev5_label_checks.log` and `docs/RULES.md`) and the classes in the fold-level results, are not
-covered by these licences.
+that is, the classes in the fold-level results and the three EC values given without a species to document
+the plausibility filter (`docs/README_repro.md`, "Source data"), are not covered by these licences.

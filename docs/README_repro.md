@@ -17,8 +17,8 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `scripts/` | numbered scripts; `06_experiments.py` is the main nested cross-validation; `verify_inputs.py` checks the two source-data files and `verify_public_results.py` audits the published fold-level results (see "Checking inputs and creating an archive") |
 | `configs/` | `default.yaml` (main parameters; settings fixed in the scripts, such as the lighter inner-CV selector and the held-out scenarios, are listed in `RULES.md`), `synthetic_regimes.yaml` (pre-specified synthetic grid) |
 | `docs/` | this guide and `RULES.md`; `17_export_package.py` copies both into the standalone package it builds |
-| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter; since the code review of 21 December 2026 also cross-validation folds, ablation, public export, the corrected t-tests in `paper_tables.xlsx`, edge cases of the selectors and the tie rule of the minimax solver; since 22 December 2026 also the check of other versions of the source data, the input checks of the solvers, the name matching, the post hoc checks and the JSON format of the result files) |
-| `run_revision5.sh` | one command that checks the source data, regenerates every result except the solver run times (`10_runtime.py`), audits the new fold-level results and exports a standalone copy of the public package to `results/package/`, which is not tracked (about 1.5 h on 4 cores); with `OTHER_INPUTS=1`, it also runs with other versions of the source data (see "Checking inputs and creating an archive") |
+| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter; since the code review of 21 December 2026 also cross-validation folds, ablation, public export, the corrected t-tests in `paper_tables.xlsx`, edge cases of the selectors and the tie rule of the minimax solver; since 22 December 2026 also the check of other versions of the source data, the input checks of the solvers, the name matching, the post hoc checks and the JSON format of the result files; since the fourth review of that day also numerical edge cases (selections given as NumPy arrays, integer input to the log transform, traits observed with a single value, the counterexample of Table S3) and the manifest check of `verify_public_results.py`) |
+| `run_revision5.sh` | one command that checks the source data, regenerates every result except the solver run times (`10_runtime.py`), audits the new fold-level results and exports a standalone copy of the public package to `results/package/`, which is not tracked (about 1.75 h on 4 cores); with `OTHER_INPUTS=1`, it also runs with other versions of the source data (see "Checking inputs and creating an archive") |
 | `results/tables/species_table.csv` | not in the public version (see "Source data"; `.gitignore` keeps it out); written by `14_label_checks.py`: all 655 eHALOPH species matched to TRY with at least one retained salinity value, and the 3 matched species whose values were all removed by the plausibility filter: match type (accepted name / synonym), retained records and units, `[L, U]` in mM, admissible classes, label or exclusion reason, flags (near a threshold, percent records, records above 2000 mM); `row` is the row number used in the folds and predictions of the main analysis (the same numbering is used by `ssd_combined`, `no_syn` and the `tau` sweep; `mM_only`, `cap2000`, `thr_lo`, `thr_hi` and `no_pct` number other species sets; the predictions and splits give row numbers only, also in a rerun; with `--private-species`, `06_experiments.py` writes the row-to-name map `data/interim/<tag>/fold_species_names.json`, which is never committed or exported) |
 | `results/tables/label_checks.xlsx` | not in the public version; written and kept out in the same way: unit table, alternative labelling rules and class changes, record-level values for matched species, the values removed by the plausibility filter (sheet `excluded_records`), near-threshold and percent records; `label_checks.json` gives the counts |
 | `results/tables/exp_main_*` | main experiment: `folds.csv` (BA, regret on the training box and on held-out scenarios, per fold, `k` and method; box coverage as `cov_inside`, the share of held-out matrices entirely inside `[L, U]`, and `cov_below`, `cov_above`, the shares of entries below and above, so the share of entries inside reported in the paper is `1 - cov_below - cov_above`), `kstar.csv` (common and own `k*` per method and classifier, inner BA, fold sizes), `selections.csv`, `details.jsonl` (per fold and `k`: groups, representatives, `pi`, `L` and `U` (stored with 6 decimals), selected sets, regrets, certificate, all tied optima, held-out box coverage), `predictions.csv` (test predictions; `y_true`, `y_pred` are 0-based class codes, class = code + 1; the public version has no `species` column), `splits.json` (outer test rows and inner test rows, seeds; the public version has no `test_species`), `meta.json` (data summary and stability measures; an undefined index is `null`, `RULES.md`, rules 23 and 30) |
@@ -27,11 +27,12 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `results/tables/synthetic_*` | synthetic benchmark with known blocks (`synthetic_correlated_k2`) and the 27 pre-specified regimes (`synthetic_regimes*`) |
 | `results/tables/stability_ties_main.json` | stability under random tie-breaking and under all orderings of the groups |
 | `results/tables/posthoc_checks.json` | post hoc checks of 22 December 2026 (`19_posthoc_checks.py`, `RULES.md`, rule 28) |
+| `results/tables/iterative_cap.json` | check of the iteration limit of the iterative imputer (`20_iterative_cap.py`, `RULES.md`, rule 33, Supplementary Table S11): the fits that stop at the limit, and the selections, regrets and counts of the paper recomputed with 200 rounds |
 | `results/tables/runtime.json` | run time of the exact minimax regret solver for *m* = 4–12 groups (*p* = 20, *k* = 2, 3), written by `10_runtime.py` on 4 December 2026; timings depend on the machine |
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the paper, sheet by sheet: unrounded where they are computed from the CSV files (except the column `BA` of sheets `2_main_by_k` and `3_table1_budgets`, a text "mean ± SD" with 3 decimals; sheet `3_table1_budgets` also gives the unrounded mean as `BA_mean`), and with the rounding of the source where they are read from a JSON summary (for example, the stability indices with 4 decimals from `exp_<tag>_meta.json` and the regrets with 6 decimals from `ablation_fixed.json`); the Section 2.1 counts are in `label_checks.json` and the run times in `runtime.json` |
-| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S10 cited in the manuscript (`18_supplementary.py`) |
+| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S11 cited in the manuscript (`18_supplementary.py`) |
 | `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`), and again on 22 December 2026, with the reference of all six traits taken over the same outer folds as the methods at each `k` (`RULES.md`, rule 31) |
-| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, the new `rev5_public_check.log` of that review, `rev5_tests.log` and `rev5_result_audit.log`, written again on 22 December 2026 with the new tests, and `rev5_posthoc.log` and `rev5_label_checks.log` of 22 December 2026 (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
+| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, the new `rev5_public_check.log` of that review, `rev5_tests.log` and `rev5_result_audit.log`, written again on 22 December 2026 with the new tests, and `rev5_posthoc.log` and `rev5_label_checks.log` of 22 December 2026, and `rev5_iterative_cap.log` of the fourth review of that day (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
 
 ## Source data (not redistributed)
 
@@ -79,7 +80,7 @@ minimum versions).
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-lock.txt              # or requirements.txt for minimum versions
 python -m pytest -q                               # unit tests
-bash run_revision5.sh                             # all results except the solver run times (about 1.5 h on 4 cores)
+bash run_revision5.sh                             # all results except the solver run times (about 1.75 h on 4 cores)
 ```
 
 The command blocks in this file are for bash. On Windows, the Python commands also work in PowerShell with
@@ -91,6 +92,9 @@ rewritten text files have CRLF line ends, so `git status` lists them even where 
 `10_runtime.py` is run on its own. `run_revision5.sh` first checks the source data (`verify_inputs.py`) and ends by
 auditing the new fold-level results (`verify_public_results.py`, `tests/test_result_audit.py`) and exporting the
 public package (`17_export_package.py --public --from-rerun`) to `results/package/`, which is not tracked.
+It sets `PYTHONWARNINGS=ignore`, so the logs hold no warnings; among those it hides is scikit-learn's
+`ConvergenceWarning` of the iterative imputer, which stops at its limit of 10 rounds in most fits (see "Iteration
+limit of the iterative imputer").
 
 Without the source data, the tables, figures and supplement can be rebuilt from the published results:
 
@@ -127,6 +131,8 @@ that fold, and stops if no method did.
 checks the row partitions of the folds, recomputes the balanced accuracy of the non-random selectors from the
 predictions and replays the minimax, maximin and midpoint choices from the stored interval bounds (6 decimals)
 with uniform weights; it does not retrain models, check genus membership or recompute the random subsets.
+With `--check-manifest`, it first checks the size and SHA-256 checksum of every file listed in `MANIFEST.json`;
+this holds for the published files, and a rerun changes some of them.
 
 `python scripts/17_export_package.py --public` (the default) copies the code, the documentation and the
 published results into `results/package/halofs_reproducibility_package/`, with a dated ZIP beside it and a
@@ -140,6 +146,27 @@ includes
 separate local copy with the two species-level tables; `06_experiments.py --private-species` writes, for the
 variant and settings given, a local row-to-name map, `data/interim/<tag>/fold_species_names.json`, which no
 export includes.
+
+### Iteration limit of the iterative imputer
+
+One of the three imputers behind the scenarios (`RULES.md`, rule 14) is scikit-learn's `IterativeImputer` with
+its default limit of 10 rounds. In most fits it stops at this limit before its own convergence criterion is met
+and issues a `ConvergenceWarning`, which `run_revision5.sh` keeps out of the logs. `scripts/20_iterative_cap.py`
+(added after the fourth review of 22 December 2026, not pre-specified) repeats the main analysis, the fit on
+all species, the seven variants, the threshold sweep and the ablation with the same folds, seeds and resamples
+at 10 and at 200 rounds, counts these fits even when warnings are ignored and writes
+`results/tables/iterative_cap.json` (Table S11); `run_revision5.sh` keeps its printed summary in
+`rev5_iterative_cap.log`. It needs the source data and the result files of `06_experiments.py`,
+`11_full_fit.py` and `13_ablation_fixed.py`, and it exits with an error, after writing its file, if the run at
+10 rounds does not give the archived choices. On Windows 11 it took 7 minutes with 7 processes (`--jobs`;
+`--caps`, `--stages` and `--out` choose the limits, the stages and the output file). With 200 rounds no choice
+of the main analysis or the ablation changed and the mean held-out regrets of Table 2 moved by at most
+0.034 × 10^-3; 3 of the 274 minimax selections with `k` < `m` in the variants changed (`RULES.md`, rule 33;
+manuscript Section 6). The published results keep the pre-specified 10 rounds.
+
+```bash
+python scripts/20_iterative_cap.py                # limits 10 and 200, all stages (about 7 min with 7 processes)
+```
 
 ## Where each reported result comes from
 
@@ -156,7 +183,8 @@ export includes.
 | Ablation with a fixed score | `13_ablation_fixed.py` | `ablation_fixed.*`, sheet `8_ablation_fixed` |
 | Synthetic benchmark and regimes | `09_synthetic_correlated.py`, `15_synthetic_regimes.py` | `synthetic_*`, sheets `9_synthetic`, `10_regimes`, `10b_regimes_overall`, `10c_hit_by_missing_A` |
 | Section 5.5 and Table S10, sensitivity analysis | `06_experiments.py --variant <v>` | `exp_<v>_*`, sheet `6_sensitivity` |
-| Supplementary Tables S1–S10 | `18_supplementary.py` | `results/supplementary/Supplementary_Material.docx` |
+| Section 6, iteration limit of the iterative imputer; Table S11 | `20_iterative_cap.py` | `iterative_cap.json`, `rev5_iterative_cap.log` |
+| Supplementary Tables S1–S11 | `18_supplementary.py` | `results/supplementary/Supplementary_Material.docx` |
 | Grouping threshold sweep | `06_experiments.py --tau-rho <t> --no-inner --repeats 2 --tag tau<t>` | `exp_tau<t>_*`, sheet `7_tau_rho` |
 
 All random seeds are fixed (see `RULES.md`, rules 6, 7, 15, 19, 24 and 25, and `seeds` in `MANIFEST.json`), so
@@ -171,9 +199,13 @@ with a tolerance. Files that also record the run time or the time of writing dif
 the last digits, and iterative steps can carry such differences further. A full rerun on Windows 11 on 21
 December 2026, after the code review of that day (software versions in `updated` in `MANIFEST.json`), gave the
 same folds, selections, predictions, outer-fold balanced accuracies, label checks, full-data fit and tie
-results as the published files; the interval bounds differed in the sixth decimal and, with them, regrets and
-p-values in the third or fourth significant digit and the box coverages by the few held-out entries near a
-bound. A few near-ties went the other way, mostly in the inner cross-validation: this changed some inner
+results as the published files; the interval bounds and, with them, R*, the regrets and the p-values differed
+in the last digits (the p-values in the third or fourth significant digit), and the box coverages by the few
+held-out entries near a bound. At the published 10 rounds, the run of `20_iterative_cap.py` on the same computer
+on 22 December 2026 measured these differences (Table S11, Part 7): at most 2.46 × 10^-4 in the bounds,
+7.41 × 10^-6 in R* and 1.85 × 10^-5 in the held-out regrets of the main analysis, and up to 2.96 × 10^-3 in
+the bounds and 2.84 × 10^-4 in R* (both in `mM_only`) and 7.48 × 10^-5 in the held-out regrets of the
+variants and the threshold sweep. A few near-ties went the other way, mostly in the inner cross-validation: this changed some inner
 balanced accuracies and, in one fold of `thr_lo`, the chosen `k*` (3 instead of 2); in the synthetic regimes,
 three of the 2,160 pairs of replicate and budget gave another selection for one method (at `k` = 2 the
 criteria then disagree in 105 replicates instead of 104). On that computer, the code before the review gave
@@ -194,7 +226,11 @@ of that day, `07_paper_tables.py` added the sheets `2b_fig1_reference` (the refe
 folds as the methods at each `k`, `RULES.md`, rule 31) and `10c_hit_by_missing_A` (detection of the two
 strongest synthetic blocks by the missingness of the strong block, rule 25) to `paper_tables.xlsx` and
 `rev5_tables.log`, whose other values did not change, and drew `fig1_BA_vs_k.png` again on Windows 11; `18_supplementary.py` wrote
-`Supplementary_Material.docx` again (notes to Tables S1 and S9 and a column heading of Table S6). `paper_tables.xlsx` was first written by pandas with XlsxWriter, which pandas uses when it is
+`Supplementary_Material.docx` again (notes to Tables S1 and S9 and a column heading of Table S6). After the
+fourth review of that day, `20_iterative_cap.py` added `iterative_cap.json` and `rev5_iterative_cap.log` (run
+on Windows 11; see "Iteration limit of the iterative imputer"), and `18_supplementary.py` wrote
+`Supplementary_Material.docx` again (Table S11, the counterexample of Table S3 and notes to Tables S1, S6 and
+S10); no other result file changed. `paper_tables.xlsx` was first written by pandas with XlsxWriter, which pandas uses when it is
 installed; without it (it is not in
 `requirements-lock.txt`), pandas writes the same values with openpyxl, in a file whose bytes differ, as for
 the copy of 21 December 2026. The PNG figures can also differ in their pixels, though not in the values they

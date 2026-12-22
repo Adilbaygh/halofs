@@ -26,12 +26,16 @@ This file lists every rule that the manuscript summarises in one line. Module na
    Conversion to mM NaCl equivalents (`data/ehaloph_loader.py: UNIT_TO_MM`): mM ×1; dS/m ×10;
    PSU ×1000/58.44; g/kg ×1000/58.44 (taken as g/L); mg/L ×1/58.44; % ×10000/58.44 (taken as w/v,
    1 % = 10 g/L). These conversions are approximate; their effect is checked in `14_label_checks.py`.
-3. **Plausibility filter** (practical rule; revised on 2026-12-05 after the internal review): a value is
-   excluded if no NaCl solution can reach it, i.e. (a) its converted concentration is above 5400 mM, the
+3. **Plausibility filter** (practical screening rule; revised on 2026-12-05 after the internal review): a value
+   is excluded if it is implausible for an NaCl solution near room temperature, i.e. (a) its converted
+   concentration is above 5400 mM, the
    molar concentration of a saturated NaCl solution (about 26.4 % w/w, density about 1.20 g/mL, i.e. about
    317 g/L or 5.4 mol/L at 25 °C; the often quoted solubility of about 360 g per kg of water is a molality,
-   6.16 mol/kg water, not a molarity), or (b) it is an EC above 250 dS/m, about the conductivity of saturated
-   NaCl brine at 25 °C (`configs/default.yaml: max_plausible_native`). Part (b) is needed because c = 10·EC
+   6.16 mol/kg water, not a molarity), or (b) it is an EC above 250 dS/m, a cutoff near the conductivity of
+   saturated NaCl solution, about 251 dS/m at 25 °C and 277 dS/m at 30 °C (251.3 and 277.4 mS/cm; CRC Handbook
+   of Chemistry and Physics, 42nd ed., p. 2606, as tabulated in the YSI 3200 conductivity instrument manual;
+   `configs/default.yaml: max_plausible_native`). Neither limit is a strict physical bound, since solubility
+   and conductivity rise with temperature. Part (b) is needed because c = 10·EC
    holds only for dilute solutions and maps saturated brine to about 2500 mM, so the molar limit alone kept
    EC values of 290-450 dS/m. The largest EC value kept is 203 dS/m and the smallest one that the EC limit
    removes is 290 dS/m, so any EC limit `c` with 203 <= c < 290 dS/m gives the same data. The filter removes
@@ -52,7 +56,9 @@ This file lists every rule that the manuscript summarises in one line. Module na
 6. Outer CV: `StratifiedGroupKFold` with genus as the group, 5 folds, 3 repeats (`random_state` 42, 43, 44).
    Inner CV: 3 folds of the same kind inside each outer training part (`random_state` = fold seed).
    All preprocessing, grouping, representatives, `pi`, intervals, `k` selection and classifier fitting use
-   only the training part. Outer test labels are used only for the final evaluation (BA, held-out regret).
+   only the training part. Apart from the stratified split itself, which uses the labels of all species to
+   balance the classes across folds, as any stratified cross-validation does, outer test labels are used only
+   for the final evaluation (BA, held-out regret).
 7. Fold seed `s = 42 + 100*rep + fold`; `pi` bootstrap uses `s`, scenario bootstrap `s+1`, held-out
    scenarios `s+7`, random baseline subsets `default_rng(s)` (outer) and `default_rng(s+12345)` (inner).
    Fold and inner-split membership is stored in `results/tables/exp_<tag>_splits.json`. Row numbers index
@@ -64,7 +70,7 @@ This file lists every rule that the manuscript summarises in one line. Module na
    "Source data"). `y_true` and `y_pred` are 0-based class
    codes for the thresholds of that run (`thresholds` in `exp_<tag>_meta.json`): 0 = below the first
    threshold, 1 = between the thresholds, 2 = at or above the second (class label = code + 1); for the main
-   analysis 0 = below 200 mM, 1 = 200 to 500 mM, 2 = 500 mM and above, for `thr_lo` the thresholds are
+   analysis 0 = below 200 mM, 1 = 200 to below 500 mM, 2 = 500 mM and above, for `thr_lo` the thresholds are
    180/450 mM and for `thr_hi` 220/550 mM.
 
 ## 3. Selection pipeline (`pipeline.py`)
@@ -73,21 +79,36 @@ This file lists every rule that the manuscript summarises in one line. Module na
    stem specific density (17 % observed) never passes; leaf N (31 %) fails in some folds.
 9. **Log transform**: a trait whose observed training values are all positive and have
    |skewness| > 1 (`scipy.stats.skew`) is log-transformed; the same mask is applied to test data.
+   `preprocessing.apply_log` works on a float copy of its input (until the fourth review of 22 December 2026
+   an integer array kept its type, so its logarithms were truncated; the trait values are floats, so no
+   result changes).
 10. **Grouping**: pairwise-complete Spearman |rho| (pairs with < 20 common observations, or a constant
-    trait, get rho = 0); complete linkage with cut `1 - tau_rho`, `tau_rho = 0.5`.
+    trait, get rho = 0); complete linkage with cut `1 - tau_rho`, `tau_rho = 0.5`. A trait is constant when
+    the range of its values (`np.ptp`) is 0; until the fourth review of 22 December 2026 the code tested
+    `np.std(...) == 0`, which rounding misses for some repeated values (0.1 repeated has a standard
+    deviation of about 1e-17). No trait of the published runs is constant, so no result changes.
 11. **Relevance** `r_j = I(X_j;Y)/H(Y)`: for the representatives (rule 12), `pi_g` (rule 13) and mRMR
     (rule 17) the trait is median-imputed, and in each scenario of rules 14 and 21 it is imputed by that
     scenario's imputer; in both cases it is discretised at quantile edges (4 bins) computed from the observed
     values of the same sample; repeated quantile edges are merged (`np.unique`), which
-    can leave fewer bins; a constant or unobserved column gets `r = 0`. `H(Y) = 0` raises an error; block
-    bootstrap samples are redrawn (up to 100 times) until all classes are present.
+    can leave fewer bins; a constant (rule 10) or unobserved column gets `r = 0`. `H(Y) = 0` raises an error;
+    block bootstrap samples are redrawn (up to 100 times) until all classes are present. A trait whose
+    observed values in a scenario's sample are all equal is constant: after imputation its whole column is
+    set to that value (`scenarios.coefficient_components`, since the fourth review of 22 December 2026),
+    because the iterative imputer can fill its missing entries with other values and so give it a spread, a
+    relevance and correlations that the data do not have. No published result changes: no sample passed to an
+    imputer in the published runs had a trait with a single observed value and missing entries (Table S11,
+    Part 1: main analysis, all species, variants, threshold sweep and ablation; the inner selector of rule 20
+    uses the median and KNN imputers only, and the synthetic traits are continuous draws).
 12. **Representative** of a group: `argmax q_j r_j`; ties go to the lowest column index.
 13. **`pi_g(k)`**: fraction of `B = 100` genus-block bootstrap samples in which group `g` is among the
     top-`k` groups by `q r` of their representatives (stable sort: ties go to the lower group index).
     It depends on `k` and is recomputed, together with all coefficients and `L`, `U`, for every `k`;
     scores at different `k` are therefore not on a common scale.
 14. **Scenarios**: 30 block-bootstrap samples × imputers {median, KNN (5 neighbours), iterative
-    (`max_iter` 10)} × extra masking {0, 0.1, 0.2} = 270 matrices. `a_jg = q_g r_g pi_g |rho_{j,j_g}|`
+    (`IterativeImputer`, `max_iter` 10, the scikit-learn default)} × extra masking {0, 0.1, 0.2} = 270
+    matrices. The iterative imputer usually stops at this limit before its own stopping criterion is met
+    (rule 33). `a_jg = q_g r_g pi_g |rho_{j,j_g}|`
     with `q` of the representative (its observed fraction in the scenario's bootstrap sample after extra
     masking), `r` of the representative (rule 11, on that sample imputed by the scenario's imputer) and
     Spearman |rho| on the same imputed matrix (constant column → 0), all recomputed in every scenario;
@@ -112,6 +133,9 @@ This file lists every rule that the manuscript summarises in one line. Module na
     the trait with maximal `I(X_j;Y)`, then maximal `I(X_j;Y) - mean_s I(X_j;X_s)`; ties → lowest index.
     *Plain mRMR* chooses `k` traits among the candidates (two may fall into one group, so fewer than `k`
     groups can be covered; its regret is still computed against the `k`-group competitors `T in F_k`).
+    The regret of every method's selection, in the box and on held-out matrices, is that of the set of groups
+    to which its traits belong, scored with the coefficients of the group representatives (rules 12 and 14);
+    the classifiers use the selected traits themselves, which for plain mRMR need not be representatives.
     *Group-constrained mRMR (mRMR-G)* runs the same criterion over the group representatives only and
     therefore covers exactly `k` distinct groups.
 18. **Random**: 20 random `k`-trait subsets of the candidates; BA averaged. **All traits**: all 6 traits.
@@ -131,7 +155,8 @@ This file lists every rule that the manuscript summarises in one line. Module na
     Box coverage of these matrices is stored per fold and `k`: the fraction of matrices fully inside `[L, U]`
     (`cov_inside` in `exp_<tag>_folds.csv`) and the shares of entries below and above (`cov_below`, `cov_above`);
     the share of entries inside, the "box coverage" of the paper, is `1 - cov_below - cov_above`. Test-part matrices are estimated from about 70 species, so the plug-in mutual
-    information is biased upwards relative to the training part (about 280 species).
+    information may be biased upwards relative to the training part (about 280 species); this was not
+    quantified.
 22. **Corrected resampled t-test** (Nadeau and Bengio, 2003; Bouckaert and Frank, 2004):
     `t = mean(d) / sqrt((1/J + n_te/n_tr) var(d))`, `df = J - 1 = 14` for `J = 15` folds (`J = 10`,
     `df = 9` at `k = 4`, which exists in 10 folds), `n_tr`, `n_te` the mean sizes of the folds in each comparison. Error bars in Fig. 1 are plain standard errors across folds (descriptive only); its reference of all six traits follows rule 31.
@@ -184,7 +209,11 @@ This file lists every rule that the manuscript summarises in one line. Module na
     matrices finite, of shape `(B, p, m)` with entries in `[0, 1]` (the coefficients (2) are clipped to this
     range), the weights as above, `S` at most `k` distinct integer groups, and for `box_coverage` a finite box
     `0 <= L <= U <= 1` of shape `(p, m)`. An empty selection still gives `NaN` (no regret), as in the published
-    results.
+    results. Since the fourth review of 22 December 2026, `S` may be any iterable of group indices, such as a
+    tuple, a list or a NumPy array (`coverage.as_group_tuple`); a string, a bytes object, a scalar and a 0-d
+    array are rejected, and `regret_of` checks `k` before `S`. Before, `heldout_regret` took a NumPy array
+    with one element for an empty selection (`NaN`) and stopped on a longer one, and `regret_of` checked `S`
+    first; the published runs passed tuples, so no result changes.
 27. **Column order of the classifier inputs**: `evaluate_subset` keeps the selector's order of the traits.
     Logistic regression does not depend on it; the random forest does (its feature subsampling follows the
     column order), so the same traits in another order can give a slightly different RF score. All selections of
@@ -236,3 +265,25 @@ This file lists every rule that the manuscript summarises in one line. Module na
     the published file of its own setting, and the two settings must name two different files. Until the third
     review of 22 December 2026 a file was compared with both published files, so with `--allow-other-inputs` a copy of the
     eHALOPH export given as the TRY file would have been reported as published data.
+
+## 8. Check added after the fourth review of 22 December 2026
+
+33. **Iteration limit of the iterative imputer** (`scripts/20_iterative_cap.py`; not pre-specified): scikit-learn's
+    `IterativeImputer` stops after `max_iter` rounds even when its own stopping criterion (tolerance `tol` = 1e-3,
+    relative to the largest absolute observed value) is not met, and then issues a `ConvergenceWarning`, which
+    `run_revision5.sh` keeps out of the logs (`PYTHONWARNINGS=ignore`). In the main analysis this happened in
+    1,257 of the 1,350 fits on outer training parts, 205 of the 300 fits on held-out resamples and 87 of the 90
+    fits on all species (a fit shared by several budgets counts once). `20_iterative_cap.py` repeats the main
+    analysis, the fit on all species, the seven variants, the threshold sweep and the ablation with the same
+    folds, seeds and resamples at 10 and at 200 rounds (`--caps`), counts the fits that end with a
+    `ConvergenceWarning` even when warnings are ignored, checks that the run at 10 rounds gives the archived
+    choices (if not, it writes its file and exits with an error) and writes `results/tables/iterative_cap.json`
+    (Table S11). With 200 rounds, 2, 12 and 1 of these fits still stopped before the criterion was met; no
+    choice of any selector changed in the main analysis or the ablation, and the mean held-out regrets of
+    Table 2 moved by at most 0.034e-3. The maximin subset on all species changed at k = 3; in the variants 10
+    choices changed (3 of the 274 minimax selections with k < m, all at k = 2) and in the threshold sweep 2
+    (no minimax selection); the minimax subset then had the smallest mean held-out regret in 6 instead of 7
+    of the 8 data sets at k = 3 (manuscript Section 5.5), and no p value of Table S10 crossed 0.05. The
+    published results keep the pre-specified limit of 10 rounds. The check ran on Windows 11 on 22 December
+    2026, so both limits are taken from that run; at 10 rounds its bounds, R* and regrets differ from the
+    published ones in the last digits (Table S11, Part 7).

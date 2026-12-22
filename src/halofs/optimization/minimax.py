@@ -10,7 +10,7 @@ from typing import Sequence
 
 import numpy as np
 
-from .coverage import coverage_score, feasible_sets
+from .coverage import as_group_tuple, coverage_score, feasible_sets
 from .exact_diff import exact_difference
 
 
@@ -125,11 +125,11 @@ def regret_of(S: Sequence[int], L: np.ndarray, U: np.ndarray, w: np.ndarray, k: 
     """Eq. (11): R(S) for a set S of at most k distinct groups, such as the groups of an mRMR subset. Then
     R(S) >= 0: a feasible k-set that contains S covers at least as much (Corollary 1)."""
     L, U, w = _check_inputs(L, U, w)
-    S = tuple(S)
+    candidates = feasible_sets(L.shape[1], k)   # checks the budget first (an integer 1 <= k <= m)
+    S = as_group_tuple(S)
     if any(isinstance(g, (bool, np.bool_)) or not isinstance(g, (int, np.integer)) for g in S):
         raise ValueError("S must contain integer group indices")
-    S = tuple(sorted(S))
+    S = tuple(sorted(int(g) for g in S))
     if len(set(S)) != len(S) or len(S) > k or any(not 0 <= g < L.shape[1] for g in S):
         raise ValueError(f"S must hold at most k = {k} distinct groups of 0..{L.shape[1] - 1}: {S}")
-    return max(0.0 if T == S else -exact_difference(S, T, L, U, w)
-               for T in feasible_sets(L.shape[1], k))
+    return max(0.0 if T == S else -exact_difference(S, T, L, U, w) for T in candidates)

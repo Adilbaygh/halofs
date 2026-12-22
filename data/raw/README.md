@@ -12,8 +12,8 @@ the files (for example, a newer eHALOPH export), use `scripts/verify_inputs.py -
 
 Rules (manuscript Section 2.1):
 * Unit of observation: a species under its accepted eHALOPH name. TRY rows of one binomial (a species with its varieties or subspecies) are combined trait by trait (first non-missing value in file order); the binomial is matched to the accepted name, then to an eHALOPH synonym; if several binomials map to one species, one is kept (the accepted-name match where there is one) and the trait values of the other binomials are not used (`RULES.md`, rule 1).
-* EC records (dS/m) are converted to NaCl-equivalent concentration with the fixed dilute-solution factor c = 10·EC, whatever the medium (the export does not record whether an EC was measured in a soil extract or a solution); EC values above 250 dS/m are excluded, and the effect of the approximation is checked with the mM-only variant (`RULES.md`, rules 2-3; Tables S2 and S10).
+* EC records (dS/m) are converted to NaCl-equivalent concentration with the fixed dilute-solution factor c = 10·EC, whatever the medium (the export does not record whether an EC was measured in a soil extract or a solution); EC values above 250 dS/m are excluded by a screening cutoff near the conductivity of saturated NaCl solution, and the effect of the approximation is checked with the mM-only variant (`RULES.md`, rules 2-3; Tables S2 and S10).
 * A species absent from eHALOPH is not automatically labelled "non-tolerant".
-* `[L_i, U_i]` refers to a single biological endpoint, the maximum salinity tolerated or tested; the analysis uses the range `[min, max]` of a species' retained values (`ehaloph_mode: range`).
+* `[L_i, U_i]` is the range `[min, max]` of a species' retained values of the field "Maximum salinity tolerated/tested" (`ehaloph_mode: range`); each value is the highest salinity at which the species was grown or tested in one source, so the interval and the classes describe recorded test levels, not tolerance limits (manuscript, Section 2.1).
 
 The column names of the TRY file are checked against the `TRAITS` dictionary in `src/halofs/data/try_loader.py`.

@@ -26,12 +26,13 @@ SUFFIXES = ["folds.csv", "selections.csv", "kstar.csv", "meta.json", "details.js
 OTHER_TABLES = ["ablation_fixed.csv", "ablation_fixed.json", "synthetic_correlated_k2.csv", "synthetic_correlated_k2.json",
                 "synthetic_regimes.csv", "synthetic_regimes_summary.csv", "synthetic_regimes.json",
                 "stability_ties_main.json", "label_checks.json", "full_fit.json", "runtime.json", "paper_tables.xlsx",
-                "posthoc_checks.json"]
+                "posthoc_checks.json", "iterative_cap.json"]
 FIGURES = ["fig1_BA_vs_k.png", "fig2_regret_stability.png"]
 # Scripts behind the published numbers.
 SCRIPTS = ["_common.py", "verify_public_results.py", "verify_inputs.py", "06_experiments.py", "07_paper_tables.py", "09_synthetic_correlated.py", "10_runtime.py",
            "11_full_fit.py", "13_ablation_fixed.py", "14_label_checks.py", "15_synthetic_regimes.py",
-           "16_stability_ties.py", "17_export_package.py", "18_supplementary.py", "19_posthoc_checks.py", "run_toy_example.py"]
+           "16_stability_ties.py", "17_export_package.py", "18_supplementary.py", "19_posthoc_checks.py",
+           "20_iterative_cap.py", "run_toy_example.py"]
 CONFIGS = ["default.yaml", "synthetic_regimes.yaml"]
 # Guide files in docs/.
 DOCS = ["README_repro.md", "RULES.md"]

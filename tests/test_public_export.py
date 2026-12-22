@@ -234,3 +234,20 @@ def test_package_root_and_manifest(tmp_path, monkeypatch, other):
         assert not {n for n in names if n.startswith("data/raw/")} - {"data/raw/README.md"}
         for rec in man["files"]:
             assert hashlib.sha256(z.read(base + rec["path"])).hexdigest() == rec["sha256"]
+
+
+def test_manifest_check(tmp_path):
+    """verify_public_results.py --check-manifest: size and SHA-256 of every listed file."""
+    audit = importlib.import_module("verify_public_results")
+    (tmp_path / "results").mkdir()
+    data = b"a,b\n1,2\n"
+    (tmp_path / "results/x.csv").write_bytes(data)
+    rec = {"path": "results/x.csv", "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    (tmp_path / "MANIFEST.json").write_text(json.dumps({"files": [rec]}))
+    assert audit.check_manifest(tmp_path) == 1
+    (tmp_path / "results/x.csv").write_bytes(data.replace(b"\n", b"\r\n"))     # CRLF line ends
+    with pytest.raises(SystemExit, match="results/x.csv differs"):
+        audit.check_manifest(tmp_path)
+    (tmp_path / "results/x.csv").unlink()
+    with pytest.raises(SystemExit, match="results/x.csv missing"):
+        audit.check_manifest(tmp_path)

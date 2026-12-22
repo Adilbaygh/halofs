@@ -33,11 +33,15 @@ UNIT_TO_MM = {
     "mg/L": 1.0 / NACL_G_PER_MOL,
     "%": 10000.0 / NACL_G_PER_MOL,        # 1% (w/v) = 10 g/L
 }
-# Physical limit on the unit's own scale (revision of 5 December 2026). c = 10*EC is approximately valid
-# only for dilute solutions: the electrical conductivity of saturated NaCl solution at 25 C is ~250 dS/m,
-# which c = 10*EC converts to only ~2500 mM. The 5400 mM limit would therefore let through values of
-# 250-540 dS/m (which no NaCl solution reaches). In the export, the smallest value above 203 dS/m is
-# 290 dS/m, so any limit between 210 and 285 gives the same result.
+# Screening cutoff on the unit's own scale (revision of 5 December 2026; wording of 22 December 2026).
+# c = 10*EC is approximately valid only for dilute solutions. The electrical conductivity of saturated NaCl
+# solution is about 251 dS/m at 25 C and 277 dS/m at 30 C (251.3 and 277.4 mS/cm; CRC Handbook of Chemistry
+# and Physics, 42nd ed., p. 2606, as tabulated in the YSI 3200 conductivity instrument manual), which
+# c = 10*EC converts to only ~2500 mM, so the 5400 mM limit alone would let through values of 250-540 dS/m.
+# EC values above 250 dS/m are therefore removed as implausible for an NaCl solution near room temperature:
+# a screening rule, not a physical bound (a hotter saturated solution conducts more). In the export, the
+# largest value kept is 203 dS/m and the smallest value above it is 290 dS/m, so any cutoff c with
+# 203 <= c < 290 dS/m gives the same data.
 MAX_PLAUSIBLE_NATIVE = {"dS/m": 250.0}
 _UNIT_ALIASES = {"ds/m": "dS/m", "ds m-1": "dS/m", "mmol": "mM", "mm": "mM",
                  "psu": "PSU", "g/l": "g/kg", "mg/l": "mg/L"}
@@ -69,10 +73,11 @@ def to_mm(val: float, unit: str, factors: dict[str, float] | None = None) -> flo
 
 def implausible(val: float, unit: str, mM: float, max_plausible_mM: float = 5400.0,
                 max_plausible_native: dict[str, float] | None = None) -> str | None:
-    """Reason for exclusion if the value is physically impossible, otherwise None.
+    """Reason for exclusion if the value fails the plausibility screen, otherwise None.
 
     "> mM" -- the converted value exceeds the molarity of saturated NaCl solution (5400 mM);
-    "> native" -- the value exceeds the limit in its own unit (250 dS/m for EC, MAX_PLAUSIBLE_NATIVE).
+    "> native" -- the value exceeds the screening cutoff in its own unit (250 dS/m for EC,
+    MAX_PLAUSIBLE_NATIVE; see the comment there).
     max_plausible_native=None -> MAX_PLAUSIBLE_NATIVE; {} -> no unit limit is applied.
     """
     native = MAX_PLAUSIBLE_NATIVE if max_plausible_native is None else max_plausible_native
@@ -138,9 +143,10 @@ def load_ehaloph(path: str | Path, mode: str = "strict",
     confused molality with molarity -- the analysis set does not change).
     For example, "45 %" (7700 mM) and "350 g/kg" (5989 mM) would be excluded (invented values). 2000 mM is only a
     sensitivity variant.
-    max_plausible_native -- limit on the unit's own scale (default MAX_PLAUSIBLE_NATIVE:
+    max_plausible_native -- screening cutoff on the unit's own scale (default MAX_PLAUSIBLE_NATIVE:
     EC > 250 dS/m is excluded, because c = 10*EC is wrong at high concentrations and the molar limit
-    has no physical basis for EC; revision of 5 December 2026). Excluded values are counted in `n_excluded`.
+    has no physical basis for EC; the cutoff lies near the conductivity of saturated NaCl solution at
+    25 C, about 251 dS/m; revision of 5 December 2026). Excluded values are counted in `n_excluded`.
     """
     allowed = set(allowed_units or UNIT_TO_MM)
     raw = read_ehaloph_raw(path)

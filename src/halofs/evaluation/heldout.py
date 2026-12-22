@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..optimization.coverage import coverage_score, feasible_sets, is_integer
+from ..optimization.coverage import as_group_tuple, coverage_score, feasible_sets, is_integer
 from ..optimization.minimax import check_tolerance
 from ..preprocessing import apply_log
 from ..scenarios import build_intervals
@@ -51,8 +51,12 @@ def heldout_regret(scen: np.ndarray, S: tuple[int, ...] | None, k: int,
 
     relative=True: reg_b(S) / max_T F_b(T) -- scale-free relative loss (in the ablation the
     definition of the coefficients changes, so absolute values are not comparable).
-    S must hold at most k distinct integer group indices of 0..m-1, as in regret_of.
+    S must hold at most k distinct integer group indices of 0..m-1, as in regret_of; a tuple, a list or a NumPy
+    array of them (np.array([0]) is the selection {0}, not an empty one); a scalar or a string raises ValueError.
     """
+    if S is None:
+        return np.nan, np.nan
+    S = as_group_tuple(S)
     if not S:
         return np.nan, np.nan
     scen = _check_scenarios(scen)
@@ -61,7 +65,6 @@ def heldout_regret(scen: np.ndarray, S: tuple[int, ...] | None, k: int,
     w = np.asarray(w, dtype=float)
     if w.shape != (p,) or not np.isfinite(w).all() or np.any(w < 0) or abs(w.sum() - 1.0) > 1e-9:
         raise ValueError("w must hold p finite nonnegative weights that sum to 1")
-    S = tuple(S)
     if (any(not is_integer(g) for g in S) or len(set(S)) != len(S) or len(S) > k
             or any(not 0 <= g < m for g in S)):
         raise ValueError(f"S must hold at most k = {k} distinct integer groups of 0..{m - 1}: {S}")

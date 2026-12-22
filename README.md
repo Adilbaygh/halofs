@@ -15,7 +15,7 @@ Version 1.0.0 of this repository is archived on Zenodo, doi:
 | `docs/README_repro.md` | contents of the repository, how to rerun everything, and the script behind each table and figure of the manuscript |
 | `docs/RULES.md` | every computational rule and definition that the manuscript summarises in one line |
 | `MANIFEST.json` | SHA-256 checksums of the repository files, software versions, random seeds, and checksums of the two source-data files |
-| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S10 cited in the manuscript |
+| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S11 cited in the manuscript |
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the manuscript, sheet by sheet |
 
 ## Quick start
@@ -24,13 +24,13 @@ Version 1.0.0 of this repository is archived on Zenodo, doi:
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-lock.txt              # exact versions (Python >= 3.12); minimum versions: requirements.txt
 python -m pytest -q                               # unit tests
-python scripts/verify_public_results.py           # audit of the published fold-level results (no source data needed)
-bash run_revision5.sh                             # all results except the solver run times (about 1.5 h on 4 cores)
+python scripts/verify_public_results.py --check-manifest   # checks the published files (no source data needed)
+bash run_revision5.sh                             # all results except the solver run times (about 1.75 h on 4 cores)
 ```
 
 On Windows, in PowerShell, create the environment with `python -m venv .venv` and call its Python directly:
 `.venv\Scripts\python.exe -m pip install -r requirements-lock.txt`, `.venv\Scripts\python.exe -m pytest -q` and
-`.venv\Scripts\python.exe scripts\verify_public_results.py`. The full rerun needs bash: in Git Bash (part of Git for
+`.venv\Scripts\python.exe scripts\verify_public_results.py --check-manifest`. The full rerun needs bash: in Git Bash (part of Git for
 Windows), run `PYTHON=.venv/Scripts/python.exe PYTHONUTF8=1 bash run_revision5.sh` in the repository folder.
 
 The full rerun also needs the two source-data files described in the next section. A rerun writes into

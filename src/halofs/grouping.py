@@ -35,14 +35,16 @@ def pairwise_spearman_abs(X: np.ndarray, min_pairs: int = 20) -> np.ndarray:
 
     On median-imputed data the correlation is shrunk towards zero (the imputed
     values are all equal), so grouping is based on the observed pairs.
-    If there are fewer than min_pairs common observations, rho = 0 (the pair is not grouped).
+    If there are fewer than min_pairs common observations, rho = 0 (the pair is not grouped); a trait that is
+    constant on the common observations also gives rho = 0 (np.ptp: a repeated non-integer value can have a nonzero
+    floating-point std, and scipy.stats.spearmanr would warn and return NaN).
     """
     p = X.shape[1]
     rho = np.eye(p)
     for j in range(p):
         for l in range(j + 1, p):
             m = ~np.isnan(X[:, j]) & ~np.isnan(X[:, l])
-            if m.sum() >= min_pairs and np.std(X[m, j]) > 0 and np.std(X[m, l]) > 0:
+            if m.sum() >= min_pairs and np.ptp(X[m, j]) > 0 and np.ptp(X[m, l]) > 0:
                 rho[j, l] = rho[l, j] = abs(float(spearmanr(X[m, j], X[m, l]).statistic))
             else:
                 rho[j, l] = rho[l, j] = 0.0

@@ -33,9 +33,21 @@ def scenario_coefficients(Xs: np.ndarray, ys: np.ndarray, reps: list[int], pi: n
 
 
 def coefficient_components(Xs: np.ndarray, ys: np.ndarray, imputer: str, n_bins: int, seed: int):
-    """Parts of eq. (2) that do not depend on k: q, the imputed matrix Xi, r, |rho|."""
+    """Parts of eq. (2) that do not depend on k: q, the imputed matrix Xi, r, |rho|.
+
+    A trait whose observed values are all equal keeps that value in its imputed entries (RULES.md, rule 11): the
+    iterative imputer can return values that differ from it in the last digits, which r and |rho| would then treat
+    as signal. The median and 5-nearest-neighbour imputers already return the observed value.
+    """
+    Xs = np.asarray(Xs, dtype=float)
     q = observed_fraction(Xs)
     Xi = make_imputer(imputer, seed).fit_transform(Xs)
+    observed = ~np.isnan(Xs)
+    lo = np.min(Xs, axis=0, where=observed, initial=np.inf)
+    hi = np.max(Xs, axis=0, where=observed, initial=-np.inf)
+    single = lo == hi   # one distinct observed value (an unobserved trait has lo = inf, hi = -inf)
+    if single.any():
+        Xi[:, single] = lo[single]
     r = normalized_relevance(Xi, ys, n_bins, observed_bins(Xs, n_bins))  # edges from the observed values
     rho = spearman_abs(Xi)
     return q, Xi, r, rho
@@ -47,7 +59,7 @@ def assemble_coefficients(q: np.ndarray, Xi: np.ndarray, r: np.ndarray, rho: np.
     p = Xi.shape[1]
     A = np.zeros((p, len(reps)))
     for g, jg in enumerate(reps):
-        if q[jg] == 0 or np.std(Xi[:, jg]) == 0:
+        if q[jg] == 0 or np.ptp(Xi[:, jg]) == 0:
             continue  # representative is constant or unobserved: the whole column is zero
         qq = 1.0 if "q" in ablate else q[jg]
         rr = 1.0 if "r" in ablate else r[jg]

@@ -58,8 +58,8 @@ def normalized_relevance(X: np.ndarray, y: np.ndarray, n_bins: int,
     r = np.zeros(X.shape[1])
     for j in range(X.shape[1]):
         edges = bins[j] if bins is not None else fit_bins(X[:, j], n_bins)
-        if edges.size == 0 or np.nanstd(X[:, j]) == 0:
-            continue  # constant trait: information estimate 0
+        if edges.size == 0 or np.nanmin(X[:, j]) == np.nanmax(X[:, j]):
+            continue  # constant trait (exact test: np.nanstd of a repeated 0.1 is about 1e-17): information 0
         r[j] = mutual_information(np.digitize(X[:, j], edges), y) / H
     return np.clip(r, 0.0, 1.0)
 

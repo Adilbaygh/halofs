@@ -24,7 +24,9 @@ def log_transform_mask(X: np.ndarray, skew_threshold: float = 1.0) -> np.ndarray
 
 
 def apply_log(X: np.ndarray, mask: np.ndarray) -> np.ndarray:
-    X = X.copy()
+    """Natural logarithm of the columns in mask, on a float copy (the logarithms of an integer array would
+    otherwise be truncated to integers); the input is not changed."""
+    X = np.array(X, dtype=float, copy=True)
     X[:, mask] = np.log(X[:, mask])
     return X
 

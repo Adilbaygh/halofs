@@ -1,10 +1,14 @@
-"""Read-only audit of archived results. Run: python scripts/verify_public_results.py
+"""Read-only audit of archived results. Run: python scripts/verify_public_results.py [--check-manifest]
 
 Check row partitions and nonrandom balanced accuracy (BA) against public predictions.
 Replay three decision rules using six-decimal interval endpoints and uniform weights.
 The zero-lower-bound replay is descriptive only. This does not retrain models, verify
 genus membership, or reconstruct random-subset predictions from the restricted data.
+With --check-manifest, first check that every file listed in MANIFEST.json has the size and
+SHA-256 checksum recorded there; this holds for the published files, and a rerun changes some of them.
 """
+import argparse
+import hashlib
 import json
 from collections import Counter
 from importlib import import_module
@@ -153,7 +157,31 @@ def verify(tag, counts):
         print(folds[folds.method == "minimax"].groupby(["k", "clf"]).BA.agg(["size", "mean"]).round(6))
 
 
+def check_manifest(root=ROOT):
+    """Compare every file listed in root/MANIFEST.json with its recorded size and SHA-256 checksum."""
+    records = json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["files"]
+    problems = []
+    for rec in records:
+        path = root / rec["path"]
+        if not path.is_file():
+            problems.append(f"{rec['path']} missing")
+            continue
+        data = path.read_bytes()
+        if ("bytes" in rec and len(data) != rec["bytes"]) or hashlib.sha256(data).hexdigest() != rec["sha256"]:
+            problems.append(f"{rec['path']} differs")
+    if problems:
+        more = f" and {len(problems) - 5} more" if len(problems) > 5 else ""
+        raise SystemExit(f"FAILED MANIFEST.json: {', '.join(problems[:5])}{more}")
+    print(f"PASS MANIFEST.json: {len(records)} files with the recorded size and SHA-256 checksum")
+    return len(records)
+
+
 def main():
+    ap = argparse.ArgumentParser(description="Read-only audit of the archived results.")
+    ap.add_argument("--check-manifest", action="store_true",
+                    help="also check the size and SHA-256 checksum of every file listed in MANIFEST.json")
+    if ap.parse_args().check_manifest:
+        check_manifest()
     counts = Counter()
     for tag in import_module("17_export_package").VARIANTS:
         try:

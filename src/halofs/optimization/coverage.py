@@ -17,6 +17,20 @@ def is_integer(x) -> bool:
     return isinstance(x, (int, np.integer)) and not isinstance(x, (bool, np.bool_))
 
 
+def as_group_tuple(S) -> tuple:
+    """A selection S as a tuple: any iterable of group indices, such as a tuple, a list or a NumPy array.
+
+    A string, a bytes object, a scalar or a 0-d array is not a selection and raises ValueError (RULES.md, rule 26);
+    the caller checks the indices themselves. An empty tuple is returned unchanged (no selection).
+    """
+    if isinstance(S, (str, bytes)):
+        raise ValueError(f"S must be an iterable of group indices, not {type(S).__name__}")
+    try:
+        return tuple(S)
+    except TypeError:
+        raise ValueError(f"S must be an iterable of group indices: {S!r}") from None
+
+
 def feasible_sets(m: int, k: int) -> list[tuple[int, ...]]:
     """Feasible set F_k = {S subset {0..m-1} : |S| = k}, in lexicographic order.
 

@@ -246,6 +246,52 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "files": [
+    "README.md",
+    "configs/default.yaml",
+    "data/raw/README.md",
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/logs/rev5_iterative_cap.log",
+    "results/logs/rev5_result_audit.log",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "results/tables/iterative_cap.json",
+    "run_revision5.sh",
+    "scripts/14_label_checks.py",
+    "scripts/17_export_package.py",
+    "scripts/18_supplementary.py",
+    "scripts/20_iterative_cap.py",
+    "scripts/verify_public_results.py",
+    "src/halofs/data/ehaloph_loader.py",
+    "src/halofs/evaluation/heldout.py",
+    "src/halofs/grouping.py",
+    "src/halofs/optimization/coverage.py",
+    "src/halofs/optimization/minimax.py",
+    "src/halofs/preprocessing.py",
+    "src/halofs/relevance.py",
+    "src/halofs/scenarios.py",
+    "tests/test_numeric_edges.py",
+    "tests/test_public_export.py"
+   ],
+   "change": "Fourth review of 22 December 2026. Iteration limit of the iterative imputer: the published runs use scikit-learn's default of at most 10 rounds, which ended before the convergence criterion in 1,257 of 1,350 outer training fits, 205 of 300 test fits and 87 of 90 fits on all species. The new 20_iterative_cap.py repeats every stage with 10 and with 200 rounds (iterative_cap.json, rev5_iterative_cap.log, Supplementary Table S11): with 200 rounds no selection of the main analysis or the ablation changed and no mean held-out regret of Table 2 moved by more than 0.034 x 10^-3; 10 choices of the variants changed (3 of the 274 minimax choices with k < m), 1 on all species and 2 in the threshold sweep, and no p value of Table S10 crossed 0.05. The published results keep 10 rounds. Numeric edge cases: heldout_regret and regret_of take a selection as a tuple, a list or a NumPy array (as_group_tuple), apply_log works on a float copy, constant traits are found by their range, and a trait with a single observed value keeps it after imputation (no published sample had one: Table S11, Part 1). Supplementary Material: Table S11, a counterexample in Table S3 and notes to Tables S1, S6 and S10. verify_public_results.py --check-manifest; 17_export_package.py lists the new files; comments on the EC screening cutoff of 250 dS/m (configs/default.yaml, the eHALOPH loader, 14_label_checks.py). README.md, README_repro.md, RULES.md (rules 3, 6, 7, 9-11, 14, 17, 21, 26 and 33), data/raw/README.md; 31 new tests (217); rev5_tests.log and rev5_result_audit.log written again",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -315,8 +361,8 @@
  "files": [
   {
    "path": "configs/default.yaml",
-   "bytes": 3565,
-   "sha256": "30b0baa017741fd4fdd8edd6cab25896e6d973fefb343a373cc1254306ba9848"
+   "bytes": 3666,
+   "sha256": "575516e38e7da9ed3d54af3bfb8c802f0bce70b1fe0b27e230117d50c424adda"
   },
   {
    "path": "configs/synthetic_regimes.yaml",
@@ -325,18 +371,18 @@
   },
   {
    "path": "data/raw/README.md",
-   "bytes": 2285,
-   "sha256": "6c2aa0175de38d20c3a5ee7cb630925e23de01b637c270d0909850855dedfe2c"
+   "bytes": 2510,
+   "sha256": "ee4e65e4545942408f6f904ba6a9cba62b11472e71cb4a1d2400570bab8594ec"
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 22697,
-   "sha256": "152d70627f8a7f2b9d8a6776ea1e4cd18bdb65354a7aabc78463ede2c4d2c48d"
+   "bytes": 26319,
+   "sha256": "73b487013f7df7bb11a6d469379788dd4635fbab396e7108b446944f58da7387"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 22498,
-   "sha256": "911dc80a56777450dff5a36b39681b54916b5313f092e662dcb8c572f8ca1935"
+   "bytes": 27417,
+   "sha256": "eec5e71d8333480b13d2d84493d54d0ceac47becbcb60a8dc2c8c7e071b0f59c"
   },
   {
    "path": "pyproject.toml",
@@ -379,6 +425,11 @@
    "sha256": "f9fb0ca663cd6bc56978553afa05ee5e5809dfa69778d7e7ebdac06bbe94f50c"
   },
   {
+   "path": "results/logs/rev5_iterative_cap.log",
+   "bytes": 9484,
+   "sha256": "8e9059668d11168af1ccfd4ed67b2c61e7c0af93d6d4d43068c693d66a12983e"
+  },
+  {
    "path": "results/logs/rev5_label_checks.log",
    "bytes": 3298,
    "sha256": "16aa5384ebfddfe1f454f3a69a95396cd7268cce524b99b4ceef6dcb44daf8ba"
@@ -416,7 +467,7 @@
   {
    "path": "results/logs/rev5_result_audit.log",
    "bytes": 98,
-   "sha256": "6ebbd06786c85c70e82ae7754a87ac8cdab1ea453cbd65aa3b1c8be5859be24e"
+   "sha256": "684cb0e22c2f6e3af09a096213e6c5a06645e89c06fbf0f1fab7ed02b4d1ff6b"
   },
   {
    "path": "results/logs/rev5_ssd_combined.log",
@@ -475,8 +526,8 @@
   },
   {
    "path": "results/logs/rev5_tests.log",
-   "bytes": 260,
-   "sha256": "c68354117731e3c9359e1cebbd0074eae496286d614a1a8463249d5113973a63"
+   "bytes": 341,
+   "sha256": "5e31771b7fd8d3d1308b2a1780a8487abd199e718fb0a21bfdcfdd074a5604df"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -495,8 +546,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 63991,
-   "sha256": "ab158accd63f7526249a3934b266ff00286f3f084951341bcda644209d005dba"
+   "bytes": 71210,
+   "sha256": "ccb88e7f0442bafeb1686a170c17cec540e7d23ae28b196d9f58651d826ebe8f"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -1004,6 +1055,11 @@
    "sha256": "f14d34866f10b010683f93426804bb495874cbaa51ac731289f6e96e37edece5"
   },
   {
+   "path": "results/tables/iterative_cap.json",
+   "bytes": 45533,
+   "sha256": "adb503a7188183907ae15b228669a6c677fb4bca98caba3c9511af8574335267"
+  },
+  {
    "path": "results/tables/label_checks.json",
    "bytes": 4303,
    "sha256": "833d246beefa65e272cb521a001015d71b5315d09bff92b9be559fc7888396ff"
@@ -1055,8 +1111,8 @@
   },
   {
    "path": "run_revision5.sh",
-   "bytes": 3563,
-   "sha256": "9f4d7d15f762b6ff5faed7effd5a967fdc77ebc9f2e0941b64549af725aaf6a5"
+   "bytes": 4145,
+   "sha256": "0e597543945207498da4c7d140240c47cf95de88c93b4ba0ec567dff51d42d11"
   },
   {
    "path": "scripts/06_experiments.py",
@@ -1090,8 +1146,8 @@
   },
   {
    "path": "scripts/14_label_checks.py",
-   "bytes": 11072,
-   "sha256": "1400d8f8807446925f85396a388352d3ba6d7e2e506dc4cb149ac5a57e0cfefb"
+   "bytes": 11091,
+   "sha256": "f2913fdf3e82ccb945081b69b011b51259d03e6a6c7d0c920c686e51d6e08aec"
   },
   {
    "path": "scripts/15_synthetic_regimes.py",
@@ -1105,18 +1161,23 @@
   },
   {
    "path": "scripts/17_export_package.py",
-   "bytes": 10345,
-   "sha256": "0de845bfb30517be5b5d73ceae1ea609f54eb0ca7ed9373f1fb215aa81edae9a"
+   "bytes": 10401,
+   "sha256": "c1469107f80b9b2fae27c67f6e32a38928c0df6a8eb8b02fa8923eb2c6ab13b1"
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 37319,
-   "sha256": "6e7d5262d61159823767c19111877d7ea1f99718234eb56f686d1ff797bde0b2"
+   "bytes": 53601,
+   "sha256": "60cb6342b37ff06d410579c44f1c0704eff1a4e787920f3a8f2143aa8103e351"
   },
   {
    "path": "scripts/19_posthoc_checks.py",
    "bytes": 9278,
    "sha256": "9576304f79f830074c63b8ff23591bb15534f7bd49080e72cc12524a1f9eb4ec"
+  },
+  {
+   "path": "scripts/20_iterative_cap.py",
+   "bytes": 31959,
+   "sha256": "99a83f0648e9aac968f6ebf9ee999c3b1484bcbb2860d21e3e43d385dba10446"
   },
   {
    "path": "scripts/_common.py",
@@ -1135,8 +1196,8 @@
   },
   {
    "path": "scripts/verify_public_results.py",
-   "bytes": 8666,
-   "sha256": "4115a11d6a98f6d8557d787807e36eec650dc0274868bc0f38eedd15e8364f00"
+   "bytes": 10137,
+   "sha256": "34a68ca3fc7f9e6055097553be5befe8d1c1f9ae3ca4fe9d2993e7470991fc33"
   },
   {
    "path": "src/halofs/__init__.py",
@@ -1165,8 +1226,8 @@
   },
   {
    "path": "src/halofs/data/ehaloph_loader.py",
-   "bytes": 10579,
-   "sha256": "edaa53987ef3a6bfc9f8ef957856b925e30d416ed0d318ce223e72c24442a1fe"
+   "bytes": 11130,
+   "sha256": "cf73bd306620043438c591b74a4b9a0d23c14acd3edc01cb5f81f577f20e0bab"
   },
   {
    "path": "src/halofs/data/labels.py",
@@ -1200,8 +1261,8 @@
   },
   {
    "path": "src/halofs/evaluation/heldout.py",
-   "bytes": 5139,
-   "sha256": "0e4e5bee8746f0d8d2d793675d86e7be14ec22859d13254865edb80b1f57598e"
+   "bytes": 5353,
+   "sha256": "a24be2da527387edb3efc1daa10c764bc4c69d11e01a3987580b5574c14b07f3"
   },
   {
    "path": "src/halofs/evaluation/metrics.py",
@@ -1220,8 +1281,8 @@
   },
   {
    "path": "src/halofs/grouping.py",
-   "bytes": 2926,
-   "sha256": "a0f9e127de25d95704ef0dbcf1b808c3e423eb71dc825ba3617ad0ff15be8cf6"
+   "bytes": 3136,
+   "sha256": "7343ac5c8a90728023ae641ae41cb3bb2178431276913ed171ee17af852bde78"
   },
   {
    "path": "src/halofs/optimization/__init__.py",
@@ -1240,8 +1301,8 @@
   },
   {
    "path": "src/halofs/optimization/coverage.py",
-   "bytes": 1681,
-   "sha256": "baca1ec8df10f254acb434ac4c78f88bc9ac877d2eae378bd7f69da72c855045"
+   "bytes": 2313,
+   "sha256": "470ccaaccaead29764d14432a5e78b48e8725e60c804a0fd7da421ea4afd78c3"
   },
   {
    "path": "src/halofs/optimization/exact_diff.py",
@@ -1250,8 +1311,8 @@
   },
   {
    "path": "src/halofs/optimization/minimax.py",
-   "bytes": 6196,
-   "sha256": "5ce0c282f55de438d260393217124beb36f7c81122d1d2699a9b8cf165cac7f8"
+   "bytes": 6303,
+   "sha256": "8940b9c971810e35052b0ee59d727e425d1dea1ee97ea93afa5a73101ce4834e"
   },
   {
    "path": "src/halofs/pipeline.py",
@@ -1260,13 +1321,13 @@
   },
   {
    "path": "src/halofs/preprocessing.py",
-   "bytes": 2179,
-   "sha256": "416b2c2cdc82c66abfdca5f9094aa1f9dbb01bf1e9d1e01b5d5af4b3c09edfa3"
+   "bytes": 2383,
+   "sha256": "0034fe5f363150564f257630dcf9c75e86cc5b640b08f8cf1435db23ff6c9cc0"
   },
   {
    "path": "src/halofs/relevance.py",
-   "bytes": 3002,
-   "sha256": "c7ac2244e1b09a9d12dce8f44b73d45035c3f32eb8df8b2fcf7961b92621d9b5"
+   "bytes": 3067,
+   "sha256": "81b77a5e11dc01e477383ac0341d3bfd7a1bc3438695678afde799458da89109"
   },
   {
    "path": "src/halofs/resampling.py",
@@ -1275,8 +1336,8 @@
   },
   {
    "path": "src/halofs/scenarios.py",
-   "bytes": 3454,
-   "sha256": "64209d09992da19c6256e65d3758009f77437b907e5d408ce631c2f790e3e7be"
+   "bytes": 4125,
+   "sha256": "80e327b6767f8e95c7bdd3db65bb97e83f33b2ad07af875295224c2bfedfa665"
   },
   {
    "path": "src/halofs/stability.py",
@@ -1329,14 +1390,19 @@
    "sha256": "17b51151e4b0ad29cead97ab108ae42e5c7d0d5f655e1fd1d84c62a55d5e68f9"
   },
   {
+   "path": "tests/test_numeric_edges.py",
+   "bytes": 5584,
+   "sha256": "481de5c10c05f1299d655d034322b3b9b7931e50d7b027c3759a45a4629f91df"
+  },
+  {
    "path": "tests/test_posthoc_checks.py",
    "bytes": 2950,
    "sha256": "59e9d83a98207d34f6034706ea9f66d96a7753dd1cd742d6441ce1a0e6ed8da1"
   },
   {
    "path": "tests/test_public_export.py",
-   "bytes": 12196,
-   "sha256": "526bad0e915b4a349e6e807071d6a08762a7a621bc429a0d320d61c54e473bad"
+   "bytes": 13068,
+   "sha256": "6513815968ca32fb1e1ea57ff96ce3e31804eb87b9ebecdfbfc3a68b725002d3"
   },
   {
    "path": "tests/test_relevance_bins.py",

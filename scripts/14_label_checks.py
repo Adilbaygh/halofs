@@ -6,9 +6,9 @@
   records, units, [L, U], admissible classes, label or reason for exclusion, flags
   (near a threshold, percent record, > 2000 mM; single records via n_records).
 * Record table (sheet records_matched): every value of the species matched to TRY, unit, mM, whether it
-  was excluded by the physical limit (> 5400 mM or EC > 250 dS/m) and by which rule, whether it lies within
-  +-10 % of 200/500 mM.
-* Excluded records (sheet excluded_records): every value removed by the physical limit, of all eHALOPH species,
+  was excluded by the plausibility limits (> 5400 mM or EC > 250 dS/m, a screening cutoff) and by which rule,
+  whether it lies within +-10 % of 200/500 mM.
+* Excluded records (sheet excluded_records): every value removed by these limits, of all eHALOPH species,
   with the rule it failed first (EC before molarity) and whether its species is matched to TRY.
 * Alternative rules and class changes: thresholds 180/450 and 220/550 mM, no percent records,
   no synonyms, mM only, 2000 mM cap, no EC limit, the earlier 6100 mM rule, no filter.

@@ -16,7 +16,7 @@ data:
   max_plausible_mM: 5400        # practical filter: molarity of a saturated NaCl solution ~317 g/L = 5.4 mol/L
                                 # (360 g/kg water -- a molality of 6.16 mol/kg, not a molarity; ehaloph_loader.load_ehaloph);
                                 # 2000 -- sensitivity variant only (06_experiments.py --variant cap2000)
-  max_plausible_native: {dS/m: 250}   # physical limit for EC: saturated NaCl solution ~250 dS/m (25 C); revision of 5 December 2026
+  max_plausible_native: {dS/m: 250}   # screening cutoff for EC, near the conductivity of saturated NaCl solution (~251 dS/m at 25 C, ~277 at 30 C); any cutoff from 203 to below 290 gives the same data; revision of 5 December 2026
   dataset: data/processed/dataset.csv                 # read only by scripts/_common.load_dataset (not called)
   traits: [plant_height, stem_density, leaf_area, lma, leaf_n, seed_mass]   # p <= 6
   block_column: genus                                 # gamma_i: taxonomic block
@@ -26,7 +26,7 @@ labels:                      # eq. (1); species with a single admissible class (
   thresholds: [200, 500]     # mM NaCl equiv.; tau_1 < ... < tau_{C-1}; fixed IN ADVANCE from published sources
                              # 200 mM -- halophyte threshold (Flowers & Colmer, 2008); 500 -- seawater level
   endpoint: "eHALOPH: Maximum salinity tolerated/tested"
-  unit: mM NaCl equivalent   # dS/m x10, g/kg and PSU x17.1, mg/L x0.0171, % (w/v) x171 (ehaloph_loader.UNIT_TO_MM)
+  unit: mM NaCl equivalent   # dS/m x10, g/kg and PSU x17.11, mg/L x0.0171, % (w/v) x171.1 (ehaloph_loader.UNIT_TO_MM)
 
 selection:
   q_min: 0.3                 # minimum observed fraction q_j (fixed in advance; RULES.md, rule 8)

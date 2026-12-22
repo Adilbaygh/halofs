@@ -59,8 +59,8 @@ def test_verify_reference_inputs(tmp_path):
     cfg = tmp_path / "configs"
     cfg.mkdir()
     (cfg / "default.yaml").write_text("data: {try_file: a, ehaloph_file: b}\n")
-    records = [{"file": f, "source": "fixture", "bytes": 1, "sha256": hashlib.sha256(f.encode()).hexdigest()}
-               for f in ("a", "b")]
+    records = [{"setting": key, "file": f, "source": "fixture", "bytes": 1,
+                "sha256": hashlib.sha256(f.encode()).hexdigest()} for key, f in zip(inputs.KEYS, ("a", "b"))]
     (tmp_path / "MANIFEST.json").write_text(json.dumps({"raw_inputs": records}))
     assert inputs.verify_inputs(tmp_path, allow_absent=True) is False
     with pytest.raises(FileNotFoundError):
@@ -92,7 +92,8 @@ def test_verify_other_inputs(tmp_path, capsys):
                 **extra}
 
     digest = {"name": member, "bytes": len(table), "sha256": hashlib.sha256(table).hexdigest()}
-    (tmp_path / "MANIFEST.json").write_text(json.dumps({"raw_inputs": [record("a.zip", table=digest), record("b")]}))
+    (tmp_path / "MANIFEST.json").write_text(json.dumps({"raw_inputs": [
+        record("a.zip", setting="try_file", table=digest), record("b", setting="ehaloph_file")]}))
     cfg = tmp_path / "configs"
     cfg.mkdir()
     (cfg / "default.yaml").write_text("data: {try_file: new.zip, ehaloph_file: b}\n")
@@ -130,6 +131,58 @@ def test_verify_other_inputs(tmp_path, capsys):
     report = []
     inputs.verify_inputs(tmp_path, allow_other=True, report=report)
     assert report[0]["published_table"] is True
+
+
+def _two_inputs(tmp_path, records=None):
+    """Published fixture files a.zip (TRY) and b (eHALOPH) and their raw_inputs records."""
+    _zip(tmp_path / "a.zip", "Dataset/Species_mean_traits.xlsx", b"table")
+    (tmp_path / "b").write_bytes(b"b")
+    if records is None:
+        records = []
+        for key, name in zip(inputs.KEYS, ("a.zip", "b")):
+            data = (tmp_path / name).read_bytes()
+            records.append({"setting": key, "file": name, "source": "fixture", "bytes": len(data),
+                            "sha256": hashlib.sha256(data).hexdigest()})
+    (tmp_path / "MANIFEST.json").write_text(json.dumps({"raw_inputs": records}))
+    (tmp_path / "configs").mkdir()
+    return records
+
+
+def test_each_input_is_compared_with_its_own_setting(tmp_path):
+    """A copy of the published eHALOPH export given as the TRY file is not the published TRY snapshot."""
+    _two_inputs(tmp_path)
+    (tmp_path / "copy_of_b").write_bytes(b"b")
+    (tmp_path / "configs/default.yaml").write_text("data: {try_file: copy_of_b, ehaloph_file: b}\n")
+    report = []
+    assert inputs.verify_inputs(tmp_path, allow_other=True, report=report) is False
+    assert [r["published_file"] for r in report] == [None, "b"]
+    (tmp_path / "configs/default.yaml").write_text("data: {try_file: b, ehaloph_file: a.zip}\n")  # swapped
+    with pytest.raises(ValueError, match="own setting"):
+        inputs.verify_inputs(tmp_path)
+    report = []
+    assert inputs.verify_inputs(tmp_path, allow_other=True, report=report) is False
+    assert [r["published_file"] for r in report] == [None, None]
+
+
+@pytest.mark.parametrize("other", [False, True])
+def test_one_file_for_both_settings_is_rejected(tmp_path, other):
+    _two_inputs(tmp_path)
+    (tmp_path / "configs/default.yaml").write_text("data: {try_file: b, ehaloph_file: ./b}\n")
+    with pytest.raises(ValueError, match="two different files"):
+        inputs.verify_inputs(tmp_path, allow_other=other)
+
+
+@pytest.mark.parametrize("settings", [(None, None), ("try_file", "try_file"), ("try_file", "other")])
+def test_raw_inputs_need_one_record_per_setting(tmp_path, settings):
+    records = _two_inputs(tmp_path)
+    for rec, key in zip(records, settings):
+        rec.pop("setting")
+        if key:
+            rec["setting"] = key
+    (tmp_path / "MANIFEST.json").write_text(json.dumps({"raw_inputs": records}))
+    (tmp_path / "configs/default.yaml").write_text("data: {try_file: a.zip, ehaloph_file: b}\n")
+    with pytest.raises(ValueError, match="one for each setting"):
+        inputs.verify_inputs(tmp_path, allow_absent=True)
 
 
 @pytest.mark.parametrize("other", [False, True])

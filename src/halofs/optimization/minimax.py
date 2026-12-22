@@ -27,18 +27,27 @@ class MinimaxResult:
     D: np.ndarray | None = field(default=None, repr=False)  # full D(S,T) (optional)
 
 
+def check_tolerance(tol) -> float:
+    """A tolerance must be a finite nonnegative number; a boolean is not accepted (RULES.md, rule 26)."""
+    if (isinstance(tol, (bool, np.bool_)) or not isinstance(tol, (int, float, np.integer, np.floating))
+            or not np.isfinite(tol) or tol < 0):
+        raise ValueError("tol must be a finite nonnegative number")
+    return float(tol)
+
+
 def _check_inputs(L, U, w, tol: float = 1e-12):
-    """Inputs of the solvers: finite L and U of the same shape p x m with 0 <= L <= U <= 1, and p finite,
-    nonnegative weights w that sum to 1 (RULES.md, rule 26). NaN would pass the comparisons silently.
+    """Inputs of the solvers: finite L and U of the same shape p x m (p, m >= 1) with 0 <= L <= U <= 1, and p
+    finite, nonnegative weights w that sum to 1 (RULES.md, rule 26). NaN would pass the comparisons silently.
     U is required; the maximin rule, which uses only L, passes L as U."""
     if U is None:
         raise ValueError("U is required for interval calculations")
-    if not (isinstance(tol, (int, float, np.integer, np.floating)) and np.isfinite(tol) and tol >= 0):
-        raise ValueError("tol must be a finite nonnegative number")
+    tol = check_tolerance(tol)
     L = np.asarray(L, dtype=float)
     U = np.asarray(U, dtype=float)
     if L.ndim != 2 or L.shape != U.shape:
         raise ValueError("L and U must have the same shape")
+    if L.size == 0:
+        raise ValueError("L and U must have at least one row (trait) and one column (group)")
     if not (np.isfinite(L).all() and np.isfinite(U).all()):
         raise ValueError("L and U must be finite")
     if np.any(L > U + tol) or L.min() < -tol or U.max() > 1 + tol:

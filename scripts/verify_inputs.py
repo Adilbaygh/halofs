@@ -7,6 +7,8 @@ Without the option, both files named in configs/default.yaml must have the names
 checksums given in MANIFEST.json (raw_inputs). With it, other versions of the two files are accepted, for
 example a newer eHALOPH export under the name given in configs/default.yaml: the check gives the size and
 SHA-256 of each file and says whether the code reads the same data as in the published run.
+Each record of raw_inputs names its setting (try_file or ehaloph_file), and each file is compared only with
+the published snapshot of its own setting; the two settings must name two different files.
 """
 import argparse
 import hashlib
@@ -54,19 +56,18 @@ def _valid(rec):
             and type(rec.get("bytes")) is int and rec["bytes"] > 0)
 
 
-def _describe(key, path, records):
-    """How one source file compares with the published snapshots in raw_inputs."""
+def _describe(key, path, rec):
+    """How one source file compares with the published snapshot of its own setting (rec, from raw_inputs)."""
     size, digest = path.stat().st_size, sha256(path)
-    same = next((r["file"] for r in records if (r["bytes"], r["sha256"]) == (size, digest)), None)
+    same = rec["file"] if (rec["bytes"], rec["sha256"]) == (size, digest) else None
     note = {"setting": key, "file": path.name, "bytes": size, "sha256": digest, "published_file": same}
-    tables = [r["table"] for r in records if "table" in r]
-    if key == "try_file" and tables and same is None:
-        table = tables[0]
+    table = rec.get("table")
+    if table is not None and same is None:
         note["published_table"] = table_digest(path, table["name"]) == (table["bytes"], table["sha256"])
     if same:
         text = f"the published {same}"
     elif note.get("published_table"):
-        text = f"another file, but {tables[0]['name']} in it is the published table"
+        text = f"another file, but {table['name']} in it is the published table"
     else:
         text = "not the published version"
     print(f"{path.name} ({key}): {size:,} bytes, SHA-256 {digest}: {text}")
@@ -82,12 +83,15 @@ def verify_inputs(root=ROOT, *, allow_absent=False, allow_other=False, report=No
     """
     config = yaml.safe_load((root / "configs/default.yaml").read_text(encoding="utf-8"))["data"]
     paths = [root / config[k] for k in KEYS]
+    if paths[0].resolve() == paths[1].resolve():
+        raise ValueError("try_file and ehaloph_file must name two different files")
     manifest = json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))
     records = manifest["raw_inputs"]
-    expected = {r["file"]: r for r in records}
-    if (len(records) != 2 or len(expected) != 2
-            or not allow_other and set(expected) != {p.name for p in paths}):
-        raise ValueError("raw_inputs must name the two configured inputs exactly once")
+    expected = {r.get("setting"): r for r in records if isinstance(r, dict)}
+    if len(records) != 2 or set(expected) != set(KEYS) or len({r["file"] for r in records}) != 2:
+        raise ValueError("raw_inputs must give the two published files, one for each setting (try_file, ehaloph_file)")
+    if not allow_other and any(path.name != expected[key]["file"] for key, path in zip(KEYS, paths)):
+        raise ValueError("raw_inputs must name the two configured inputs exactly once, each under its own setting")
     for rec in records:
         table = rec.get("table")
         if not _valid(rec) or not rec["source"] or table is not None and not (_valid(table) and table.get("name")):
@@ -98,17 +102,17 @@ def verify_inputs(root=ROOT, *, allow_absent=False, allow_other=False, report=No
         missing = [p.name for p in paths if not p.is_file()]
         if missing:
             raise FileNotFoundError(f"{', '.join(missing)} missing. See README.md, Source data for a full rerun.")
-        notes = [_describe(key, path, records) for key, path in zip(KEYS, paths)]
+        notes = [_describe(key, path, expected[key]) for key, path in zip(KEYS, paths)]
         if report is not None:
             report.extend(note for note, _ in notes)
         same = all(ok for _, ok in notes)
         print("The code reads the same source data as in the published run." if same else
               "Other source data: the results can differ from the published ones (docs/README_repro.md).")
         return same
-    for path in paths:
+    for key, path in zip(KEYS, paths):
         if not path.is_file():
             raise FileNotFoundError(f"{path.name} missing. See README.md, Source data for a full rerun.")
-        rec = expected[path.name]
+        rec = expected[key]
         if path.stat().st_size != rec["bytes"] or sha256(path) != rec["sha256"]:
             raise ValueError(f"{path.name} differs from MANIFEST.json (size or SHA-256 mismatch)")
     return True

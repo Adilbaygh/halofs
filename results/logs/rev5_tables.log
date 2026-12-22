@@ -63,6 +63,13 @@ logreg  4   random 0.318 ± 0.049       10         NaN          NaN             
     rf  4   mrmr_g 0.350 ± 0.047       10    0.000000     0.000000         0.000000        4.000000    0.005000   0.002417   0.465521
     rf  4   random 0.327 ± 0.030       10         NaN          NaN              NaN             NaN         NaN        NaN        NaN
 
+== 2b_fig1_reference
+ k  n_folds  BA_mean    BA_SE
+ 1       15 0.337506 0.018283
+ 2       15 0.337506 0.018283
+ 3       15 0.337506 0.018283
+ 4       10 0.317099 0.024503
+
 == 3_table1_budgets
    clf budget         method  n_folds            BA  BA_mean  t_vs_chance  p_vs_chance  diff_vs_minimax_common  p_vs_minimax_common  diff_vs_all  p_vs_all                    k_star_counts
 logreg common Minimax regret       15 0.340 ± 0.066 0.339712     0.172064     0.432925                     NaN                  NaN     0.002206  0.945368 {"1": 5, "2": 8, "3": 1, "4": 1}
@@ -387,6 +394,15 @@ ssd_combined      352 109/135/108  4 {"1": 5, "2": 8, "3": 1, "4": 1}    0.34214
  2 mean_when_criteria_differ        1080                           104                             25       Midpoint     0.00048      0.41346 0.76923 0.53420
  2 mean_when_criteria_differ        1080                           104                             25         mRMR-G     0.00053      0.48077 0.93750 0.54310
  2 mean_when_criteria_differ        1080                           104                             25           mRMR     0.00056      0.48077 0.96154 0.54333
+
+== 10c_hit_by_missing_A
+ k  missing_A  regimes  replicates  hit_AB_minimax  hit_AB_maximin  hit_AB_midpoint  hit_AB_mrmr_g  hit_AB_mrmr
+ 1       0.30        9         360        0.994444        0.997222         0.994444       1.000000     1.000000
+ 1       0.45        9         360        0.975000        0.977778         0.975000       0.991667     0.991667
+ 1       0.60        9         360        0.975000        0.980556         0.975000       0.991667     0.991667
+ 2       0.30        9         360        0.963889        0.959722         0.961111       0.966667     0.976389
+ 2       0.45        9         360        0.787500        0.745833         0.768056       0.943056     0.959722
+ 2       0.60        9         360        0.518056        0.519444         0.541667       0.884722     0.912500
 
 == 11_coverage
  k  n_folds  frac_matrices_inside  frac_entries_below  frac_entries_above

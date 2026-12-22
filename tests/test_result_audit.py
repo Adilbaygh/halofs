@@ -120,3 +120,51 @@ def test_label_checks_give_counts_only():
     assert sum(checks["records_excluded_matched_by_rule"].values()) == checks["records_excluded_matched"]
     assert isinstance(checks["matched_all_values_excluded_count"], int)
     assert isinstance(checks["percent_over_10pct_count"], int)
+
+
+def test_figure1_reference_uses_the_folds_of_each_budget():
+    """Figure 1 compares the methods with all six traits on the same outer folds at each k: 15 folds at k = 1-3,
+    the 10 folds with four groups in the training part at k = 4 (sheet 2b_fig1_reference; RULES.md, rule 31)."""
+    res = pd.read_csv(TABLES / "exp_main_folds.csv").query('clf == "logreg"')
+    all6 = res[res.method == "all"].set_index(["rep", "fold"]).BA
+    book = openpyxl.load_workbook(TABLES / "paper_tables.xlsx", read_only=True, data_only=True)
+    try:
+        rows = book["2b_fig1_reference"].values
+        names = next(rows)
+        sheet = [dict(zip(names, r)) for r in rows]
+    finally:
+        book.close()
+    assert [(r["k"], r["n_folds"]) for r in sheet] == [(1, 15), (2, 15), (3, 15), (4, 10)]
+    for r in sheet:
+        at_k = res[(res.k == r["k"]) & (res.method != "all")]
+        folds = {m: sorted(map(tuple, g[["rep", "fold"]].values.tolist())) for m, g in at_k.groupby("method")}
+        assert len(folds) == 6 and all(f == folds["minimax"] for f in folds.values())
+        ba = all6.loc[pd.MultiIndex.from_tuples(folds["minimax"], names=["rep", "fold"])]
+        assert r["BA_mean"] == pytest.approx(ba.mean(), abs=1e-12)
+        assert r["BA_SE"] == pytest.approx(ba.std(ddof=1) / np.sqrt(len(ba)), abs=1e-12)
+    assert abs(sheet[3]["BA_mean"] - all6.mean()) > 0.01   # at k = 4 the 15-fold mean is not the reference
+
+
+def test_detection_by_missingness_matches_the_replicates():
+    """Sheet 10c_hit_by_missing_A: the mean share of the two strongest synthetic blocks found by each method at each
+    level of missingness of the strong block, over all successful replicates (Section 6; RULES.md, rule 25)."""
+    reps = pd.read_csv(TABLES / "synthetic_regimes.csv")
+    ok = reps[~reps.failed.astype(bool)]
+    book = openpyxl.load_workbook(TABLES / "paper_tables.xlsx", read_only=True, data_only=True)
+    try:
+        rows = book["10c_hit_by_missing_A"].values
+        names = next(rows)
+        sheet = [dict(zip(names, r)) for r in rows]
+    finally:
+        book.close()
+    assert [(r["k"], r["missing_A"]) for r in sheet] == [(k, m) for k in (1, 2) for m in (0.3, 0.45, 0.6)]
+    for r in sheet:
+        at = ok[(ok.k == r["k"]) & np.isclose(ok.missing_A, r["missing_A"])]
+        assert r["replicates"] == len(at.drop_duplicates(["regime", "rep"])) == 360
+        methods = at.groupby("method").hit_AB.mean()
+        assert len(methods) == 5
+        for m, value in methods.items():
+            assert r[f"hit_AB_{m}"] == pytest.approx(value, abs=1e-12)
+    two = [r for r in sheet if r["k"] == 2]
+    assert [round(100 * r["hit_AB_minimax"]) for r in two] == [96, 79, 52]   # quoted in Section 6
+    assert [round(100 * r["hit_AB_mrmr"]) for r in two] == [98, 96, 91]

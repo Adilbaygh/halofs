@@ -30,7 +30,7 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `results/tables/runtime.json` | run time of the exact minimax regret solver for *m* = 4–12 groups (*p* = 20, *k* = 2, 3), written by `10_runtime.py` on 4 December 2026; timings depend on the machine |
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the paper, sheet by sheet: unrounded where they are computed from the CSV files (except the column `BA` of sheets `2_main_by_k` and `3_table1_budgets`, a text "mean ± SD" with 3 decimals; sheet `3_table1_budgets` also gives the unrounded mean as `BA_mean`), and with the rounding of the source where they are read from a JSON summary (for example, the stability indices with 4 decimals from `exp_<tag>_meta.json` and the regrets with 6 decimals from `ablation_fixed.json`); the Section 2.1 counts are in `label_checks.json` and the run times in `runtime.json` |
 | `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S10 cited in the manuscript (`18_supplementary.py`) |
-| `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`) |
+| `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`), and again on 22 December 2026, with the reference of all six traits taken over the same outer folds as the methods at each `k` (`RULES.md`, rule 31) |
 | `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, the new `rev5_public_check.log` of that review, `rev5_tests.log` and `rev5_result_audit.log`, written again on 22 December 2026 with the new tests, and `rev5_posthoc.log` and `rev5_label_checks.log` of 22 December 2026 (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
 
 ## Source data (not redistributed)
@@ -42,7 +42,8 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
   doi: 10.1038/nature16489. The code reads only the table `Dataset/Species_mean_traits.xlsx` in the archive;
   `MANIFEST.json` gives the checksums of both the archive and this table.
 * eHALOPH database (https://ehaloph.uc.pt), full export of 4 December 2026, file
-  `plant-data_2026-12-04.csv` (tab-separated despite the extension; 1,305 records, 1,264 species). Cite it
+  `plant-data_2026-12-04.csv` (tab-separated despite the extension; 1,305 rows, 1,264 species, 2,128 salinity
+  values, each of which the code and the paper call a record). Cite it
   as J. Santos, M. Al-Azzawi, J. Aronson and T. J. Flowers (2016), Plant and Cell Physiology 57(1): e10,
   doi: 10.1093/pcp/pcv155, with the URL.
 
@@ -109,7 +110,9 @@ name and other contents. `run_revision5.sh` runs this check before it changes an
 `--allow-other-inputs`, the check also accepts other versions of the two files, under the names given in
 `configs/default.yaml`: it prints the size and SHA-256 checksum of each file and says whether the code reads
 the same data as in the published run (for TRY, also when only the archive differs and the table
-`Dataset/Species_mean_traits.xlsx` in it is the same; `raw_inputs` gives the checksums of that table).
+`Dataset/Species_mean_traits.xlsx` in it is the same; `raw_inputs` gives the checksums of that table). Each
+file is compared only with the published file of its own setting (`try_file` or `ehaloph_file`, named in each
+record of `raw_inputs`), and the two settings must name two different files (`RULES.md`, rule 32).
 `OTHER_INPUTS=1 bash run_revision5.sh` runs the check in this form, then everything else, and passes the option
 on to `17_export_package.py`, which records the files in the export section of the package manifest
 (`raw_inputs_used`; `raw_inputs_verified` is then true only if the code read the same data as in the published
@@ -144,22 +147,25 @@ export includes.
 |---|---|---|
 | Section 2.1 counts, label checks | `14_label_checks.py` | `label_checks.json`, `label_checks.xlsx`, `species_table.csv` |
 | Full-data groups, `R*`, `Gamma`, `2 eps` | `11_full_fit.py` | `full_fit.json` |
-| Section 3.3, agreement with box-vertex enumeration on 25 random instances | `tests/test_exact_diff_vs_bruteforce.py` | `rev5_tests.log` |
+| Section 3.3, agreement with box-vertex enumeration (25 random boxes for the pairwise difference, 10 for the regret) | `tests/test_exact_diff_vs_bruteforce.py` | `rev5_tests.log` |
 | Section 3.3, run times (0.04–0.86 s for *m* = 8–12, *k* = 3) | `10_runtime.py` (not part of `run_revision5.sh`) | `runtime.json` |
-| Table 1, Figure 1 (BA, common and own budgets, corrected t-tests, paired differences) | `06_experiments.py --variant main --inner-rf`, `07_paper_tables.py` | `exp_main_*`, sheets `3_table1_budgets`, `3b_paired_folds_logreg_common` |
+| Table 1, Figure 1 (BA, common and own budgets, corrected t-tests, paired differences; BA at each fixed `k` and the reference of all six traits on the same folds) | `06_experiments.py --variant main --inner-rf`, `07_paper_tables.py` | `exp_main_*`, sheets `3_table1_budgets`, `3b_paired_folds_logreg_common`, `2_main_by_k`, `2b_fig1_reference`, `fig1_BA_vs_k.png`, `rev5_tables.log` |
 | Table 2 (held-out regret, stability), box coverage | `06_experiments.py`, `07_paper_tables.py` | sheets `4_regret`, `5_stability`, `11_coverage` |
 | Tie-breaking sensitivity | `16_stability_ties.py` | `stability_ties_main.json`, sheet `5b_ties` |
 | Section 5.3 and notes to Tables S6 and S7, post hoc checks (upper-score ranking, held-out regret above `R*`, midpoint ties broken by the upper score, confidence intervals) | `19_posthoc_checks.py` | `posthoc_checks.json`, `rev5_posthoc.log` |
 | Ablation with a fixed score | `13_ablation_fixed.py` | `ablation_fixed.*`, sheet `8_ablation_fixed` |
-| Synthetic benchmark and regimes | `09_synthetic_correlated.py`, `15_synthetic_regimes.py` | `synthetic_*`, sheets `9_synthetic`, `10_regimes`, `10b_regimes_overall` |
+| Synthetic benchmark and regimes | `09_synthetic_correlated.py`, `15_synthetic_regimes.py` | `synthetic_*`, sheets `9_synthetic`, `10_regimes`, `10b_regimes_overall`, `10c_hit_by_missing_A` |
 | Section 5.5 and Table S10, sensitivity analysis | `06_experiments.py --variant <v>` | `exp_<v>_*`, sheet `6_sensitivity` |
 | Supplementary Tables S1–S10 | `18_supplementary.py` | `results/supplementary/Supplementary_Material.docx` |
 | Grouping threshold sweep | `06_experiments.py --tau-rho <t> --no-inner --repeats 2 --tag tau<t>` | `exp_tau<t>_*`, sheet `7_tau_rho` |
 
 All random seeds are fixed (see `RULES.md`, rules 6, 7, 15, 19, 24 and 25, and `seeds` in `MANIFEST.json`), so
-a rerun with the same software versions on Linux, where the published files were computed, reproduces the
-computed values exactly; files that also record the run time or the time of writing differ in those fields
-only (`minutes` in `exp_*_meta.json` and in the 14 experiment logs that print it, the test duration in
+a rerun with the same software versions draws the same folds and resamples. Exact agreement of the
+floating-point values is not assured from one computer to another, even on Linux, where the published files were
+computed: the processor, the numerical libraries and their threads can change the last digits, and a near-tie can
+then go the other way. Compare folds, selections, predictions and balanced accuracies directly and other values
+with a tolerance. Files that also record the run time or the time of writing differ in those fields as well
+(`minutes` in `exp_*_meta.json` and in the 14 experiment logs that print it, the test duration in
 `rev5_tests.log`, the creation and modification times in `paper_tables.xlsx` and the zip entry times in
 `Supplementary_Material.docx`). On another operating system the numerical libraries can round differently in
 the last digits, and iterative steps can carry such differences further. A full rerun on Windows 11 on 21
@@ -172,8 +178,9 @@ balanced accuracies and, in one fold of `thr_lo`, the chosen `k*` (3 instead of 
 three of the 2,160 pairs of replicate and budget gave another selection for one method (at `k` = 2 the
 criteria then disagree in 105 replicates instead of 104). On that computer, the code before the review gave
 the same results as the code after it for `mM_only` and `thr_lo`, two of the variants with such differences,
-so the differences come from the operating system, not from the review. On Linux, the code after the review
-reproduces the published synthetic files (`synthetic_correlated_k2.*` and `synthetic_regimes*`) byte for byte.
+which is consistent with an effect of the operating system rather than of the review. On our Linux computer, the
+code after the review reproduced the published synthetic files (`synthetic_correlated_k2.*` and
+`synthetic_regimes*`) byte for byte.
 The published result files are those of the Linux run of 7 December 2026; `paper_tables.xlsx` and
 `rev5_tables.log` were written again from them on 21 December 2026, and `rev5_tests.log` was written again on
 22 December 2026, when `19_posthoc_checks.py` added `posthoc_checks.json` and `rev5_posthoc.log` from the same
@@ -182,7 +189,12 @@ same day, the 64 stability indices with a zero denominator in 11 `exp_<variant>_
 `NaN`, which is not valid JSON, to `null`, as `06_experiments.py` now writes them; no other value changed
 (`RULES.md`, rule 30). Also on 22 December 2026, `14_label_checks.py` wrote `label_checks.json` and
 `rev5_label_checks.log` again with counts in place of the 21 eHALOPH values quoted with their species (all
-other entries unchanged), and `18_supplementary.py` wrote Table S1 with these counts. `paper_tables.xlsx` was first written by pandas with XlsxWriter, which pandas uses when it is
+other entries unchanged), and `18_supplementary.py` wrote Table S1 with these counts. After the third review
+of that day, `07_paper_tables.py` added the sheets `2b_fig1_reference` (the reference of Figure 1 over the same
+folds as the methods at each `k`, `RULES.md`, rule 31) and `10c_hit_by_missing_A` (detection of the two
+strongest synthetic blocks by the missingness of the strong block, rule 25) to `paper_tables.xlsx` and
+`rev5_tables.log`, whose other values did not change, and drew `fig1_BA_vs_k.png` again on Windows 11; `18_supplementary.py` wrote
+`Supplementary_Material.docx` again (notes to Tables S1 and S9 and a column heading of Table S6). `paper_tables.xlsx` was first written by pandas with XlsxWriter, which pandas uses when it is
 installed; without it (it is not in
 `requirements-lock.txt`), pandas writes the same values with openpyxl, in a file whose bytes differ, as for
 the copy of 21 December 2026. The PNG figures can also differ in their pixels, though not in the values they

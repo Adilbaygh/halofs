@@ -12,11 +12,21 @@ from typing import Iterable, Sequence
 import numpy as np
 
 
+def is_integer(x) -> bool:
+    """True for a Python or NumPy integer; False for a boolean, a float or anything else."""
+    return isinstance(x, (int, np.integer)) and not isinstance(x, (bool, np.bool_))
+
+
 def feasible_sets(m: int, k: int) -> list[tuple[int, ...]]:
-    """Feasible set F_k = {S subset {0..m-1} : |S| = k}, in lexicographic order."""
+    """Feasible set F_k = {S subset {0..m-1} : |S| = k}, in lexicographic order.
+
+    k and m must be integers (a boolean or a float such as 2.0 is rejected, RULES.md, rule 26) with 1 <= k <= m.
+    """
+    if not (is_integer(m) and is_integer(k)):
+        raise ValueError(f"k and m must be integers, k={k!r}, m={m!r}")
     if not 1 <= k <= m:
         raise ValueError(f"1 <= k <= m is required, k={k}, m={m}")
-    return list(combinations(range(m), k))
+    return list(combinations(range(int(m)), int(k)))
 
 
 def row_max(M: np.ndarray, idx: Iterable[int]) -> np.ndarray:

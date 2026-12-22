@@ -49,12 +49,12 @@ The two source-data files are not part of this repository, but both can be downl
 2. eHALOPH: open https://ehaloph.uc.pt/listplants with no search filter, click "Export", choose the separator
    "Tab" in the "Export Plant Data" window and click "Export" again. Put the downloaded text file in `data/raw/`;
    it is tab-separated, whatever its extension. If the export of the whole list fails, try again. Our export of
-   4 December 2026 has 1,305 records.
+   4 December 2026 has 1,305 rows (1,264 species) with 2,128 salinity values.
 3. Rename the two files to the names that `configs/default.yaml` gives (`try_file`, `ehaloph_file`), that is,
    `Try202612413937480_Dataset.zip` and `plant-data_2026-12-04.csv`, the names of the files of the published run.
 4. `python scripts/verify_inputs.py` checks that the two files are the files of the published run (sizes and
    SHA-256 checksums in `MANIFEST.json`, `raw_inputs`); `run_revision5.sh` runs this check before it writes
-   anything.
+   any result.
 
 eHALOPH is revised from time to time, and a new TRY download need not be the same file byte for byte, so your
 files can differ from those of the published run. Such files can be used under the names of step 3 or under

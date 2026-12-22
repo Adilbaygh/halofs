@@ -176,14 +176,17 @@ table(u, nd={"Factor to mM": 4})
 alt = LC["alternative_rules"].set_index("rule")
 ec = alt.loc["no EC limit (5400 mM only)"]
 lost = LJ["matched_all_values_excluded_count"]
-note("Conversions: c = 10·EC for EC in dS/m; c = 1000·s/58.44 = 17.11·s for s in g/kg or PSU (1 kg of a dilute "
+note(f"Each parsed salinity value counts as one record: the export holds {int(u['Records, all'].sum()):,} of them "
+     "(column 'Records, all'). "
+     "Conversions: c = 10·EC for EC in dS/m; c = 1000·s/58.44 = 17.11·s for s in g/kg or PSU (1 kg of a dilute "
      "solution taken as 1 L; treating PSU as NaCl puts seawater of 35 PSU at 599 mM, an overestimate); c = s/58.44 for "
      "mg/L; c = 171.1·s for percent read as w/v. The plausibility filter removes values that no NaCl solution can reach: "
      "a converted value above 5,400 mM, the molarity of a saturated NaCl solution (26.4 % w/w, density about 1.20 g/mL, "
      "about 317 g/L; the solubility of 360 g per kg of water is a molality, 6.16 mol/kg, and is not used), and an EC "
      "above 250 dS/m, about the conductivity of saturated NaCl brine at 25 °C, because c = 10·EC holds only for dilute "
-     "solutions and maps that brine to about 2,500 mM. No EC value in the export lies between 203 and 290 dS/m, so any "
-     "EC limit in that range gives the same data. The filter removed "
+     "solutions and maps that brine to about 2,500 mM. The largest EC value kept is 203 dS/m and the smallest one "
+     "that the EC limit removes is 290 dS/m, so any EC limit c with 203 ≤ c < 290 dS/m gives the same data. "
+     "The filter removed "
      f"{LJ['records_excluded_all']} values ({LJ['records_excluded_matched']} of them for species matched to TRY, "
      f"and {lost} matched species lost all their values); the second table counts them by the limit that each value "
      "exceeded first (the EC limit is checked before the molar limit). Compared with the 5,400 mM rule alone, which "
@@ -331,7 +334,7 @@ cg = PT["11b_coverage_by_group"]
 cg = cg[cg.k == 2].copy()
 cg["group"] = cg["group"].map(lambda g: "{" + ", ".join(TRAIT.get(x, x) for x in g.split("+")) + "}")
 cg = cg[["group", "n", "frac_outside"]]
-cg.columns = ["Group (outer training part)", "Folds", "Share of held-out entries outside the box"]
+cg.columns = ["Group (outer training part, k = 2)", "Folds", "Share of held-out entries outside the box"]
 table(cg, nd={"Share of held-out entries outside the box": 3})
 if PH:
     mn, rk = PH["main"], PH["upper_ranking_and_k1"]
@@ -473,6 +476,12 @@ if "9_synthetic" in PT or "10_regimes" in PT:
         nd.update({"missing A": 2, "signal": 1})
         nd.update({c: 1 for c in tb.columns if "%" in c})
         table(tb, nd=nd, size=7)
+        if "10c_hit_by_missing_A" in PT:   # quoted in Section 6 of the manuscript
+            hm = PT["10c_hit_by_missing_A"]
+            hm = hm[hm.k == 2].sort_values("missing_A")
+            parts = ["%s %s" % (ab, ", ".join("%.2f" % v for v in hm[f"hit_AB_{m}"])) for m, ab in meth]
+            note("At k = 2, 'hit AB' over all replicates of each missing rate of block A (0.3, 0.45 and 0.6; "
+                 "sheet 10c_hit_by_missing_A of paper_tables.xlsx): " + "; ".join(parts) + ".")
 
 # ---------------------------------------------------------------- S10
 if "6_sensitivity" in PT:

@@ -208,6 +208,44 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "files": [
+    "README.md",
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/figures/fig1_BA_vs_k.png",
+    "results/logs/rev5_result_audit.log",
+    "results/logs/rev5_tables.log",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "results/tables/paper_tables.xlsx",
+    "scripts/07_paper_tables.py",
+    "scripts/18_supplementary.py",
+    "scripts/verify_inputs.py",
+    "src/halofs/evaluation/heldout.py",
+    "src/halofs/optimization/coverage.py",
+    "src/halofs/optimization/minimax.py",
+    "tests/test_public_export.py",
+    "tests/test_result_audit.py",
+    "tests/test_solver_inputs.py"
+   ],
+   "change": "Third review of 22 December 2026. Figure 1: the reference for all six traits is their mean over the same outer folds as the methods at each k (sheet 2b_fig1_reference; at k = 4 the 10 folds whose training part has four groups), drawn as a short dashed segment at each k. Sheet 10c_hit_by_missing_A: detection of the two strongest synthetic blocks by the missingness of the strong block (Section 6 of the manuscript and a note to Table S9). Input checks: integer k and m, finite nonnegative tolerances (booleans rejected), bounds with at least one row and column, and checked held-out scenarios, weights and subsets (an empty selection still gives NaN). verify_inputs.py compares each source file only with the published file of its own setting (raw_inputs now name their settings) and rejects one file for both settings. Supplementary Material: notes to Tables S1 (records, EC limit) and S9, a column heading of Table S6. README.md, README_repro.md, RULES.md (rules 1-3, 22, 25, 26, 31, 32); 40 new tests (186); rev5_tables.log, rev5_tests.log and rev5_result_audit.log written again",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -237,6 +275,7 @@
  },
  "raw_inputs": [
   {
+   "setting": "try_file",
    "file": "Try202612413937480_Dataset.zip",
    "source": "TRY File Archive No. 81 (Diaz et al., 2022), version 1.0 (12 April 2022), doi:10.17871/TRY.81; downloaded 2026-12-04",
    "bytes": 47664081,
@@ -248,6 +287,7 @@
    }
   },
   {
+   "setting": "ehaloph_file",
    "file": "plant-data_2026-12-04.csv",
    "source": "eHALOPH (https://ehaloph.uc.pt) full export of 2026-12-04; tab-separated",
    "bytes": 2729895,
@@ -290,13 +330,13 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 21116,
-   "sha256": "512316a15197d0789039a04038b9c5775042d3fc66ba7d6a3c7c42193ac33a99"
+   "bytes": 22697,
+   "sha256": "152d70627f8a7f2b9d8a6776ea1e4cd18bdb65354a7aabc78463ede2c4d2c48d"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 19152,
-   "sha256": "4b687190d11eb1c61076fc01e8af7c0a468bcc7d52573b6a729efc9c3d51a34b"
+   "bytes": 22498,
+   "sha256": "911dc80a56777450dff5a36b39681b54916b5313f092e662dcb8c572f8ca1935"
   },
   {
    "path": "pyproject.toml",
@@ -315,8 +355,8 @@
   },
   {
    "path": "results/figures/fig1_BA_vs_k.png",
-   "bytes": 174676,
-   "sha256": "ac31f5b81a4cd37f6f9e0709d43b154f76e53340ee9ea30bd354757c5016cb82"
+   "bytes": 171969,
+   "sha256": "5f40705e2a5232a8cde916f261629d381508ddf7e66964df01c2b3d0e5474a16"
   },
   {
    "path": "results/figures/fig2_regret_stability.png",
@@ -376,7 +416,7 @@
   {
    "path": "results/logs/rev5_result_audit.log",
    "bytes": 98,
-   "sha256": "3aac9caf8fdae96e731b25e3048194e28a32269b8304ccceec740a847968d203"
+   "sha256": "6ebbd06786c85c70e82ae7754a87ac8cdab1ea453cbd65aa3b1c8be5859be24e"
   },
   {
    "path": "results/logs/rev5_ssd_combined.log",
@@ -400,8 +440,8 @@
   },
   {
    "path": "results/logs/rev5_tables.log",
-   "bytes": 86194,
-   "sha256": "04f73ef17ea4fe4946183e18ed0cf5354ac62e1bebdbc5872dd977dceb801e04"
+   "bytes": 87175,
+   "sha256": "f2dd0d1f14132bc82678b1ab609547e429900ee0f3c1aa1d8438416d7c29c5f6"
   },
   {
    "path": "results/logs/rev5_tau0.2.log",
@@ -436,7 +476,7 @@
   {
    "path": "results/logs/rev5_tests.log",
    "bytes": 260,
-   "sha256": "08754815c64b9010746ec83af3673cfd3d3bc0fc8e4b1203b5e2e25c5339b6a3"
+   "sha256": "c68354117731e3c9359e1cebbd0074eae496286d614a1a8463249d5113973a63"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -455,8 +495,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 63731,
-   "sha256": "4fdd8fe4b4fd294978213eb3a59d18cd13ae244f801fb0049366b2c75bb1a918"
+   "bytes": 63991,
+   "sha256": "ab158accd63f7526249a3934b266ff00286f3f084951341bcda644209d005dba"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -970,8 +1010,8 @@
   },
   {
    "path": "results/tables/paper_tables.xlsx",
-   "bytes": 51070,
-   "sha256": "38d4b28cc7e5203c9f5812fdf21ad23c6edc9bef2e843a1a487c213157923517"
+   "bytes": 52593,
+   "sha256": "2221557a12190e4f60567150150cb6e521e1ce59bc7e946c89e1f39f01e959b4"
   },
   {
    "path": "results/tables/posthoc_checks.json",
@@ -1025,8 +1065,8 @@
   },
   {
    "path": "scripts/07_paper_tables.py",
-   "bytes": 17457,
-   "sha256": "d0d829e6caa0c65f178354fdd1e3bbcd2a3c036468d0e0a18f3f5c078496a5f4"
+   "bytes": 19800,
+   "sha256": "591f7b94697d6b2cd0281039fcda292763f8f21e8ddfb0e077540bab0bb57474"
   },
   {
    "path": "scripts/09_synthetic_correlated.py",
@@ -1070,8 +1110,8 @@
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 36605,
-   "sha256": "ada3c076a0ebb374db55b85cb5dd1fd12887c24f0242be685e0094e7bce57933"
+   "bytes": 37319,
+   "sha256": "6e7d5262d61159823767c19111877d7ea1f99718234eb56f686d1ff797bde0b2"
   },
   {
    "path": "scripts/19_posthoc_checks.py",
@@ -1090,8 +1130,8 @@
   },
   {
    "path": "scripts/verify_inputs.py",
-   "bytes": 5950,
-   "sha256": "0b8ecb7f35fa02c3ed82fec2d3e40979cbd05b5c59f4f8e4c8e786b703f20770"
+   "bytes": 6487,
+   "sha256": "f38fb3b273d8f431db63b76fefecb116a1703c972efb112a1f3abfb2cc0ded26"
   },
   {
    "path": "scripts/verify_public_results.py",
@@ -1160,8 +1200,8 @@
   },
   {
    "path": "src/halofs/evaluation/heldout.py",
-   "bytes": 3157,
-   "sha256": "1d6e4848c43114b588b253883cd87b08bd4642dba435390608b06f5c778124c2"
+   "bytes": 5139,
+   "sha256": "0e4e5bee8746f0d8d2d793675d86e7be14ec22859d13254865edb80b1f57598e"
   },
   {
    "path": "src/halofs/evaluation/metrics.py",
@@ -1200,8 +1240,8 @@
   },
   {
    "path": "src/halofs/optimization/coverage.py",
-   "bytes": 1228,
-   "sha256": "be7b36c8e4eea518ecf056ddd110bbc28c694b55a32ed3e73aa10600bc3e3e43"
+   "bytes": 1681,
+   "sha256": "baca1ec8df10f254acb434ac4c78f88bc9ac877d2eae378bd7f69da72c855045"
   },
   {
    "path": "src/halofs/optimization/exact_diff.py",
@@ -1210,8 +1250,8 @@
   },
   {
    "path": "src/halofs/optimization/minimax.py",
-   "bytes": 5824,
-   "sha256": "291366116cb26abf8e782630bbd28508242129f274be678d3ea38e38aa3ee5fc"
+   "bytes": 6196,
+   "sha256": "5ce0c282f55de438d260393217124beb36f7c81122d1d2699a9b8cf165cac7f8"
   },
   {
    "path": "src/halofs/pipeline.py",
@@ -1295,8 +1335,8 @@
   },
   {
    "path": "tests/test_public_export.py",
-   "bytes": 9522,
-   "sha256": "017b40fcd4960234351969584d12f27e3904ada3f5439983f42db7b6c1715947"
+   "bytes": 12196,
+   "sha256": "526bad0e915b4a349e6e807071d6a08762a7a621bc429a0d320d61c54e473bad"
   },
   {
    "path": "tests/test_relevance_bins.py",
@@ -1305,8 +1345,8 @@
   },
   {
    "path": "tests/test_result_audit.py",
-   "bytes": 6095,
-   "sha256": "eecca9c70bb10b23148d0fd05589c98b32f128d803c58d298aa199f5cf2c8c09"
+   "bytes": 8876,
+   "sha256": "973b1ea7efa6c3465d507c30df8cffe41a9d3cf4328ffc21014288bb547c196c"
   },
   {
    "path": "tests/test_revision4.py",
@@ -1320,8 +1360,8 @@
   },
   {
    "path": "tests/test_solver_inputs.py",
-   "bytes": 2554,
-   "sha256": "a76e10f9eedc8bbb962f36912f5bd159533e9164cb93e703848de2d660d72013"
+   "bytes": 5601,
+   "sha256": "49dd35d47dd6aff536b42dd5ee9e038cfc96f1714c1702e9c01224d938a301f6"
   },
   {
    "path": "tests/test_taxonomy.py",

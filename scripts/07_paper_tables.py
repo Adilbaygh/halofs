@@ -7,6 +7,11 @@ Revision of 5 December 2026:
 * stability: Nogueira (d = 6, d = 5), Sechidis (2020), group level; sensitivity to the tie-breaking rule;
 * test scenarios falling inside the training box; ablation with a single common score; synthetic regimes;
 * label checks and new sensitivity variants (thr_lo, thr_hi, no_pct, no_syn).
+Review of 22 December 2026: the reference of Figure 1 (all six traits) is the mean over the same outer folds as
+the methods at each k (sheet 2b_fig1_reference; at k = 4 only the 10 folds whose training part has four groups),
+drawn as a short dashed segment at each k instead of one line over the 15 folds (RULES.md, rule 31); sheet
+10c_hit_by_missing_A gives the detection of the two strongest synthetic blocks by the missingness of the
+strong block (Section 6 of the manuscript; RULES.md, rule 25).
 Values are written unrounded (values read from a JSON summary keep the rounding of that file; the column BA
 of sheets 2 and 3 is a "mean ± SD" text with 3 decimals, and sheet 3 also has the unrounded BA_mean);
 18_supplementary.py rounds the numbers once, for display.
@@ -88,6 +93,23 @@ tab = (res[res.method.isin(SEL + ["random"])].groupby(["clf", "k", "method"])
             cov_inside=("cov_inside", "mean"), cov_below=("cov_below", "mean"), cov_above=("cov_above", "mean"))
        .reset_index())
 sheets["2_main_by_k"] = tab
+
+# 2b. Reference of Figure 1: all six traits (LR) on the outer folds that every method has at each k; a budget k
+# is evaluated only in folds with at least k groups in the training part, so at k = 4 these are 10 of 15 folds
+FIG1 = ["minimax", "maximin", "midpoint", "mrmr_g", "mrmr", "random"]
+all6 = lg[lg.method == "all"].set_index(["rep", "fold"]).BA
+rows = []
+for k in sorted(lg.k[lg.method != "all"].unique()):
+    folds = {mth: sorted(map(tuple, lg[(lg.k == k) & (lg.method == mth)][["rep", "fold"]].values.tolist()))
+             for mth in FIG1}
+    if any(f != folds[FIG1[0]] for f in folds.values()):
+        raise ValueError(f"Figure 1: the methods are not evaluated on the same outer folds at k = {k}")
+    ref = all6.reindex(pd.MultiIndex.from_tuples(folds[FIG1[0]], names=["rep", "fold"]))
+    if ref.isna().any():
+        raise ValueError(f"Figure 1: all six traits have no BA in a fold of k = {k}")
+    rows.append({"k": int(k), "n_folds": len(ref), "BA_mean": ref.mean(), "BA_SE": ref.std() / np.sqrt(len(ref))})
+fig1_ref = pd.DataFrame(rows)
+sheets["2b_fig1_reference"] = fig1_ref
 
 # 3. Table 1: common and own budgets, corrected t-test (chance = 1/3)
 ntr, nte = sizes("main")
@@ -276,6 +298,14 @@ if rp.exists():
                              "regimes_with_any_disagreement": d["regimes_with_any_disagreement"],
                              "method": NAMES[mth], **vals})
     sheets["10b_regimes_overall"] = pd.DataFrame(rows)
+    # hit_AB by the missingness of the strong block A: the regime means weighted by their replicates, i.e. the mean
+    # over the replicates of each level (Section 6 of the manuscript; RULES.md, rule 25)
+    rows = []
+    for (k, mA), g in sheets["10_regimes"].groupby(["k", "missing_A"]):
+        wts = g["reps"] / g["reps"].sum()
+        rows.append({"k": int(k), "missing_A": float(mA), "regimes": len(g), "replicates": int(g["reps"].sum()),
+                     **{f"hit_AB_{m}": float((g[f"hit_AB_{m}"] * wts).sum()) for m in SEL}})
+    sheets["10c_hit_by_missing_A"] = pd.DataFrame(rows)
 
 # 11. Test scenarios falling inside the training box (minimax rows, so each fold and k counts once)
 cv = lg[lg.method == "minimax"].groupby("k").agg(n_folds=("cov_inside", "size"), frac_matrices_inside=("cov_inside", "mean"),
@@ -306,13 +336,17 @@ mk = {"minimax": "o", "maximin": "s", "midpoint": "^", "mrmr_g": "v", "mrmr": "D
 # Figure 1 is drawn at its printed size (one manuscript column, 2.9 in wide), so no text is below 7 pt in print.
 with plt.rc_context({"axes.labelsize": 8, "legend.fontsize": 7}):
     fig, ax = plt.subplots(figsize=(2.9, 2.2), layout="constrained")
-    hs = []  # legend: the six methods, then the two reference lines
-    for i, mth in enumerate(["minimax", "maximin", "midpoint", "mrmr_g", "mrmr", "random"]):
+    hs = []  # legend: the six methods, then the two references
+    for i, mth in enumerate(FIG1):
         g = lg[lg.method == mth].groupby("k").BA
         x = g.mean().index + (i - 2.5) * 0.04
         hs.append(ax.errorbar(x, g.mean(), yerr=g.std() / np.sqrt(g.count()), marker=mk[mth], ms=3,
                               capsize=2, lw=0.8, label=NAMES[mth]))
-    hs.append(ax.axhline(lg[lg.method == "all"].BA.mean(), color="k", ls="--", lw=0.8, label=NAMES["all"]))
+    # all six traits on the same folds as the methods at each k (sheet 2b): a short dashed segment per k
+    ref_lines = [ax.plot([r.k - 0.3, r.k + 0.3], [r.BA_mean] * 2, color="k", ls="--", lw=0.8)[0]
+                 for r in fig1_ref.itertuples()]
+    ref_lines[0].set_label(NAMES["all"])
+    hs.append(ref_lines[0])
     hs.append(ax.axhline(1 / 3, color="gray", ls=":", lw=0.8, label="Chance (1/3)"))
     ax.set_xlabel("k: groups (traits for mRMR and Random)")
     ax.set_ylabel("Balanced accuracy")

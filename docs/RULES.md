@@ -16,8 +16,13 @@ This file lists every rule that the manuscript summarises in one line. Module na
    from variety or subspecies rows (Chenopodium baccatum, Limonium delicatulum, Ludwigia adscendens);
    4 matched species combine a species row with an infraspecific row, none of them in the main analysis
    (one of them enters `thr_hi` and one `thr_lo`). The match type (`name`/`synonym`) is
-   stored for every species in `species_table.csv`.
-2. **Salinity values**: field "Maximum salinity tolerated/tested"; every token `value unit` is parsed.
+   stored for every species in `species_table.csv`. TRY also gives the status of each name in The Plant List
+   (`data/try_loader.py`, column `tpl_status`); it is not used for matching. Of the 352 species of the main
+   analysis, 343 have an accepted name there and 9 an unresolved one (6 of them matched to eHALOPH by name and 3
+   through synonyms); they are kept, and the paper names this as a limitation (Section 6).
+2. **Salinity values**: field "Maximum salinity tolerated/tested"; every token `value unit` is parsed, and each
+   parsed value is a record (the export of 4 December 2026 has 2,128 in its 1,305 rows; Table S1). "Single
+   record" in the paper means a single retained value.
    Conversion to mM NaCl equivalents (`data/ehaloph_loader.py: UNIT_TO_MM`): mM ×1; dS/m ×10;
    PSU ×1000/58.44; g/kg ×1000/58.44 (taken as g/L); mg/L ×1/58.44; % ×10000/58.44 (taken as w/v,
    1 % = 10 g/L). These conversions are approximate; their effect is checked in `14_label_checks.py`.
@@ -28,9 +33,10 @@ This file lists every rule that the manuscript summarises in one line. Module na
    6.16 mol/kg water, not a molarity), or (b) it is an EC above 250 dS/m, about the conductivity of saturated
    NaCl brine at 25 °C (`configs/default.yaml: max_plausible_native`). Part (b) is needed because c = 10·EC
    holds only for dilute solutions and maps saturated brine to about 2500 mM, so the molar limit alone kept
-   EC values of 290-450 dS/m. No EC value in the export lies between 203 and 290 dS/m, so any EC limit in
-   that range gives the same data. The filter removes 19 values in the whole export (10 by the EC limit,
-   9 by the molar limit), 15 of them for species matched to TRY, and 3 matched species lose all their values;
+   EC values of 290-450 dS/m. The largest EC value kept is 203 dS/m and the smallest one that the EC limit
+   removes is 290 dS/m, so any EC limit `c` with 203 <= c < 290 dS/m gives the same data. The filter removes
+   19 values in the whole export (10 by the EC limit, 9 by the molar limit), 15 of them for species matched to
+   TRY, and 3 matched species lose all their values;
    the removed values are listed with their species only in the local `label_checks.xlsx` (sheet
    `excluded_records`). Compared with the molar limit alone (which gives the same labels as the earlier
    6100 mM rule), the EC limit removes one species of class 3 (its single record is an EC above 250 dS/m)
@@ -128,7 +134,7 @@ This file lists every rule that the manuscript summarises in one line. Module na
     information is biased upwards relative to the training part (about 280 species).
 22. **Corrected resampled t-test** (Nadeau and Bengio, 2003; Bouckaert and Frank, 2004):
     `t = mean(d) / sqrt((1/J + n_te/n_tr) var(d))`, `df = J - 1 = 14` for `J = 15` folds (`J = 10`,
-    `df = 9` at `k = 4`, which exists in 10 folds), `n_tr`, `n_te` the mean sizes of the folds in each comparison. Error bars in Fig. 1 are plain standard errors across folds (descriptive only).
+    `df = 9` at `k = 4`, which exists in 10 folds), `n_tr`, `n_te` the mean sizes of the folds in each comparison. Error bars in Fig. 1 are plain standard errors across folds (descriptive only); its reference of all six traits follows rule 31.
 23. **Stability** over the outer training parts in which `k <= m_tr` (all 15 for `k <= 3`; 10 for `k = 4` in
     the main data, where the group-level index is degenerate: 9 of the 10 sets cover every full-data group, and it
     is undefined when all sets do): Nogueira et al. (2018) over `d = 6` (all traits) or
@@ -158,6 +164,11 @@ This file lists every rule that the manuscript summarises in one line. Module na
     bootstrap samples × 2 imputers (median, KNN) × extra masking {0, 0.1, 0.2} (90 scenarios), as in rule 24.
     Each replicate has four independent random streams, `SeedSequence([2026, regime, rep]).spawn(4)`, for the
     loadings, the training sample, the population sample and the selector.
+    Since the third review of 22 December 2026, sheet `10c_hit_by_missing_A` of `paper_tables.xlsx` gives, for each
+    `k` and level of missingness of the strong block, the mean `hit_AB` of each method over the replicates (the
+    regime means of sheet `10_regimes` weighted by their replicates); Section 6 of the manuscript and a note to
+    Table S9 quote it at `k = 2` (minimax regret 0.9639, 0.7875 and 0.5181 at 0.3, 0.45 and 0.6; mRMR 0.9764,
+    0.9597 and 0.9125).
 
 ## 7. Checks added after the review of 22 December 2026
 
@@ -165,7 +176,15 @@ This file lists every rule that the manuscript summarises in one line. Module na
     (tolerance 1e-12); `w` of length `p`, finite, nonnegative and summing to 1 (tolerance 1e-9); `regret_of`
     takes a set `S` of at most `k` distinct groups, for which `R(S) >= 0` because a feasible `k`-set that contains
     `S` covers at least as much. Invalid input raises `ValueError` (NaN would otherwise pass the comparisons
-    silently). The published inputs all satisfy these conditions, so no result changes.
+    silently). The published inputs all satisfy these conditions, so no result changes. Since the third review of
+    22 December 2026, the budget `k` and the number of groups `m` must be integers (`optimization/coverage.py:
+    feasible_sets`) and a tolerance a finite nonnegative number (`minimax.py: check_tolerance`); a boolean, which
+    Python counts as the integer 0 or 1, is rejected for all three, and `L` and `U` need at least one row and one
+    column. The held-out evaluation (`evaluation/heldout.py`) checks its inputs in the same way: the scenario
+    matrices finite, of shape `(B, p, m)` with entries in `[0, 1]` (the coefficients (2) are clipped to this
+    range), the weights as above, `S` at most `k` distinct integer groups, and for `box_coverage` a finite box
+    `0 <= L <= U <= 1` of shape `(p, m)`. An empty selection still gives `NaN` (no regret), as in the published
+    results.
 27. **Column order of the classifier inputs**: `evaluate_subset` keeps the selector's order of the traits.
     Logistic regression does not depend on it; the random forest does (its feature subsampling follows the
     column order), so the same traits in another order can give a slightly different RF score. All selections of
@@ -204,3 +223,16 @@ This file lists every rule that the manuscript summarises in one line. Module na
     They were set to `null` in the files; recomputed from the published selections with the current code, the stability
     values of all 14 metadata files are those stored (`tests/test_result_audit.py`). The logs keep the console
     output of the original runs, where such an index is printed as `NaN`.
+31. **Reference of Figure 1** (`07_paper_tables.py`, sheet `2b_fig1_reference`): at each budget `k`, the dashed
+    segment for all six traits is their mean LR balanced accuracy over the same outer folds as the six methods
+    (`k` is evaluated only in folds whose training part has at least `k` groups): the 15 folds at `k = 1-3`
+    (0.3375, standard error 0.0183) and the 10 folds with four groups at `k = 4` (0.3171, 0.0245). Until the third
+    review of 22 December 2026 the figure drew the mean over all 15 folds as one line, so at `k = 4` the methods (10 folds)
+    were compared with another set of folds; on the same 10 folds minimax regret, mRMR and random selection gave
+    0.3152, 0.3211 and 0.3175. Table 1 is not affected: it compares every method at the common or own budget
+    chosen in each of the 15 folds (`tests/test_result_audit.py`).
+32. **Source-data check** (`scripts/verify_inputs.py`): each record of `raw_inputs` in `MANIFEST.json` names its
+    setting in `configs/default.yaml` (`try_file` or `ehaloph_file`); each configured file is compared only with
+    the published file of its own setting, and the two settings must name two different files. Until the third
+    review of 22 December 2026 a file was compared with both published files, so with `--allow-other-inputs` a copy of the
+    eHALOPH export given as the TRY file would have been reported as published data.

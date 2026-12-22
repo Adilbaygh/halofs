@@ -279,11 +279,18 @@ This file lists every rule that the manuscript summarises in one line. Module na
     `ConvergenceWarning` even when warnings are ignored, checks that the run at 10 rounds gives the archived
     choices (if not, it writes its file and exits with an error) and writes `results/tables/iterative_cap.json`
     (Table S11). With 200 rounds, 2, 12 and 1 of these fits still stopped before the criterion was met; no
-    choice of any selector changed in the main analysis or the ablation, and the mean held-out regrets of
-    Table 2 moved by at most 0.034e-3. The maximin subset on all species changed at k = 3; in the variants 10
-    choices changed (3 of the 274 minimax selections with k < m, all at k = 2) and in the threshold sweep 2
-    (no minimax selection); the minimax subset then had the smallest mean held-out regret in 6 instead of 7
-    of the 8 data sets at k = 3 (manuscript Section 5.5), and no p value of Table S10 crossed 0.05. The
-    published results keep the pre-specified limit of 10 rounds. The check ran on Windows 11 on 22 December
-    2026, so both limits are taken from that run; at 10 rounds its bounds, R* and regrets differ from the
-    published ones in the last digits (Table S11, Part 7).
+    choice of any selector changed in the 15 outer folds of the main analysis or in the ablation, and the mean
+    held-out regrets of Table 2 moved by at most 0.034e-3. The maximin subset on all species changed at k = 3;
+    in the variants 10 choices changed (3 of the 274 minimax selections with k < m, all at k = 2) and in the
+    threshold sweep 2 (no minimax selection); the minimax subset then had the smallest mean held-out regret in
+    6 instead of 7 of the 8 data sets at k = 3 (manuscript Section 5.5), and no p value of Table S10 crossed
+    0.05. The published results keep the pre-specified limit of 10 rounds. The check ran on Windows 11 on 22 December
+    2026, so both limits are taken from that run; at 10 rounds it gave the published choices in all 675 cases,
+    but its bounds, R* and regrets differ slightly from those of the published Linux run (at most 0.003 for a
+    bound and 0.0003 for R*, both in the variant `mM_only`, and 7.5e-5 for a held-out regret; Table S11,
+    Part 7). The inner cross-validation uses median and KNN imputation only and was not rerun; logistic
+    regression and the random forest use median imputation only and were refitted only for the changed choices
+    that fall on the common budget k* of their fold (Table S11, Part 5). `results/tables/iterative_cap.json`
+    holds the complete check (all five stages, limits 10 and 200): the script stops before any computation if
+    a run with other limits or only some stages would write to it (such a run takes `--out`), and
+    `18_supplementary.py` stops if the file is missing or incomplete.

@@ -185,11 +185,11 @@ def test_raw_inputs_need_one_record_per_setting(tmp_path, settings):
         inputs.verify_inputs(tmp_path, allow_absent=True)
 
 
-@pytest.mark.parametrize("other", [False, True])
-def test_package_root_and_manifest(tmp_path, monkeypatch, other):
+def _project_copy(tmp_path, monkeypatch, *options):
+    """A project root for export.main(): the published MANIFEST.json, configuration and scripts, and fixture files."""
     root = SCRIPTS.parent
     monkeypatch.setattr(export, "ROOT", tmp_path)
-    monkeypatch.setattr(sys, "argv", ["17_export_package.py", "--public"] + ["--allow-other-inputs"] * other)
+    monkeypatch.setattr(sys, "argv", ["17_export_package.py", "--public", *options])
     for rel in ("configs/default.yaml", "MANIFEST.json", "scripts/07_paper_tables.py",
                 "scripts/18_supplementary.py", "scripts/verify_inputs.py", "scripts/17_export_package.py"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -208,6 +208,12 @@ def test_package_root_and_manifest(tmp_path, monkeypatch, other):
         for suffix in export.SUFFIXES:
             row = {"predictions.csv": PRED, "splits.json": json.dumps([SPLIT])}.get(suffix, "fixture")
             (tmp_path / "results/tables" / f"exp_{variant}_{suffix}").write_text(row)
+    return root
+
+
+@pytest.mark.parametrize("other", [False, True])
+def test_package_root_and_manifest(tmp_path, monkeypatch, other):
+    root = _project_copy(tmp_path, monkeypatch, *["--allow-other-inputs"] * other)
     config = yaml.safe_load((tmp_path / "configs/default.yaml").read_text(encoding="utf-8"))["data"]
     raw = [tmp_path / config[key] for key in inputs.KEYS]
     if other:  # other versions of both source files
@@ -234,6 +240,26 @@ def test_package_root_and_manifest(tmp_path, monkeypatch, other):
         assert not {n for n in names if n.startswith("data/raw/")} - {"data/raw/README.md"}
         for rec in man["files"]:
             assert hashlib.sha256(z.read(base + rec["path"])).hexdigest() == rec["sha256"]
+
+
+def test_public_package_takes_only_listed_code_and_logs(tmp_path, monkeypatch, capsys):
+    """--public exports a .py file of src/ or tests/ and a rev5_*.log file only if MANIFEST.json lists it, and
+    prints the names of the others."""
+    root = _project_copy(tmp_path, monkeypatch)
+    listed = {f["path"] for f in json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["files"]}
+    kept = ["src/halofs/__init__.py", "tests/conftest.py", "results/logs/rev5_main.log"]
+    local = ["src/halofs/local_check.py", "tests/test_local.py", "results/logs/rev5_local.log"]
+    assert set(kept) <= listed and not set(local) & listed
+    for rel in kept + local:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("fixture\n")
+    export.main()
+    [archive] = (tmp_path / "results/package").glob("*.zip")
+    with zipfile.ZipFile(archive) as z:
+        names = {rec["path"] for rec in json.loads(z.read("halofs_reproducibility_package/MANIFEST.json"))["files"]}
+    assert set(kept) <= names and not set(local) & names
+    printed = capsys.readouterr().out
+    assert "Left out, not listed in MANIFEST.json" in printed and all(rel in printed for rel in local)
 
 
 def test_manifest_check(tmp_path):

@@ -9,7 +9,7 @@ import pytest
 from halofs.evaluation.heldout import heldout_regret
 from halofs.grouping import pairwise_spearman_abs
 from halofs.optimization import solve_minimax_regret
-from halofs.optimization.brute_force import brute_regrets
+from halofs.optimization.brute_force import box_vertices, brute_regrets
 from halofs.optimization.coverage import feasible_sets
 from halofs.optimization.minimax import regret_of
 from halofs.preprocessing import apply_log
@@ -116,5 +116,20 @@ def test_table_s3_counterexample_to_upper_ranking():
     expected = dict(zip(feasible_sets(4, 2), [0.75, 0.45, 0.85, 0.85, 0.50, 0.95]))
     for S, R in zip(res.sets, res.regrets):
         assert R == pytest.approx(expected[S], abs=1e-12)
-    np.testing.assert_allclose(res.regrets, brute_regrets(L4, U4, w, 2), atol=1e-12)   # 2^16 vertices
+    np.testing.assert_allclose(res.regrets, brute_regrets(L4, U4, w, 2), atol=1e-12)   # 2^16 end-point assignments
     assert regret_of((0, 1), L4, U4, w, 2) == pytest.approx(0.75, abs=1e-12)
+
+
+def test_table_s3_box_has_256_distinct_vertices():
+    """Table S3: eight of the 16 entries have L = U = 0, so the 2^16 end-point assignments give 2^8 = 256 distinct
+    vertices, and the regrets over the distinct vertices equal those over all assignments."""
+    U4 = np.array([[1.0, 0.0, 0.8, 0.0], [0.0, 0.9, 0.0, 0.7], [1.0, 0.0, 0.8, 0.0], [0.0, 0.9, 0.0, 0.7]])
+    L4, w = np.zeros_like(U4), np.full(4, 0.25)
+    V = box_vertices(L4, U4)
+    assert V.shape == (2 ** 16, 4, 4)
+    assert int((L4 != U4).sum()) == 8
+    distinct = np.unique(V.reshape(len(V), -1), axis=0).reshape(-1, 4, 4)
+    assert len(distinct) == 2 ** 8 == 256
+    scores = np.stack([distinct[:, :, list(S)].max(axis=2) @ w for S in feasible_sets(4, 2)], axis=1)
+    regrets = (scores.max(axis=1, keepdims=True) - scores).max(axis=0)
+    np.testing.assert_allclose(regrets, [0.75, 0.45, 0.85, 0.85, 0.50, 0.95], atol=1e-12)

@@ -134,8 +134,9 @@ def load_ehaloph(path: str | Path, mode: str = "strict",
       "point":  L = U = max -- simplified variant; for comparison only.
     Infraspecific rows are merged into their species.
 
-    max_plausible_mM -- a converted value above this cannot represent an NaCl solution in the
-    assumed unit and is excluded (a pre-specified practical filter).
+    max_plausible_mM -- screening cutoff: a converted value above it is excluded as implausible for an NaCl
+    solution near room temperature (a practical rule, not a strict physical bound: solubility rises with
+    temperature; RULES.md, rule 3).
     The limit is the MOLARITY of saturated NaCl solution: the solubility at 25 C is ~360 g / kg water
     (this is a molality: 360/58.44 = 6.16 mol/kg water), mass fraction ~26.4 %, density ~1.20 g/mL,
     hence ~317 g/L, i.e. ~5.4 mol/L = 5400 mM. All conversions (UNIT_TO_MM) give approximately

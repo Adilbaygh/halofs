@@ -1,9 +1,11 @@
 """Supplementary material of the manuscript: Table S1-S11 (results/supplementary/Supplementary_Material.docx).
 
 Source: the results in results/tables/ (paper_tables.xlsx created by 07_paper_tables.py, which also holds
-stability_ties_main.json, label_checks.json, exp_<variant>_meta.json and, when present, posthoc_checks.json
-from 19_posthoc_checks.py and iterative_cap.json from 20_iterative_cap.py, for Table S11) and the small example
-(the same as in run_toy_example.py).
+stability_ties_main.json, label_checks.json, exp_<variant>_meta.json, posthoc_checks.json from 19_posthoc_checks.py
+and iterative_cap.json from 20_iterative_cap.py, for Table S11) and the small example (the same as in
+run_toy_example.py). The manuscript cites the post hoc checks and Table S11, so the script stops if
+posthoc_checks.json is missing or if iterative_cap.json is missing or does not hold the complete check (all five
+stages, limits 10 and 200).
 Only public files are read, so the script also runs in the public package. Values are rounded once, here
 (the BA "mean ± SD" text of Table S5 once, in 07_paper_tables.py); values that the scripts store rounded
 (the stability indices in exp_<tag>_meta.json, the ablation and synthetic JSON summaries) are shown with
@@ -35,10 +37,27 @@ TITLE = ("Minimax Regret Selection of Correlated Plant Trait Groups under Interv
          "A Case Study on Halophyte Salinity Records")
 PT = pd.read_excel(T / "paper_tables.xlsx", sheet_name=None)
 LJ = json.loads((T / "label_checks.json").read_text(encoding="utf-8"))
-# Post hoc checks (19_posthoc_checks.py); the parts that use them are left out when the file is absent.
-PH = json.loads((T / "posthoc_checks.json").read_text(encoding="utf-8")) if (T / "posthoc_checks.json").exists() else None
-# Check of the iteration limit of the iterative imputer (20_iterative_cap.py): Table S11, left out when absent.
-IC = json.loads((T / "iterative_cap.json").read_text(encoding="utf-8")) if (T / "iterative_cap.json").exists() else None
+
+
+def required(name, script, complete=lambda d: True):
+    """A result file that the manuscript cites: stop with a clear message if it is missing or incomplete."""
+    path = T / name
+    if not path.is_file():
+        raise SystemExit(f"results/tables/{name} is missing: run python scripts/{script} first")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not complete(data):
+        raise SystemExit(f"results/tables/{name} does not hold the complete check: run python scripts/{script} "
+                         "with its default settings")
+    return data
+
+
+# Post hoc checks (19_posthoc_checks.py) and the check of the iteration limit of the iterative imputer
+# (20_iterative_cap.py, Table S11: all five stages, limits 10 and 200).
+PH = required("posthoc_checks.json", "19_posthoc_checks.py")
+IC = required("iterative_cap.json", "20_iterative_cap.py",
+              lambda d: d.get("reference_cap") == 10 and d.get("caps") == [10, 200]
+              and set(d.get("stages", {})) == {"main", "full", "variants", "sweep", "ablation"}
+              and all(set(s.get("caps", {})) == {"10", "200"} for s in d["stages"].values()))
 LC = {"units": pd.DataFrame(LJ["units"]), "alternative_rules": pd.DataFrame(LJ["alternatives"])}   # counts only
 TRAIT = {"plant_height": "height", "seed_mass": "seed mass", "leaf_area": "leaf area", "lma": "LMA",
          "leaf_n": "leaf nitrogen", "stem_density": "SSD"}
@@ -156,9 +175,11 @@ def kstar_text(v):
 # ---------------------------------------------------------------- title
 para("Supplementary Material", bold=True, size=14, align=WD_ALIGN_PARAGRAPH.CENTER, after=2)
 para(TITLE, italic=True, size=11, align=WD_ALIGN_PARAGRAPH.CENTER, after=8)
-note(f"Tables S1–S{11 if IC else 10} complement the manuscript. All values were produced by the reproducibility package "
-     "(command bash run_revision5.sh, about 1.75 h on 4 cores); the corresponding files are in its results/tables folder, and "
-     "paper_tables.xlsx holds the tabulated values sheet by sheet. Values computed from the CSV result files, and "
+note("Tables S1–S11 complement the manuscript. All values were produced by the reproducibility package "
+     "(command bash run_revision5.sh, about 1.75 h on 4 cores); the corresponding files are in its results/tables folder: "
+     "paper_tables.xlsx holds the values of Tables S4–S10 sheet by sheet and label_checks.json those of Tables S1 and "
+     "S2, Table S3 is computed by 18_supplementary.py and Table S11 comes from iterative_cap.json. Values computed from "
+     "the CSV result files, and "
      "the tie-breaking results of Table S7, are stored unrounded and rounded once here, except BA, mean ± SD in "
      "Table S5, which paper_tables.xlsx stores as this text with 3 decimals; the other stability indices "
      "(4 decimals) and the summaries in ablation_fixed.json (regrets 6 decimals, the rest 4) and in the synthetic "
@@ -187,7 +208,8 @@ note(f"Each parsed salinity value counts as one record: the export holds {int(u[
      "NaCl solution near room temperature: a converted value above 5,400 mM, the molarity of a saturated NaCl solution "
      "(26.4 % w/w, density about 1.20 g/mL, about 317 g/L; the solubility of 360 g per kg of water is a molality, "
      "6.16 mol/kg, and is not used), and an EC above 250 dS/m, a screening cutoff near the conductivity of saturated "
-     "NaCl solution, about 251 dS/m at 25 °C and 277 dS/m at 30 °C (CRC Handbook of Chemistry and Physics), because "
+     "NaCl solution, about 251 dS/m at 25 °C and 277 dS/m at 30 °C (CRC Handbook of Chemistry and Physics, 42nd ed., "
+     "p. 2606, as tabulated in the YSI 3200 conductivity instrument manual, Appendix D), because "
      "c = 10·EC holds only for dilute solutions and maps such a solution to about 2,500 mM. Neither limit is a strict "
      "physical bound, since solubility and conductivity rise with temperature. The largest EC value kept is 203 dS/m "
      "and the smallest one "
@@ -273,9 +295,11 @@ note("Counterexample: L = 0 and U = (1 0 0.8 0; 0 0.9 0 0.7; 1 0 0.8 0; 0 0.9 0 
      "pair with the smallest joint upper score, which need not be the two groups with the smallest single scores:")
 table(pd.DataFrame([{"Subset S": name(S), "Groups outside S": name(tuple(g for g in range(4) if g not in S)),
                      "Upper score F_U(S)": F_U(S), "Regret R(S) by (11)": res4.regrets[i],
-                     "Regret by 2^16 = 65,536 vertices": br4[i]} for i, S in enumerate(res4.sets)]))
+                     "Regret over the 256 distinct vertices": br4[i]} for i, S in enumerate(res4.sets)]))
 note(f"The minimax regret rule selects {name(res4.best_set)} (R* = {res4.best_regret:.2f}), whereas the two groups with "
-     f"the largest upper scores, {name(top)}, have regret {res4.regrets[res4.sets.index(top)]:.2f}.")
+     f"the largest upper scores, {name(top)}, have regret {res4.regrets[res4.sets.index(top)]:.2f}. Eight of the 16 "
+     "entries have l_jg = u_jg = 0, so the 2^16 = 65,536 assignments of an end point to every entry give 256 distinct "
+     "vertices of the box; the brute-force column maximizes over all assignments.")
 
 # ---------------------------------------------------------------- S4
 if "7_tau_rho" in PT:
@@ -378,26 +402,25 @@ cg["group"] = cg["group"].map(lambda g: "{" + ", ".join(TRAIT.get(x, x) for x in
 cg = cg[["group", "n", "frac_outside"]]
 cg.columns = ["Group (outer training part, k = 2)", "Folds", "Share of held-out entries outside the box"]
 table(cg, nd={"Share of held-out entries outside the box": 3})
-if PH:
-    mn, rk = PH["main"], PH["upper_ranking_and_k1"]
-    same, cases = (sum(v[c] for v in rk.values()) for c in ("minimax_equals_upper_ranking", "cases_k_below_m"))
-    note(f"Post hoc checks (scripts/19_posthoc_checks.py, not pre-specified). The held-out regret of the minimax "
-         f"subset exceeded R* for at least one held-out matrix in {mn['2']['folds_heldout_max_above_R_star']} of "
-         f"{mn['2']['folds']} folds at k = 2 and {mn['3']['folds_heldout_max_above_R_star']} of {mn['3']['folds']} "
-         f"at k = 3 ({mn['3']['folds_R_star_positive']} folds with R* > 0); Corollary 1 bounds the regret only for "
-         "matrices inside the box. In "
-         + ("all " if rk["main"]["minimax_equals_upper_ranking"] == rk["main"]["cases_k_below_m"]
-            else f"{rk['main']['minimax_equals_upper_ranking']} of the ")
-         + f"{rk['main']['cases_k_below_m']} fold-budget cases with k < m ({same} of {cases} over the eight data sets "
-         "of Table S10), the minimax subset was the set of the k groups with the largest upper score "
-         "F_U({g}) = Σ_j w_j u_jg. Difference of the mean held-out regret of each selector from that of the minimax "
-         "subset (×10^−3), with its 95 % confidence interval from the corrected resampled t-test (the p values above):")
-    names = {"maximin": "Maximin", "midpoint": "Midpoint", "mrmr_g": "mRMR-G", "mrmr": "mRMR"}
-    rows = [{"k": int(k), "Method": names[m], "Difference ×10^−3": v["mean"],
-             "95 % CI ×10^−3": f"{fmt(v['ci95'][0])} to {fmt(v['ci95'][1])}", "p vs minimax": v["p"]}
-            for k, r in mn.items() for m, v in sorted(r["difference_from_minimax_e3"].items(),
-                                                      key=lambda kv: list(names).index(kv[0]))]
-    table(pd.DataFrame(rows), nd={"Difference ×10^−3": 3, "p vs minimax": 3})
+mn, rk = PH["main"], PH["upper_ranking_and_k1"]
+same, cases = (sum(v[c] for v in rk.values()) for c in ("minimax_equals_upper_ranking", "cases_k_below_m"))
+note(f"Post hoc checks (scripts/19_posthoc_checks.py, not pre-specified). The held-out regret of the minimax "
+     f"subset exceeded R* for at least one held-out matrix in {mn['2']['folds_heldout_max_above_R_star']} of "
+     f"{mn['2']['folds']} folds at k = 2 and {mn['3']['folds_heldout_max_above_R_star']} of {mn['3']['folds']} "
+     f"at k = 3 ({mn['3']['folds_R_star_positive']} folds with R* > 0); Corollary 1 bounds the regret only for "
+     "matrices inside the box. In "
+     + ("all " if rk["main"]["minimax_equals_upper_ranking"] == rk["main"]["cases_k_below_m"]
+        else f"{rk['main']['minimax_equals_upper_ranking']} of the ")
+     + f"{rk['main']['cases_k_below_m']} fold-budget cases with k < m ({same} of {cases} over the eight data sets "
+     "of Table S10), the minimax subset was the set of the k groups with the largest upper score "
+     "F_U({g}) = Σ_j w_j u_jg. Difference of the mean held-out regret of each selector from that of the minimax "
+     "subset (×10^−3), with its 95 % confidence interval from the corrected resampled t-test (the p values above):")
+names = {"maximin": "Maximin", "midpoint": "Midpoint", "mrmr_g": "mRMR-G", "mrmr": "mRMR"}
+rows = [{"k": int(k), "Method": names[m], "Difference ×10^−3": v["mean"],
+         "95 % CI ×10^−3": f"{fmt(v['ci95'][0])} to {fmt(v['ci95'][1])}", "p vs minimax": v["p"]}
+        for k, r in mn.items() for m, v in sorted(r["difference_from_minimax_e3"].items(),
+                                                  key=lambda kv: list(names).index(kv[0]))]
+table(pd.DataFrame(rows), nd={"Difference ×10^−3": 3, "p vs minimax": 3})
 
 # ---------------------------------------------------------------- S7
 heading("Table S7. Selection stability over the 15 outer training sets and sensitivity to tie-breaking")
@@ -417,20 +440,19 @@ note("Nogueira (d = 5): trait universe of the five traits that pass the observat
      "optimum was tied in some folds, and the deterministic rule returns the first tied subset in the order of the "
      "groups; 'random' draws one tied optimum uniformly (1,000 draws), 'orderings' applies the deterministic rule under "
      "all 720 orderings of the traits.")
-if PH:
-    t2, t3 = PH["main"]["2"]["midpoint_ties"], PH["main"]["3"]["midpoint_ties"]
-    r2, r3 = t2["mean_heldout_regret_e3"], t3["mean_heldout_regret_e3"]
-    note(f"Post hoc (scripts/19_posthoc_checks.py): breaking the midpoint ties by the largest sum of the upper scores "
-         f"F_U({{g}}) of the groups g in the subset, then by the group order, instead of by the group order alone, "
-         f"changes the midpoint subset in {t2['folds_choice_changed']} folds at k = 2 and "
-         f"{t3['folds_choice_changed']} at k = 3 (the new subset is the minimax subset in "
-         f"{t2['folds_new_choice_equals_minimax']} and {t3['folds_new_choice_equals_minimax']} of the 15 folds) and "
-         f"lowers the mean held-out regret of the midpoint subset from {r2['midpoint']:.3f} to "
-         f"{r2['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 2 and from {r3['midpoint']:.3f} to "
-         f"{r3['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 3 (minimax subset: {r2['minimax']:.3f} and "
-         f"{r3['minimax']:.3f}), removing {100 * t2['share_of_gap_removed']:.1f} % and "
-         f"{100 * t3['share_of_gap_removed']:.1f} % of the gap. The sum counts each group separately; it is not the "
-         f"coverage score F_U(S).")
+t2, t3 = PH["main"]["2"]["midpoint_ties"], PH["main"]["3"]["midpoint_ties"]
+r2, r3 = t2["mean_heldout_regret_e3"], t3["mean_heldout_regret_e3"]
+note(f"Post hoc (scripts/19_posthoc_checks.py): breaking the midpoint ties by the largest sum of the upper scores "
+     f"F_U({{g}}) of the groups g in the subset, then by the group order, instead of by the group order alone, "
+     f"changes the midpoint subset in {t2['folds_choice_changed']} folds at k = 2 and "
+     f"{t3['folds_choice_changed']} at k = 3 (the new subset is the minimax subset in "
+     f"{t2['folds_new_choice_equals_minimax']} and {t3['folds_new_choice_equals_minimax']} of the 15 folds) and "
+     f"lowers the mean held-out regret of the midpoint subset from {r2['midpoint']:.3f} to "
+     f"{r2['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 2 and from {r3['midpoint']:.3f} to "
+     f"{r3['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 3 (minimax subset: {r2['minimax']:.3f} and "
+     f"{r3['minimax']:.3f}), removing {100 * t2['share_of_gap_removed']:.1f} % and "
+     f"{100 * t3['share_of_gap_removed']:.1f} % of the gap. The sum counts each group separately; it is not the "
+     f"coverage score F_U(S).")
 if "5b_ties" in PT:
     t = PT["5b_ties"].copy()
     t = t[t.k.isin([2, 3]) & (t.criterion != "minimax_R_only")]
@@ -587,173 +609,175 @@ if "6_sensitivity" in PT:
          "removed). Each variant changes the data (the labelled species, their labels or, for ssd_combined, the SSD "
          f"values), so BA values are descriptive comparisons of different data sets. {low}; {holm} for the "
          f"{n_tests} tests ({n_sets} data sets × {n_feats} feature sets)."
-         + (" Table S11 repeats the variants with 200 rounds of the iterative imputer." if IC else ""))
+         " Table S11 repeats the variants with 200 rounds of the iterative imputer.")
 
 # ---------------------------------------------------------------- S11
-if IC:
-    h = heading("Table S11. Iteration limit of the iterative imputer: the published 10 rounds against 200 rounds "
-                "(post hoc check)")
-    h.paragraph_format.page_break_before = True
-    st, env = IC["stages"], IC["environment"]
-    ref, alt = str(IC["reference_cap"]), str(max(IC["caps"]))
-    MN = {"minimax": "Minimax", "maximin": "Maximin", "midpoint": "Midpoint", "mrmr_g": "mRMR-G", "mrmr": "mRMR"}
-    AB = {"minimax": "MM", "maximin": "MX", "midpoint": "MD", "mrmr_g": "mRG", "mrmr": "mR"}
-    STAGE = {"main": "main analysis", "full": "all species", "variants": "variants", "sweep": "threshold sweep",
-             "ablation": "ablation"}
-    PART = {"training": "outer training parts", "test": "held-out resamples", "full_data": "all species"}
+h = heading("Table S11. Iteration limit of the iterative imputer: the published 10 rounds against 200 rounds "
+            "(post hoc check)")
+h.paragraph_format.page_break_before = True
+st, env = IC["stages"], IC["environment"]
+ref, alt = str(IC["reference_cap"]), str(max(IC["caps"]))
+MN = {"minimax": "Minimax", "maximin": "Maximin", "midpoint": "Midpoint", "mrmr_g": "mRMR-G", "mrmr": "mRMR"}
+AB = {"minimax": "MM", "maximin": "MX", "midpoint": "MD", "mrmr_g": "mRG", "mrmr": "mR"}
+STAGE = {"main": "main analysis", "full": "all species", "variants": "variants", "sweep": "threshold sweep",
+         "ablation": "ablation"}
+PART = {"training": "outer training parts", "test": "held-out resamples", "full_data": "all species"}
 
-    def tr(s):
-        return " + ".join(TRAIT.get(x, x) for x in s.split(" + "))
+def tr(s):
+    return " + ".join(TRAIT.get(x, x) for x in s.split(" + "))
 
-    def sci(v):
-        return "–" if v is None else ("0" if v == 0 else f"{v:.2e}")
+def sci(v):
+    return "–" if v is None else ("0" if v == 0 else f"{v:.2e}")
 
-    agree = [v for s in st.values() for v in s["against_archive"].values()]
-    n_cases, n_diff = sum(v["cases"] for v in agree), sum(v["different_choices"] for v in agree)
-    single = sum(p["single_observed_value_and_missing_entries"] for s in st.values() for p in s["samples"].values())
-    # mean held-out regret (x1e-3) at k = 2 and 3 of the main analysis and the seven variants, for both limits
-    mv = {c: {"main": st["main"]["caps"][c]["mean_heldout_regret_e3"]["main"],
-              **st["variants"]["caps"][c]["mean_heldout_regret_e3"]} for c in (ref, alt)}
-    pub = PT["6_sensitivity"].set_index("Variant")
-    gap = max(abs(1e3 * pub.loc[t, f"regret_k{k}_{m}"] - mv[ref][t][k][m])
-              for t in mv[ref] if t in pub.index for k in ("2", "3") for m in AB)
-    note("Post hoc check, not pre-specified (scripts/20_iterative_cap.py; results/tables/iterative_cap.json and "
-         "results/logs/rev5_iterative_cap.log). One of the three imputation rules behind the scenarios is "
-         f"scikit-learn's IterativeImputer with at most {ref} rounds (max_iter, the scikit-learn default; RULES.md, "
-         "rules 14 and 33). The script repeated the main analysis, the fit on all species, the seven variants of "
-         "Table S10, the threshold sweep of Table S4 and the ablation of Table S8 with the published folds, seeds and "
-         f"resamples, once with {ref} and once with {alt} rounds, on {env['system']} (Python {env['python']}, NumPy "
-         f"{env['numpy']}, SciPy {env['scipy']}, scikit-learn {env['scikit-learn']}). With {ref} rounds "
-         + ("no choice of any selector differed from the published files" if n_diff == 0
-            else f"{n_diff} choices differed from the published files")
-         + f" in the {n_cases} fold-budget cases, but the bounds, R* and regrets differed in the last digits "
-         f"(Part 7): its mean held-out regrets at k = 2 and 3 differ from the published ones (Tables 2, S6 and S10) "
-         f"by at most {gap:.4f} ×10^−3. Both limits below are therefore taken from this run. The inner "
-         "cross-validation and the classifiers use median and 5-nearest-neighbour imputation only and were not rerun.")
+agree = [v for s in st.values() for v in s["against_archive"].values()]
+n_cases, n_diff = sum(v["cases"] for v in agree), sum(v["different_choices"] for v in agree)
+single = sum(p["single_observed_value_and_missing_entries"] for s in st.values() for p in s["samples"].values())
+# mean held-out regret (x1e-3) at k = 2 and 3 of the main analysis and the seven variants, for both limits
+mv = {c: {"main": st["main"]["caps"][c]["mean_heldout_regret_e3"]["main"],
+          **st["variants"]["caps"][c]["mean_heldout_regret_e3"]} for c in (ref, alt)}
+pub = PT["6_sensitivity"].set_index("Variant")
+gap = max(abs(1e3 * pub.loc[t, f"regret_k{k}_{m}"] - mv[ref][t][k][m])
+          for t in mv[ref] if t in pub.index for k in ("2", "3") for m in AB)
+note("Post hoc check, not pre-specified (scripts/20_iterative_cap.py; results/tables/iterative_cap.json and "
+     "results/logs/rev5_iterative_cap.log). One of the three imputation rules behind the scenarios is "
+     f"scikit-learn's IterativeImputer with at most {ref} rounds (max_iter, the scikit-learn default; RULES.md, "
+     "rules 14 and 33). The script repeated the main analysis, the fit on all species, the seven variants of "
+     "Table S10, the threshold sweep of Table S4 and the ablation of Table S8 with the published folds, seeds and "
+     f"resamples, once with {ref} and once with {alt} rounds, on {env['system']} (Python {env['python']}, NumPy "
+     f"{env['numpy']}, SciPy {env['scipy']}, scikit-learn {env['scikit-learn']}). With {ref} rounds "
+     + ("no choice of any selector differed from the published files" if n_diff == 0
+        else f"{n_diff} choices differed from the published files")
+     + f" in the {n_cases} cases (outer fold and budget, and the budgets on all species), but the bounds, R* "
+     f"and regrets differed slightly (Part 7): its mean held-out regrets at k = 2 and 3 differ from the published "
+     f"ones (Tables 2, S6 and S10) by at most {gap:.4f} ×10^−3. Both limits below are therefore taken from this run. The inner "
+     "cross-validation uses median and 5-nearest-neighbour imputation only and was not rerun; the classifiers use "
+     "median imputation only and were refitted only for the changed choices at the common budget k* (Part 5).")
 
-    rows = []
-    for s, v in st.items():
-        f1 = v["caps"][alt]["iterative_fits"]
-        for part, f in v["caps"][ref]["iterative_fits"].items():
-            rows.append({"Stage": STAGE[s], "Imputed sample": PART[part], "Fits": f["distinct_fits"],
-                         f"Criterion not met, {ref} rounds": f["criterion_not_met"],
-                         f"Criterion not met, {alt} rounds": f1[part]["criterion_not_met"],
-                         f"At the limit, {ref} rounds": f["n_iter_equals_limit"],
-                         f"At the limit, {alt} rounds": f1[part]["n_iter_equals_limit"],
-                         "Fewest observed values of a trait": v["samples"][part]["fewest_distinct_observed_values"]})
-    note("Part 1: fits of the iterative imputer. A fit that budgets, thresholds or ablations share counts once. "
-         "'Criterion not met': the fit ended with scikit-learn's ConvergenceWarning; 'at the limit': n_iter_ equals the "
-         "limit (a fit can also meet the criterion in its last round). The last column gives the fewest distinct "
-         "observed values of a trait in a sample passed to an imputer; "
-         + ("no sample had a trait with a single observed value and missing entries (RULES.md, rule 11)." if single == 0
-            else f"{single} samples had a trait with a single observed value and missing entries (RULES.md, rule 11)."))
+rows = []
+for s, v in st.items():
+    f1 = v["caps"][alt]["iterative_fits"]
+    for part, f in v["caps"][ref]["iterative_fits"].items():
+        rows.append({"Stage": STAGE[s], "Imputed sample": PART[part], "Fits": f["distinct_fits"],
+                     f"Criterion not met, {ref} rounds": f["criterion_not_met"],
+                     f"Criterion not met, {alt} rounds": f1[part]["criterion_not_met"],
+                     f"At the limit, {ref} rounds": f["n_iter_equals_limit"],
+                     f"At the limit, {alt} rounds": f1[part]["n_iter_equals_limit"],
+                     "Fewest observed values of a trait": v["samples"][part]["fewest_distinct_observed_values"]})
+note("Part 1: fits of the iterative imputer. A fit that budgets, thresholds or ablations share counts once. "
+     "'Criterion not met': the fit ended with scikit-learn's ConvergenceWarning; 'at the limit': n_iter_ equals the "
+     "limit (a fit can also meet the criterion in its last round). The last column gives the fewest distinct "
+     "observed values of a trait in a sample passed to an imputer; "
+     + ("no sample had a trait with a single observed value and missing entries (RULES.md, rule 11)." if single == 0
+        else f"{single} samples had a trait with a single observed value and missing entries (RULES.md, rule 11)."))
+table(pd.DataFrame(rows))
+
+rows = []
+for k in st["main"]["caps"][ref]["mean_heldout_regret_e3"]["main"]:
+    for c in (ref, alt):
+        r = st["main"]["caps"][c]
+        m, b = r["mean_heldout_regret_e3"]["main"][k], r["heldout_box"][k]
+        rows.append({"k": int(k), "Rounds": int(c), **{MN[x]: m[x] for x in MN},
+                     "Matrices inside the box": f"{b['matrices_inside_box']} of {b['heldout_matrices']}",
+                     "Entries inside (mean)": b["mean_entrywise_coverage"],
+                     "Folds with held-out regret above R*":
+                         f"{b['folds_heldout_regret_above_R_star']} of {b['folds']}"})
+u0, u1 = (st["main"]["caps"][c]["unrounded_bounds"]["main"] for c in (ref, alt))
+nch = sum(st["main"]["caps"][alt]["changed_choices"].values())
+note("Part 2: main analysis (Table 2, Section 5.3 and Table S6): mean held-out regret (×10^−3) of the five "
+     "selectors, held-out matrices entirely inside the training box, mean share of held-out entries inside it, and "
+     "folds in which the held-out regret of the minimax subset exceeded R* for at least one held-out matrix. "
+     + (f"In the 15 outer folds no choice of the five selectors changed with {alt} rounds. " if nch == 0
+        else f"{nch} choices changed with {alt} rounds (Part 4). ")
+     + "On the unrounded bounds and with k < m, the minimax subset was the set of the k groups with the largest "
+     f"upper scores in {u0['minimax_equals_upper_ranking']} and {u1['minimax_equals_upper_ranking']} of "
+     f"{u0['cases_k_below_m']} cases ({ref} and {alt} rounds) and equal to the minimax subset with L = 0 in "
+     f"{u0['minimax_equals_minimax_with_L_zero']} and {u1['minimax_equals_minimax_with_L_zero']}.")
+table(pd.DataFrame(rows), nd={"Entries inside (mean)": 4, **{x: 4 for x in MN.values()}})
+
+rows = []
+for t in mv[ref]:
+    for c in (ref, alt):
+        row = {"Data set": t, "Rounds": int(c)}
+        for k in ("2", "3"):
+            row.update({f"k={k} {a}": mv[c][t][k][m] for m, a in AB.items()})
+        rows.append(row)
+s0, s1 = (st["variants"]["caps"][c]["main_and_variants"] for c in (ref, alt))
+n_lt = sum(v["cases_k_below_m"] for v in st["variants"]["caps"][alt]["unrounded_bounds"].values())
+n_mm = sum(c["method"] == "minimax" for c in st["variants"]["caps"][alt]["changed_cases"])
+best, top, ub = "minimax_smallest_mean_heldout_regret", "largest_excess_over_the_best_rule_e3", "unrounded_bounds"
+note("Part 3: mean held-out regret (×10^−3) at k = 2 and 3 in the main analysis and the seven variants (Section "
+     "5.5 and Table S10; MM minimax, MX maximin, MD midpoint, mRG mRMR-G, mR mRMR). The minimax subset had the "
+     f"smallest mean in {s0[best]['2']} and {s1[best]['2']} of the {s0['data_sets']} data sets at k = 2 ({ref} "
+     f"and {alt} rounds) and in {s0[best]['3']} and {s1[best]['3']} at k = 3, and it exceeded the smallest mean by "
+     f"at most {s0[top]['2']:.4f} and {s1[top]['2']:.4f} ×10^−3 at k = 2 and {s0[top]['3']:.4f} and "
+     f"{s1[top]['3']:.4f} at k = 3. With {alt} rounds, {n_mm} of the {n_lt} minimax selections with k < m in the "
+     "variants changed (Part 4). Over the eight data sets, the minimax subset was the set of the k groups with the "
+     f"largest upper scores in {s0[ub]['minimax_equals_upper_ranking']} and {s1[ub]['minimax_equals_upper_ranking']}"
+     f" of {s0[ub]['cases_k_below_m']} cases with k < m and equal to the minimax subset with L = 0 in "
+     f"{s0[ub]['minimax_equals_minimax_with_L_zero']} and {s1[ub]['minimax_equals_minimax_with_L_zero']}.")
+table(pd.DataFrame(rows), nd={c: 4 for c in rows[0] if c.startswith("k=")}, size=7)
+
+rows = [{"Stage": STAGE[s], "Data set": "all species" if c["rep"] is None else c["data_set"], "Repeat": c["rep"],
+         "Fold": c["fold"], "k": c["k"], "Method": MN.get(c["method"], c["method"]),
+         f"{ref} rounds": tr(c["traits_reference"]), f"{alt} rounds": tr(c["traits"])}
+        for s, v in st.items() for c in v["caps"][alt].get("changed_cases", [])]
+none = [STAGE[s] for s, v in st.items() if not sum(v["caps"][alt].get("changed_choices", {}).values())]
+note(f"Part 4: choices that differ between {ref} and {alt} rounds (repeat and fold of the outer cross-validation; "
+     "the traits are the representatives of the selected groups)."
+     + (" No choice changed in the " + " or the ".join(none) + "." if none else ""))
+if rows:
     table(pd.DataFrame(rows))
 
-    rows = []
-    for k in st["main"]["caps"][ref]["mean_heldout_regret_e3"]["main"]:
-        for c in (ref, alt):
-            r = st["main"]["caps"][c]
-            m, b = r["mean_heldout_regret_e3"]["main"][k], r["heldout_box"][k]
-            rows.append({"k": int(k), "Rounds": int(c), **{MN[x]: m[x] for x in MN},
-                         "Matrices inside the box": f"{b['matrices_inside_box']} of {b['heldout_matrices']}",
-                         "Entries inside (mean)": b["mean_entrywise_coverage"],
-                         "Folds with held-out regret above R*":
-                             f"{b['folds_heldout_regret_above_R_star']} of {b['folds']}"})
-    u0, u1 = (st["main"]["caps"][c]["unrounded_bounds"]["main"] for c in (ref, alt))
-    nch = sum(st["main"]["caps"][alt]["changed_choices"].values())
-    note("Part 2: main analysis (Table 2, Section 5.3 and Table S6): mean held-out regret (×10^−3) of the five "
-         "selectors, held-out matrices entirely inside the training box, mean share of held-out entries inside it, and "
-         "folds in which the held-out regret of the minimax subset exceeded R* for at least one held-out matrix. "
-         + (f"No choice of the five selectors changed with {alt} rounds. " if nch == 0
-            else f"{nch} choices changed with {alt} rounds (Part 4). ")
-         + "On the unrounded bounds and with k < m, the minimax subset was the set of the k groups with the largest "
-         f"upper scores in {u0['minimax_equals_upper_ranking']} and {u1['minimax_equals_upper_ranking']} of "
-         f"{u0['cases_k_below_m']} cases ({ref} and {alt} rounds) and equal to the minimax subset with L = 0 in "
-         f"{u0['minimax_equals_minimax_with_L_zero']} and {u1['minimax_equals_minimax_with_L_zero']}.")
-    table(pd.DataFrame(rows), nd={"Entries inside (mean)": 4, **{x: 4 for x in MN.values()}})
+ba = [b for s in ("main", "variants") for b in st[s]["caps"][alt].get("balanced_accuracy", [])]
+if ba:
+    rows = [{"Data set": b["data_set"], "Method": MN[b["method"]],
+             "Classifier": {"logreg": "LR", "rf": "RF"}.get(b["classifier"], b["classifier"]),
+             "Folds changed at k*": len(b["folds"]), f"Mean BA, {ref} rounds": b["mean_BA_reference"],
+             f"Mean BA, {alt} rounds": b["mean_BA"], f"p, {ref} rounds": b["p_reference"], f"p, {alt} rounds": b["p"]}
+            for b in ba]
+    cross = sum((b["p_reference"] < 0.05) != (b["p"] < 0.05) for b in ba)
+    note("Part 5: BA at the common budget k* for the changed choices of Part 4 that fall on k* of their fold (the "
+         "other changes do not), with the one-sided corrected resampled t-test against chance (1/3) of Table S10; "
+         f"the other folds keep their published BA. {'No' if cross == 0 else cross} p value"
+         f"{'' if cross == 1 else 's'} cross{'es' if cross == 1 else ''} 0.05.")
+    table(pd.DataFrame(rows), nd={c: 4 for c in rows[0] if c.startswith(("Mean", "p,"))})
 
-    rows = []
-    for t in mv[ref]:
-        for c in (ref, alt):
-            row = {"Data set": t, "Rounds": int(c)}
-            for k in ("2", "3"):
-                row.update({f"k={k} {a}": mv[c][t][k][m] for m, a in AB.items()})
-            rows.append(row)
-    s0, s1 = (st["variants"]["caps"][c]["main_and_variants"] for c in (ref, alt))
-    n_lt = sum(v["cases_k_below_m"] for v in st["variants"]["caps"][alt]["unrounded_bounds"].values())
-    n_mm = sum(c["method"] == "minimax" for c in st["variants"]["caps"][alt]["changed_cases"])
-    best, top, ub = "minimax_smallest_mean_heldout_regret", "largest_excess_over_the_best_rule_e3", "unrounded_bounds"
-    note("Part 3: mean held-out regret (×10^−3) at k = 2 and 3 in the main analysis and the seven variants (Section "
-         "5.5 and Table S10; MM minimax, MX maximin, MD midpoint, mRG mRMR-G, mR mRMR). The minimax subset had the "
-         f"smallest mean in {s0[best]['2']} and {s1[best]['2']} of the {s0['data_sets']} data sets at k = 2 ({ref} "
-         f"and {alt} rounds) and in {s0[best]['3']} and {s1[best]['3']} at k = 3, and it exceeded the smallest mean by "
-         f"at most {s0[top]['2']:.4f} and {s1[top]['2']:.4f} ×10^−3 at k = 2 and {s0[top]['3']:.4f} and "
-         f"{s1[top]['3']:.4f} at k = 3. With {alt} rounds, {n_mm} of the {n_lt} minimax selections with k < m in the "
-         "variants changed (Part 4). Over the eight data sets, the minimax subset was the set of the k groups with the "
-         f"largest upper scores in {s0[ub]['minimax_equals_upper_ranking']} and {s1[ub]['minimax_equals_upper_ranking']}"
-         f" of {s0[ub]['cases_k_below_m']} cases with k < m and equal to the minimax subset with L = 0 in "
-         f"{s0[ub]['minimax_equals_minimax_with_L_zero']} and {s1[ub]['minimax_equals_minimax_with_L_zero']}.")
-    table(pd.DataFrame(rows), nd={c: 4 for c in rows[0] if c.startswith("k=")}, size=7)
+rows = []
+for k in st["full"]["caps"][ref]["subsets"]:
+    for c in (ref, alt):
+        v = st["full"]["caps"][c]["subsets"][k]
+        rows.append({"k": int(k), "Rounds": int(c), **{MN[m]: tr(v[m]) for m in ("minimax", "maximin", "midpoint")},
+                     "R*": v["R_star"], "2ε": v["two_eps"]})
+AN = {"full": "Full score", "no_q": "Without q", "no_r": "Without r", "no_pi": "Without π", "no_rho": "Without |ρ|"}
+ab0, ab1 = (st["ablation"]["caps"][c] for c in (ref, alt))
+sw = [st["sweep"]["caps"][c]["minimax_smallest_or_tied"]["every_threshold"] for c in (ref, alt)]
+note("Part 6: selection on all species (full_fit.json) and the ablation of Table S8 (mean held-out regret ×10^−3 "
+     "of the minimax rule with one factor left out). The number of folds in which each ablated rule chose the "
+     "subset of the full score " + ("did not change" if ab0["same_as_full"] == ab1["same_as_full"] else "changed")
+     + ". In the threshold sweep of Table S4, the minimax subset had the smallest or a tied mean held-out regret "
+     "at k = 2 and 3 for every threshold " + ("with both limits." if all(sw) else
+                                              f"with {ref} rounds: {sw[0]}; with {alt} rounds: {sw[1]}."))
+table(pd.DataFrame(rows), nd={"R*": 6, "2ε": 6})
+rows = [{"k": int(k), "Rounds": int(c), **{AN[a]: st["ablation"]["caps"][c]["mean_heldout_regret_e3"]["main"][k][a]
+                                            for a in AN}}
+        for k in ab0["mean_heldout_regret_e3"]["main"] for c in (ref, alt)]
+table(pd.DataFrame(rows), nd={a: 4 for a in AN.values()})
 
-    rows = [{"Stage": STAGE[s], "Data set": "all species" if c["rep"] is None else c["data_set"], "Repeat": c["rep"],
-             "Fold": c["fold"], "k": c["k"], "Method": MN.get(c["method"], c["method"]),
-             f"{ref} rounds": tr(c["traits_reference"]), f"{alt} rounds": tr(c["traits"])}
-            for s, v in st.items() for c in v["caps"][alt].get("changed_cases", [])]
-    none = [STAGE[s] for s, v in st.items() if not sum(v["caps"][alt].get("changed_choices", {}).values())]
-    note(f"Part 4: choices that differ between {ref} and {alt} rounds (repeat and fold of the outer cross-validation; "
-         "the traits are the representatives of the selected groups)."
-         + (" No choice changed in the " + " or the ".join(none) + "." if none else ""))
-    if rows:
-        table(pd.DataFrame(rows))
-
-    ba = [b for s in ("main", "variants") for b in st[s]["caps"][alt].get("balanced_accuracy", [])]
-    if ba:
-        rows = [{"Data set": b["data_set"], "Method": MN[b["method"]],
-                 "Classifier": {"logreg": "LR", "rf": "RF"}.get(b["classifier"], b["classifier"]),
-                 "Folds changed at k*": len(b["folds"]), f"Mean BA, {ref} rounds": b["mean_BA_reference"],
-                 f"Mean BA, {alt} rounds": b["mean_BA"], f"p, {ref} rounds": b["p_reference"], f"p, {alt} rounds": b["p"]}
-                for b in ba]
-        cross = sum((b["p_reference"] < 0.05) != (b["p"] < 0.05) for b in ba)
-        note("Part 5: BA at the common budget k* for the changed choices of Part 4 that fall on k* of their fold (the "
-             "other changes do not), with the one-sided corrected resampled t-test against chance (1/3) of Table S10; "
-             f"the other folds keep their published BA. {'No' if cross == 0 else cross} p value"
-             f"{'' if cross == 1 else 's'} cross{'es' if cross == 1 else ''} 0.05.")
-        table(pd.DataFrame(rows), nd={c: 4 for c in rows[0] if c.startswith(("Mean", "p,"))})
-
-    rows = []
-    for k in st["full"]["caps"][ref]["subsets"]:
-        for c in (ref, alt):
-            v = st["full"]["caps"][c]["subsets"][k]
-            rows.append({"k": int(k), "Rounds": int(c), **{MN[m]: tr(v[m]) for m in ("minimax", "maximin", "midpoint")},
-                         "R*": v["R_star"], "2ε": v["two_eps"]})
-    AN = {"full": "Full score", "no_q": "Without q", "no_r": "Without r", "no_pi": "Without π", "no_rho": "Without |ρ|"}
-    ab0, ab1 = (st["ablation"]["caps"][c] for c in (ref, alt))
-    sw = [st["sweep"]["caps"][c]["minimax_smallest_or_tied"]["every_threshold"] for c in (ref, alt)]
-    note("Part 6: selection on all species (full_fit.json) and the ablation of Table S8 (mean held-out regret ×10^−3 "
-         "of the minimax rule with one factor left out). The number of folds in which each ablated rule chose the "
-         "subset of the full score " + ("did not change" if ab0["same_as_full"] == ab1["same_as_full"] else "changed")
-         + ". In the threshold sweep of Table S4, the minimax subset had the smallest or a tied mean held-out regret "
-         "at k = 2 and 3 for every threshold " + ("with both limits." if all(sw) else
-                                                  f"with {ref} rounds: {sw[0]}; with {alt} rounds: {sw[1]}."))
-    table(pd.DataFrame(rows), nd={"R*": 6, "2ε": 6})
-    rows = [{"k": int(k), "Rounds": int(c), **{AN[a]: st["ablation"]["caps"][c]["mean_heldout_regret_e3"]["main"][k][a]
-                                                for a in AN}}
-            for k in ab0["mean_heldout_regret_e3"]["main"] for c in (ref, alt)]
-    table(pd.DataFrame(rows), nd={a: 4 for a in AN.values()})
-
-    rows = []
-    for s, v in st.items():
-        for t, a in v["against_archive"].items():
-            d = a["largest_absolute_difference"]
-            rows.append({"Stage": STAGE[s], "Data set": "all species" if s == "full" else t,
-                         "Fold-budget cases": a["cases"], "Different choices": a["different_choices"],
-                         "Bounds": sci(d.get("bounds")), "R*": sci(d.get("R_star")), "2ε": sci(d.get("two_eps")),
-                         "Box regret": sci(d.get("box_regret")), "Held-out regret": sci(d.get("heldout_regret"))})
-    note(f"Part 7: the run with {ref} rounds against the published files: fold-budget cases, choices that differ, and "
-         "the largest absolute differences of the interval bounds (stored with 6 decimals), R*, 2ε (full_fit.json, 5 "
-         "decimals), the regret on the training box (ablation) and the held-out regret. They are rounding differences "
-         "between computers (docs/README_repro.md).")
-    table(pd.DataFrame(rows))
+rows = []
+for s, v in st.items():
+    for t, a in v["against_archive"].items():
+        d = a["largest_absolute_difference"]
+        rows.append({"Stage": STAGE[s], "Data set": "all species" if s == "full" else t,
+                     "Cases": a["cases"], "Different choices": a["different_choices"],
+                     "Bounds": sci(d.get("bounds")), "R*": sci(d.get("R_star")), "2ε": sci(d.get("two_eps")),
+                     "Box regret": sci(d.get("box_regret")), "Held-out regret": sci(d.get("heldout_regret"))})
+note(f"Part 7: the run with {ref} rounds against the published files: cases (outer fold and budget; budget only for "
+     "all species), choices that differ, and "
+     "the largest absolute differences of the interval bounds (stored with 6 decimals), R*, 2ε (full_fit.json, 5 "
+     "decimals), the regret on the training box (ablation) and the held-out regret. They are numerical differences "
+     f"between the Linux computer of the published run and the {env['system']} computer of this run "
+     "(docs/README_repro.md).")
+table(pd.DataFrame(rows))
 
 path = OUT / "Supplementary_Material.docx"
 doc.save(path)

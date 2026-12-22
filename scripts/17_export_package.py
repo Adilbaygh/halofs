@@ -1,6 +1,8 @@
 """Build a top-level, rerunnable package with its own checksum manifest.
 
-Default and --public remove species-level tables and names in prediction/split files.
+Default and --public remove species-level tables and names in prediction/split files, and take the .py files of
+src/ and tests/ and the rev5_*.log files only if the reference MANIFEST.json lists them, so that a local file that is
+not part of the archive is not exported (the names left out are printed).
 --private is explicit and requires the two raw inputs and private tables.
 --from-rerun is used by run_revision5.sh for a new computation.
 --allow-other-inputs accepts source files other than the published snapshots (scripts/verify_inputs.py) and
@@ -132,9 +134,19 @@ def main():
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, destination)
 
+    # Files found by a pattern: with --public only those listed in the reference MANIFEST.json.
+    listed, left_out = {f["path"] for f in reference.get("files", [])}, []
+
+    def listed_or_private(rel):
+        if not public or rel.as_posix() in listed:
+            return True
+        left_out.append(rel.as_posix())
+        return False
+
     for d in ("src", "tests"):
         for p in sorted((ROOT / d).rglob("*.py")):
-            include(p.relative_to(ROOT))
+            if listed_or_private(p.relative_to(ROOT)):
+                include(p.relative_to(ROOT))
     for d, files in [("scripts", SCRIPTS), ("configs", CONFIGS), ("docs", DOCS)]:
         for filename in files:
             include(Path(d) / filename)
@@ -158,6 +170,8 @@ def main():
     logs = Path("results/logs")
     (pkg / logs).mkdir()
     for f in sorted((ROOT / logs).glob("rev5_*.log")):
+        if not listed_or_private(f.relative_to(ROOT)):
+            continue
         txt = f.read_text(encoding="utf-8", errors="replace").replace(str(ROOT), ".")
         (pkg / logs / f.name).write_text(txt, encoding="utf-8")
     # Packaging a clone does not establish a new analytical run or new raw data provenance.
@@ -187,6 +201,8 @@ def main():
         for p in sorted(pkg.rglob("*")):
             if p.is_file():
                 z.write(p, p.relative_to(out))
+    if left_out:
+        print(f"Left out, not listed in MANIFEST.json: {', '.join(left_out)}")
     print(f"{len(files)} files. Raw inputs verified: {verified}")
     print("->", zp, round(zp.stat().st_size / 1e6, 2), "MB")
 

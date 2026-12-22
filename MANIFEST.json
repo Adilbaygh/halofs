@@ -292,6 +292,39 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "files": [
+    "README.md",
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "scripts/17_export_package.py",
+    "scripts/18_supplementary.py",
+    "scripts/20_iterative_cap.py",
+    "src/halofs/data/ehaloph_loader.py",
+    "src/halofs/optimization/brute_force.py",
+    "tests/test_numeric_edges.py",
+    "tests/test_posthoc_checks.py",
+    "tests/test_public_export.py"
+   ],
+   "change": "Fifth review of 22 December 2026. Table S11 and 20_iterative_cap.py: the notes now say that the classifiers were refitted for the changed choices at the common budget k* (Part 5), that the run with 10 rounds gave the published choices in all 675 cases (outer fold and budget, and the budgets on all species) while its bounds, R* and regrets differ slightly from those of the published Linux run (at most 0.003 for a bound; Part 7), and that with 200 rounds no choice changed in the 15 outer folds of the main analysis (Part 2). 20_iterative_cap.py stops before any computation when a run with other limits or only some stages would replace iterative_cap.json (such a run takes --out), and 18_supplementary.py stops if posthoc_checks.json is missing or iterative_cap.json is missing or incomplete. Table S3: the 2^16 end-point assignments give 256 distinct vertices (column heading, note, box_vertices docstring). Table S1: the source of the conductivity of saturated NaCl solution (CRC Handbook, 42nd ed., as tabulated in the YSI 3200 manual). 17_export_package.py --public takes the .py files of src/ and tests/ and the rev5_*.log files only if MANIFEST.json lists them, and prints the others. Docstring of the eHALOPH loader (screening cutoff, not a strict physical bound). README.md (row for iterative_cap.json), README_repro.md and RULES.md (rule 33); 7 new tests (224); rev5_tests.log and Supplementary_Material.docx written again; no result value changed",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -376,13 +409,13 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 26319,
-   "sha256": "73b487013f7df7bb11a6d469379788dd4635fbab396e7108b446944f58da7387"
+   "bytes": 28052,
+   "sha256": "952090789eb9035f5454c166af18425cbc585f52fbb427c62ec98f327ad12777"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 27417,
-   "sha256": "eec5e71d8333480b13d2d84493d54d0ceac47becbcb60a8dc2c8c7e071b0f59c"
+   "bytes": 28205,
+   "sha256": "03d7d27b46a1b5525143f434af5a768c8f8a367ce0a8e3dd4aa82a5eb04fecb7"
   },
   {
    "path": "pyproject.toml",
@@ -527,7 +560,7 @@
   {
    "path": "results/logs/rev5_tests.log",
    "bytes": 341,
-   "sha256": "5e31771b7fd8d3d1308b2a1780a8487abd199e718fb0a21bfdcfdd074a5604df"
+   "sha256": "47ba5196b871fda1bbe83ade9f2a0cbc2b0178c36e096e75473797bd4f418218"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -546,8 +579,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 71210,
-   "sha256": "ccb88e7f0442bafeb1686a170c17cec540e7d23ae28b196d9f58651d826ebe8f"
+   "bytes": 71527,
+   "sha256": "03b3b182e2ecbe92e3445b96e0289d993f5d8f4a00c7fc472935ae7309c4c5a3"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -1161,13 +1194,13 @@
   },
   {
    "path": "scripts/17_export_package.py",
-   "bytes": 10401,
-   "sha256": "c1469107f80b9b2fae27c67f6e32a38928c0df6a8eb8b02fa8923eb2c6ab13b1"
+   "bytes": 11191,
+   "sha256": "4c5a379d23aedcc2a8961cad9e9d2d57040b85829ae600833990882d28aa5b43"
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 53601,
-   "sha256": "60cb6342b37ff06d410579c44f1c0704eff1a4e787920f3a8f2143aa8103e351"
+   "bytes": 54465,
+   "sha256": "3428ca98e79800bc92db44b41c1cf261be1d0f0555a8cc9e828fa9c9bad7cc6a"
   },
   {
    "path": "scripts/19_posthoc_checks.py",
@@ -1176,8 +1209,8 @@
   },
   {
    "path": "scripts/20_iterative_cap.py",
-   "bytes": 31959,
-   "sha256": "99a83f0648e9aac968f6ebf9ee999c3b1484bcbb2860d21e3e43d385dba10446"
+   "bytes": 32828,
+   "sha256": "cea6b89f440470fbd8661fe481b0b60bdba3283bd89268e354cac2b9a0e73723"
   },
   {
    "path": "scripts/_common.py",
@@ -1226,8 +1259,8 @@
   },
   {
    "path": "src/halofs/data/ehaloph_loader.py",
-   "bytes": 11130,
-   "sha256": "cf73bd306620043438c591b74a4b9a0d23c14acd3edc01cb5f81f577f20e0bab"
+   "bytes": 11216,
+   "sha256": "7f2825fed9cf2db8c679d26bae0b3c031bc2c8a6b074a7fabc01f8460be5a284"
   },
   {
    "path": "src/halofs/data/labels.py",
@@ -1296,8 +1329,8 @@
   },
   {
    "path": "src/halofs/optimization/brute_force.py",
-   "bytes": 1321,
-   "sha256": "c39e486cf13e494a76584339d273754bf7476ee93a268abe5335bababa576b36"
+   "bytes": 1588,
+   "sha256": "ea5d13d288527d65eeafdcd74947cfe1e5e83e7fe1082f91b379943a24b1be93"
   },
   {
    "path": "src/halofs/optimization/coverage.py",
@@ -1391,18 +1424,18 @@
   },
   {
    "path": "tests/test_numeric_edges.py",
-   "bytes": 5584,
-   "sha256": "481de5c10c05f1299d655d034322b3b9b7931e50d7b027c3759a45a4629f91df"
+   "bytes": 6513,
+   "sha256": "55cba2d568a40321a972d0095dd7652c0218bf90df2210b3beefbaa210624773"
   },
   {
    "path": "tests/test_posthoc_checks.py",
-   "bytes": 2950,
-   "sha256": "59e9d83a98207d34f6034706ea9f66d96a7753dd1cd742d6441ce1a0e6ed8da1"
+   "bytes": 5232,
+   "sha256": "2316733355095cadafff5531e81ccdd2107593c7f6fa1a37039f528ce6b42b43"
   },
   {
    "path": "tests/test_public_export.py",
-   "bytes": 13068,
-   "sha256": "6513815968ca32fb1e1ea57ff96ce3e31804eb87b9ebecdfbfc3a68b725002d3"
+   "bytes": 14534,
+   "sha256": "1e5b39b11a4d129a6d5d34f9fe0bfa4b06c3ed4e022a513512a10662a3ab51f0"
   },
   {
    "path": "tests/test_relevance_bins.py",

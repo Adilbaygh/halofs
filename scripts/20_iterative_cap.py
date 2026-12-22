@@ -6,10 +6,12 @@ archived analyses with other limits and compares them with the limit 10 of the s
 pre-specified, and no published result is computed from it.
 
 Run:  python scripts/20_iterative_cap.py                 (limits 10 and 200, all stages; about 7 min with 7 processes)
-      python scripts/20_iterative_cap.py --caps 10 50 200 --stages main full --jobs 4
+      python scripts/20_iterative_cap.py --caps 10 50 200 --stages main full --jobs 4 --out local_cap.json
 Needs the two source files (README.md, Source data) and, in results/tables, the archived files of 06_experiments.py,
-11_full_fit.py and 13_ablation_fixed.py. Writes results/tables/iterative_cap.json; run_revision5.sh keeps the printed
-summary in results/logs/rev5_iterative_cap.log.
+11_full_fit.py and 13_ablation_fixed.py. Writes results/tables/iterative_cap.json, the input of Table S11, which holds
+the complete check (all five stages, limits 10 and 200): a run with other limits or only some stages must write to
+another file (--out) and stops otherwise. run_revision5.sh keeps the printed summary in
+results/logs/rev5_iterative_cap.log.
 
 Stages, with the folds, seeds, repeats and settings of the archived runs:
   main      main analysis (06_experiments.py), 15 outer folds, all budgets 1..m;
@@ -17,15 +19,16 @@ Stages, with the folds, seeds, repeats and settings of the archived runs:
   variants  the seven sensitivity variants (06_experiments.py --variant), 15 outer folds each;
   sweep     tau_rho = 0.2, ..., 0.7 (06_experiments.py --tau-rho), 10 outer folds;
   ablation  q, r, pi or |rho| left out (13_ablation_fixed.py), 15 outer folds, k = 2 and 3.
-The inner cross-validation and the classifiers use median and KNN imputation only. They do not depend on the limit and
-are not rerun; the budgets k* are the archived ones.
+The inner cross-validation uses median and KNN imputation only. It does not depend on the limit and is not rerun; the
+budgets k* are the archived ones. The classifiers use median imputation only; they are refitted only for a changed
+choice that falls on the common budget k* of its fold (balanced accuracy, below).
 
 Contents of the JSON file, for every stage:
   * samples: over all distinct samples passed to an imputer, the fewest distinct observed values of a trait, and the
     samples in which a trait has a single distinct observed value and missing entries (iterative imputation can then
     return values that differ from the observed one in the last digits);
   * against_archive: the limit 10 of this run against the archived files. The check passes if no choice differs; the
-    numerical differences are rounding effects of the platform and are recorded only;
+    numerical differences between the computer of the archived run and the computer of this run are recorded only;
   * caps: for every limit, the distinct iterative fits (a fit shared by budgets, thresholds or ablations counts once),
     those that did not meet the stopping criterion (ConvergenceWarning) and those with n_iter_ equal to the limit (a
     fit can also meet the criterion in the last round); the choices that differ from the limit 10; the mean held-out
@@ -520,7 +523,9 @@ def main():
     ap.add_argument("--stages", nargs="+", default=STAGES, choices=STAGES)
     ap.add_argument("--jobs", type=int, default=7, help="number of processes")
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="project root")
-    ap.add_argument("--out", type=Path, default=None, help="default: results/tables/iterative_cap.json of the project")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="default: results/tables/iterative_cap.json of the project (Table S11), which only the complete "
+                         "check (all stages, limits 10 and 200) may write")
     args = ap.parse_args()
     root, caps, stages = args.root.resolve(), sorted({REFERENCE, *args.caps}), [s for s in STAGES if s in args.stages]
     if caps[0] < 1:
@@ -528,6 +533,10 @@ def main():
     if not (root / "src/halofs").is_dir():
         ap.error("--root is not the project root (no src/halofs in it)")
     t0, tables = time.time(), root / "results/tables"
+    path = (args.out or tables / "iterative_cap.json").resolve()
+    if (caps != [REFERENCE, 200] or stages != STAGES) and path == (tables / "iterative_cap.json").resolve():
+        ap.error("results/tables/iterative_cap.json is the input of Table S11 and holds the complete check (all "
+                 "stages, limits 10 and 200); write a run with other limits or stages to another file with --out")
     exp, _ = modules(root)
 
     # data sets, then one task per stage and outer fold, the longest tasks first
@@ -569,7 +578,6 @@ def main():
            "environment": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
                            "scikit-learn": sklearn.__version__, "system": platform.system()},
            "runtime_s": round(time.time() - t0), "stages": out}
-    path = args.out or tables / "iterative_cap.json"
     path.write_text(json.dumps(clean(res), indent=1, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
 
     print(f"Iteration limit of the iterative imputer: {', '.join(map(str, caps))} (published: {REFERENCE})."

@@ -16,7 +16,8 @@ Version 1.0.0 of this repository is archived on Zenodo, doi:
 | `docs/RULES.md` | every computational rule and definition that the manuscript summarises in one line |
 | `MANIFEST.json` | SHA-256 checksums of the repository files, software versions, random seeds, and checksums of the two source-data files |
 | `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S11 cited in the manuscript |
-| `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the manuscript, sheet by sheet |
+| `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the manuscript and Supplementary Tables S4–S10, sheet by sheet |
+| `results/tables/iterative_cap.json` | Table S11: the post hoc check of 10 against 200 rounds of the iterative imputer |
 
 ## Quick start
 

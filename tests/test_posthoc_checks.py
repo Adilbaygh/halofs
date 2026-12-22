@@ -1,6 +1,11 @@
-"""Post hoc checks of the archived results (scripts/19_posthoc_checks.py, RULES.md, rule 28) and the column
-order of the classifier inputs (rule 27)."""
+"""Post hoc checks of the archived results (scripts/19_posthoc_checks.py, RULES.md, rule 28), the column order of
+the classifier inputs (rule 27) and the files of Table S11 (scripts/20_iterative_cap.py, rule 33)."""
 import importlib
+import json
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -60,3 +65,41 @@ def test_upper_tie_break_sums_singleton_scores(monkeypatch):
          "methods": {"midpoint": {"groups": [0, 1], "regret_test": 0.3},
                      "minimax": {"groups": [0, 2], "regret_test": 0.1}}}
     assert posthoc.tie_break(d) == ((0, 2), 0.1)
+
+
+def _run(script, *args, cwd):
+    env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"}
+    return subprocess.run([sys.executable, str(script), *args], capture_output=True, text=True, encoding="utf-8",
+                          env=env, cwd=cwd, timeout=300)
+
+
+@pytest.mark.parametrize("args", [["--caps", "10", "50"], ["--stages", "main"], ["--caps", "200", "500"],
+                                  ["--stages", "main", "full", "--out", "results/tables/iterative_cap.json"]])
+def test_partial_iteration_check_does_not_replace_table_s11(args):
+    """Other limits or only some stages stop before any computation when they would write iterative_cap.json."""
+    path = TABLES / "iterative_cap.json"
+    before = path.read_bytes()
+    run = _run(ROOT / "scripts/20_iterative_cap.py", *args, cwd=ROOT)
+    assert run.returncode == 2
+    assert "iterative_cap.json is the input of Table S11" in run.stderr and "--out" in run.stderr
+    assert path.read_bytes() == before
+
+
+def test_supplement_needs_the_complete_iteration_check(tmp_path):
+    """18_supplementary.py stops if iterative_cap.json is missing or lacks a stage, before it writes anything."""
+    (tmp_path / "scripts").mkdir()
+    for name in ("_common.py", "18_supplementary.py"):
+        shutil.copy(ROOT / "scripts" / name, tmp_path / "scripts" / name)
+    tables = tmp_path / "results/tables"
+    tables.mkdir(parents=True)
+    for name in ("paper_tables.xlsx", "label_checks.json", "posthoc_checks.json"):
+        shutil.copy(TABLES / name, tables / name)
+    script = tmp_path / "scripts/18_supplementary.py"
+    run = _run(script, cwd=tmp_path)
+    assert run.returncode == 1 and "results/tables/iterative_cap.json is missing" in run.stderr
+    check = json.loads((TABLES / "iterative_cap.json").read_text(encoding="utf-8"))
+    del check["stages"]["sweep"]
+    (tables / "iterative_cap.json").write_text(json.dumps(check), encoding="utf-8")
+    run = _run(script, cwd=tmp_path)
+    assert run.returncode == 1 and "does not hold the complete check" in run.stderr
+    assert not list((tmp_path / "results/supplementary").glob("*.docx"))

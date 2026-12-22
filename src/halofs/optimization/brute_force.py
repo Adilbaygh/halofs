@@ -12,7 +12,11 @@ from .coverage import feasible_sets
 
 
 def box_vertices(L: np.ndarray, U: np.ndarray, max_entries: int = 16) -> np.ndarray:
-    """Array of all vertices, with shape (2^(p*m), p, m)."""
+    """All 2^(p*m) assignments of an end point (L or U) to every entry, with shape (2^(p*m), p, m).
+
+    These are the vertices of the box, but an entry with L = U gives the same matrix for both of its end points,
+    so the number of distinct vertices is 2 to the power of the number of entries with L != U (Table S3).
+    """
     p, m = L.shape
     if p * m > max_entries:
         raise ValueError(f"p*m={p*m} is too large (limit {max_entries})")

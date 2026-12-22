@@ -129,6 +129,40 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "files": [
+    "README.md",
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "pyproject.toml",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "results/tables/posthoc_checks.json",
+    "scripts/18_supplementary.py",
+    "scripts/19_posthoc_checks.py",
+    "src/halofs/__init__.py",
+    "src/halofs/optimization/minimax.py",
+    "tests/test_minimax_tiebreak.py",
+    "tests/test_posthoc_checks.py",
+    "tests/test_solver_inputs.py"
+   ],
+   "change": "Release review of 22 December 2026: input checks of the solvers (U is required, a finite nonnegative tolerance, integer group indices; minimax.py) and an exact docstring of the tie rule in R; package version 1.0.0 as in CITATION.cff (pyproject.toml, __init__.py); the tie rule of the post hoc midpoint check stated exactly, the sum of F_U({g}) over the groups of a subset (19_posthoc_checks.py, note to Table S7, RULES.md rules 15 and 28); posthoc_checks.json written with LF line ends (same values); supplement layout (column widths of Table S1, Table S10 on a new page, smaller gaps after tables); README_repro and README (rebuild steps with 19_posthoc_checks.py, reruns with other source files, what the package leaves out); eight new tests (142)",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -211,18 +245,18 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 19529,
-   "sha256": "60aa728c6eb31d2818b347e86cb14476a0d8b4ea00730ed31688d7c050edca95"
+   "bytes": 20150,
+   "sha256": "0664cc0545978e8438f8ed258abcef168095fa6e6ff95884d5f15588fdd6a222"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 17611,
-   "sha256": "5fa94a6fcd1ffa732752f554a5d97d6f853174ccd8422e8604b4180c78971d45"
+   "bytes": 17859,
+   "sha256": "6ef371c92cfd652ee325eb1b451bec10183b41fbb03928e41b6b5251b3c5a427"
   },
   {
    "path": "pyproject.toml",
    "bytes": 598,
-   "sha256": "02a67605535174febef33a03a3ea9cb15ab09c0a8007910da6f73f3c9c98aeef"
+   "sha256": "371fd4ed7bcf1210c7316d72a518d56c3cda92a438d979424cb06c05a8c134c2"
   },
   {
    "path": "requirements-lock.txt",
@@ -356,8 +390,8 @@
   },
   {
    "path": "results/logs/rev5_tests.log",
-   "bytes": 180,
-   "sha256": "26a011280fe35f57c00c93157e4c86e6835c9dca368b0bb5cc0d5d67948c042a"
+   "bytes": 181,
+   "sha256": "8040bae45c270cdf1acc47b5b123fde934598ff3cc974b36f4596bf1068ee43a"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -376,8 +410,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 63999,
-   "sha256": "a2a7e9c0747a524874cadef07dd9b1865468265379017b3dcc07f59a00438bce"
+   "bytes": 64212,
+   "sha256": "102703d1983ad4b275e8a3d68f0b548908d2ca61f743341fdc72e85614d9d90c"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -896,8 +930,8 @@
   },
   {
    "path": "results/tables/posthoc_checks.json",
-   "bytes": 3843,
-   "sha256": "06dc03d1df91eeb48fb512f2fe93d6985ceaa93357bc7a6c785d398fa0164e40"
+   "bytes": 3651,
+   "sha256": "c94f552cd1daee57f4cd0475ccb4cab5b0cf79252cf0c5068bf6126469fb21dc"
   },
   {
    "path": "results/tables/runtime.json",
@@ -991,13 +1025,13 @@
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 35546,
-   "sha256": "6b33997d96f1cfc9e0aa2666e8fce7a96034bc8bc440eaaabe52a3af1ad017e9"
+   "bytes": 35857,
+   "sha256": "7b107b1a250d8ff718b9c2fbe507e130b4e2eaf67a5c93da3533206f90f22021"
   },
   {
    "path": "scripts/19_posthoc_checks.py",
-   "bytes": 9047,
-   "sha256": "fb1911841a49c2efd777caabbce8e670625da3765f972e4007193ac8073ed612"
+   "bytes": 9278,
+   "sha256": "9576304f79f830074c63b8ff23591bb15534f7bd49080e72cc12524a1f9eb4ec"
   },
   {
    "path": "scripts/_common.py",
@@ -1022,7 +1056,7 @@
   {
    "path": "src/halofs/__init__.py",
    "bytes": 261,
-   "sha256": "0837367d10f37153ba0461a160835070b16d9341bb30b8c3aebd90aec72f0dea"
+   "sha256": "1fe96f9e470fa75757566e79ecf5345630b256174f6b3e16bb8e6400ccaa396d"
   },
   {
    "path": "src/halofs/baselines.py",
@@ -1131,8 +1165,8 @@
   },
   {
    "path": "src/halofs/optimization/minimax.py",
-   "bytes": 5278,
-   "sha256": "aab5976e6fb5e95a853135346d3ed6a6fed83286ddc77c95f32bb185929e6aba"
+   "bytes": 5824,
+   "sha256": "291366116cb26abf8e782630bbd28508242129f274be678d3ea38e38aa3ee5fc"
   },
   {
    "path": "src/halofs/pipeline.py",
@@ -1206,13 +1240,13 @@
   },
   {
    "path": "tests/test_minimax_tiebreak.py",
-   "bytes": 667,
-   "sha256": "5c849036b0f489a15ccecf7e6ef38af844d2261d020099438fbe06548556b3a5"
+   "bytes": 678,
+   "sha256": "17b51151e4b0ad29cead97ab108ae42e5c7d0d5f655e1fd1d84c62a55d5e68f9"
   },
   {
    "path": "tests/test_posthoc_checks.py",
-   "bytes": 2372,
-   "sha256": "c86892125fd715175fbfa47913db5d6d3503d09b543d8bfd794ce433fd31eada"
+   "bytes": 2950,
+   "sha256": "59e9d83a98207d34f6034706ea9f66d96a7753dd1cd742d6441ce1a0e6ed8da1"
   },
   {
    "path": "tests/test_public_export.py",
@@ -1241,8 +1275,8 @@
   },
   {
    "path": "tests/test_solver_inputs.py",
-   "bytes": 1794,
-   "sha256": "5857a512ad92ae4dee017277f133ca43a8aaa24ffbce862c412f2a01b961c5a1"
+   "bytes": 2554,
+   "sha256": "a76e10f9eedc8bbb962f36912f5bd159533e9164cb93e703848de2d660d72013"
   },
   {
    "path": "tests/test_taxonomy.py",

@@ -87,7 +87,8 @@ This file lists every rule that the manuscript summarises in one line. Module na
     clipped to [0, 1]. `L = min`, `U = max` over scenarios (`eta = 0`).
 15. **Optimisation**: exact enumeration of all `C(m,k)` subsets; `D(S,T)` by Theorem 1; `R(S) = max_T -D(S,T)`.
     Minimax tie-break: smallest `R`, where values within `1e-12 * max(1, |R_min|)` of the minimum count as
-    equal (they differ only by floating-point rounding; a real difference is never rounded away), then larger
+    equal (so that floating-point rounding does not decide; a real difference below this tolerance would count
+    as a tie as well), then larger
     midpoint score, then lexicographic order of group indices. Maximin and midpoint: first maximiser in
     lexicographic order (`np.argmax`). A separate diagnostic tolerance of 1e-9 lists all tied and near-tied
     optima (`exp_<tag>_details.jsonl`, key `ties`); their effect is analysed in `16_stability_ties.py`
@@ -173,8 +174,10 @@ This file lists every rule that the manuscript summarises in one line. Module na
     `w_j = 1/p`, (a) how often the minimax subset is the set of the `k` groups with the largest upper score
     `F_U({g})` (ties: group order), (b) how often the three interval criteria agree at `k = 1`, (c) the folds in
     which the held-out regret of the minimax subset exceeds `R*` for some held-out matrix, (d) the midpoint ties
-    broken by `F_U({g})` instead of the group order, with the held-out regret of the new choice taken from a method
-    that chose the same groups in that fold, and (e) 95 % confidence intervals of the differences in mean held-out
+    (diagnostic tolerance 1e-9) broken by the largest sum of singleton upper scores, `sum over g in S of F_U({g})`,
+    then by the group order, instead of by the group order alone (this sum counts each group separately and is
+    not the coverage score `F_U(S)`), with the held-out regret of the new choice taken from a method that chose
+    the same groups in that fold, and (e) 95 % confidence intervals of the differences in mean held-out
     regret from the minimax subset, with the variance of the corrected t-test of rule 22.
 29. **Names** (`data/taxonomy.py`, `data/ehaloph_loader.py`): a hybrid written with a separate x or the
     multiplication sign keeps its epithet (`Genus x epithet`) in the TRY binomial, the eHALOPH name and the

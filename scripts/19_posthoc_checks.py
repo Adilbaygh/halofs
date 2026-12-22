@@ -11,9 +11,11 @@ endpoints archived in exp_<tag>_details.jsonl (six decimals) and the uniform wei
   2. k = 1: in how many outer folds the minimax, maximin and midpoint subsets are the same group.
   3. Main analysis, k = 2 and 3: outer folds in which the held-out regret of the minimax subset exceeds R* for
      at least one held-out matrix. Corollary 1 bounds the regret only for matrices inside the training box.
-  4. Main analysis, k = 2 and 3: ties of the midpoint optimum broken by the upper score instead of the group
-     order. The held-out regret of a subset depends only on its groups, so the regret of the new choice is
-     taken from a method that chose the same groups in that fold (the script stops if none did).
+  4. Main analysis, k = 2 and 3: ties of the midpoint optimum broken by the largest sum of the singleton upper
+     scores F_U({g}) over the groups g of the subset (not the coverage score F_U(S)), then by the group order,
+     instead of by the group order alone. The held-out regret of a subset depends only on its groups, so the
+     regret of the new choice is taken from a method that chose the same groups in that fold (the script stops
+     if none did).
   5. Main analysis: mean difference of held-out regret from the minimax subset with its 95 % confidence
      interval from the corrected resampled t-test (Section 4; the p values are those of sheet 4_regret).
 """
@@ -64,7 +66,8 @@ def corrected_ci(diff, n_train, n_test, level=0.95):
 
 
 def tie_break(d):
-    """Midpoint optimum when its ties are broken by the upper score: (groups, held-out regret)."""
+    """Midpoint optimum when its ties are broken by the largest sum of F_U({g}) over the groups g of the
+    subset, then by group order: (groups, held-out regret)."""
     tied = [tuple(sorted(s)) for s in d["ties"]["midpoint"]]
     if groups(d, "midpoint") not in tied:
         raise ValueError(f"{(d['rep'], d['fold'], d['k'])}: archived midpoint subset missing from its ties")
@@ -154,7 +157,7 @@ def checks():
 def main():
     out = checks()
     path = T / "posthoc_checks.json"
-    path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("\n->", path.relative_to(ROOT).as_posix())
 
 

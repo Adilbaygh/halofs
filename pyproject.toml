@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "halofs"
-version = "0.1.0"
+version = "1.0.0"
 description = "Minimax regret selection of trait groups from uncertain data (salt tolerance classification)"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=2.1", "scikit-learn>=1.4", "pyyaml>=6.0", "openpyxl>=3.1", "joblib>=1.3"]

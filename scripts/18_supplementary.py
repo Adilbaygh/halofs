@@ -129,7 +129,9 @@ def table(df, nd=None, widths=None, size=8):
     for row in t.rows:
         for j, wd in enumerate(widths):
             row.cells[j].width = Mm(wd)
-    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    gap = doc.add_paragraph().paragraph_format
+    gap.space_after = Pt(0)
+    gap.line_spacing = Pt(4)
     return t
 
 
@@ -191,7 +193,7 @@ ex = pd.DataFrame(LJ["records_excluded_list"])
 ex = ex[["species", "token", "mM", "exclusion", "in_matched"]]
 ex.columns = ["eHALOPH species", "Recorded value", "mM", "Rule", "Matched to TRY"]
 ex["Matched to TRY"] = ex["Matched to TRY"].map({True: "yes", False: "no"})
-table(ex, nd={"mM": 0})
+table(ex, nd={"mM": 0}, widths=[65, 42, 28, 44, 40])
 
 # ---------------------------------------------------------------- S2
 heading("Table S2. Label checks and alternative labelling rules")
@@ -366,15 +368,17 @@ note("Nogueira (d = 5): trait universe of the five traits that pass the observat
 if PH:
     t2, t3 = PH["main"]["2"]["midpoint_ties"], PH["main"]["3"]["midpoint_ties"]
     r2, r3 = t2["mean_heldout_regret_e3"], t3["mean_heldout_regret_e3"]
-    note(f"Post hoc (scripts/19_posthoc_checks.py): breaking the midpoint ties by the upper score F_U({{g}}) instead of "
-         f"the group order changes the midpoint subset in {t2['folds_choice_changed']} folds at k = 2 and "
+    note(f"Post hoc (scripts/19_posthoc_checks.py): breaking the midpoint ties by the largest sum of the upper scores "
+         f"F_U({{g}}) of the groups g in the subset, then by the group order, instead of by the group order alone, "
+         f"changes the midpoint subset in {t2['folds_choice_changed']} folds at k = 2 and "
          f"{t3['folds_choice_changed']} at k = 3 (the new subset is the minimax subset in "
          f"{t2['folds_new_choice_equals_minimax']} and {t3['folds_new_choice_equals_minimax']} of the 15 folds) and "
          f"lowers the mean held-out regret of the midpoint subset from {r2['midpoint']:.3f} to "
          f"{r2['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 2 and from {r3['midpoint']:.3f} to "
          f"{r3['midpoint_upper_tie_break']:.3f} ×10^−3 at k = 3 (minimax subset: {r2['minimax']:.3f} and "
          f"{r3['minimax']:.3f}), removing {100 * t2['share_of_gap_removed']:.1f} % and "
-         f"{100 * t3['share_of_gap_removed']:.1f} % of the gap.")
+         f"{100 * t3['share_of_gap_removed']:.1f} % of the gap. The sum counts each group separately; it is not the "
+         f"coverage score F_U(S).")
 if "5b_ties" in PT:
     t = PT["5b_ties"].copy()
     t = t[t.k.isin([2, 3]) & (t.criterion != "minimax_R_only")]
@@ -465,7 +469,8 @@ if "9_synthetic" in PT or "10_regimes" in PT:
 
 # ---------------------------------------------------------------- S10
 if "6_sensitivity" in PT:
-    heading("Table S10. Sensitivity variants (LR at the common budget; held-out regret at k = 2 and 3, stability at k = 2)")
+    h = heading("Table S10. Sensitivity variants (LR at the common budget; held-out regret at k = 2 and 3, stability at k = 2)")
+    h.paragraph_format.page_break_before = True
     t = PT["6_sensitivity"].copy()
     ab = {"minimax": "MM", "maximin": "MX", "midpoint": "MD", "mrmr_g": "mRG", "mrmr": "mR", "random": "rand", "all": "all"}
     keep = ["Variant", "Species", "Classes", "m", "k_star_counts"]

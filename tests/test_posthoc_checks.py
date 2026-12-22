@@ -49,3 +49,14 @@ def test_main_selections_are_in_ascending_order():
     sel = pd.read_csv(TABLES / "exp_main_selections.csv")
     order = sel.features.map(lambda f: [int(x) for x in f.strip("[]").split(",") if x.strip()])
     assert order.map(lambda f: f == sorted(f)).all()
+
+
+def test_upper_tie_break_sums_singleton_scores(monkeypatch):
+    """Rule 28(d): the sum of F_U({g}) picks (0, 2); the coverage score F_U(S) ties both subsets (0.9)."""
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    posthoc = importlib.import_module("19_posthoc_checks")
+    d = {"U": [[1.0, 0.1, 0.6], [0.8, 0.1, 0.7]],
+         "ties": {"midpoint": [[0, 1], [0, 2]]},
+         "methods": {"midpoint": {"groups": [0, 1], "regret_test": 0.3},
+                     "minimax": {"groups": [0, 2], "regret_test": 0.1}}}
+    assert posthoc.tie_break(d) == ((0, 2), 0.1)

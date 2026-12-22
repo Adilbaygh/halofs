@@ -42,3 +42,23 @@ def test_invalid_weights_are_rejected(w):
 def test_invalid_subsets_are_rejected(S):
     with pytest.raises(ValueError, match="distinct groups"):
         regret_of(S, L, U, W, 2)
+
+
+def test_interval_calls_require_upper_bounds():
+    for call in (lambda: solve_minimax_regret(L, None, W, 2), lambda: solve_midpoint(L, None, W, 2),
+                 lambda: regret_of((0, 1), L, None, W, 2)):
+        with pytest.raises(ValueError, match="U is required"):
+            call()
+    assert solve_maximin(L, W, 2)[0] in solve_minimax_regret(L, U, W, 2).sets
+
+
+@pytest.mark.parametrize("tol", [np.nan, np.inf, -1e-6])
+def test_invalid_solver_tolerance(tol):
+    with pytest.raises(ValueError, match="tol"):
+        solve_minimax_regret(L, U, W, 2, tol=tol)
+
+
+@pytest.mark.parametrize("g", [0.5, True, "0"])
+def test_invalid_group_index_type(g):
+    with pytest.raises(ValueError, match="integer group indices"):
+        regret_of((g,), L, U, W, 2)

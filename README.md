@@ -64,7 +64,8 @@ whether the code reads the same data as in the published run (for TRY, also the 
 anew), and `OTHER_INPUTS=1 bash run_revision5.sh` (in Git Bash on Windows,
 `OTHER_INPUTS=1 PYTHON=.venv/Scripts/python.exe PYTHONUTF8=1 bash run_revision5.sh`) reruns everything with these
 files and records them in the manifest of the exported package (`raw_inputs_used`). Results computed from other
-data can differ from the published ones.
+data can differ from the published ones. Use a fresh copy of the repository for each run with other files,
+because a rerun overwrites the published results; `docs/README_repro.md` says which checks then stop.
 
 Two derived files that hold the species-level eHALOPH values of all matched species,
 `results/tables/species_table.csv` and `results/tables/label_checks.xlsx`, are not included either, because

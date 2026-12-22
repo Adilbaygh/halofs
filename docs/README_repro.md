@@ -94,7 +94,10 @@ Without the source data, the tables, figures and supplement can be rebuilt from 
 
 ```bash
 python scripts/verify_public_results.py
-python scripts/16_stability_ties.py --tag main && python scripts/07_paper_tables.py && python scripts/18_supplementary.py
+python scripts/16_stability_ties.py --tag main
+python scripts/07_paper_tables.py
+python scripts/19_posthoc_checks.py
+python scripts/18_supplementary.py
 ```
 
 ### Checking inputs and creating an archive
@@ -109,7 +112,12 @@ the same data as in the published run (for TRY, also when only the archive diffe
 `OTHER_INPUTS=1 bash run_revision5.sh` runs the check in this form, then everything else, and passes the option
 on to `17_export_package.py`, which records the files in the export section of the package manifest
 (`raw_inputs_used`; `raw_inputs_verified` is then true only if the code read the same data as in the published
-run). Results computed from other data can differ from the published ones.
+run). Results computed from other data can differ from the published ones. Use a fresh copy of the repository
+for each run with other source files: a rerun overwrites the published results in `results/`,
+`run_revision5.sh` starts with the tests, and some of them check the published values
+(`tests/test_posthoc_checks.py`). With other data, `19_posthoc_checks.py` can also stop: it takes the
+held-out regret of the subset chosen by its midpoint tie rule from a method that chose the same groups in
+that fold, and stops if no method did.
 
 `python scripts/verify_public_results.py` needs no source data. It reads the published fold-level files,
 checks the row partitions of the folds, recomputes the balanced accuracy of the non-random selectors from the
@@ -120,7 +128,9 @@ with uniform weights; it does not retrain models, check genus membership or reco
 published results into `results/package/halofs_reproducibility_package/`, with a dated ZIP beside it and a
 `MANIFEST.json` that lists every packaged file; the export section of that manifest records the software and
 whether the source data were checked (`raw_inputs_verified`; without the source data the export still works).
-The package leaves out the source data, the two species-level tables and every species name. It includes
+The package leaves out the two source-data files, the two species-level tables and the species names of the
+fold-level predictions and splits; the 21 eHALOPH values quoted with their species (see "Source data") are
+in it. It includes
 `LICENSE`, `README.md` and `CITATION.cff`, so it names the authors: it is not a copy for double-blind review.
 `run_revision5.sh` passes `--from-rerun`, which records the environment of the new run. `--private` builds a
 separate local copy with the two species-level tables; `06_experiments.py --private-species` writes, for the

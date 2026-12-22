@@ -325,6 +325,31 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "files": [
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/logs/rev5_tests.log",
+    "scripts/17_export_package.py",
+    "tests/test_public_export.py"
+   ],
+   "change": "Review of commit 3cf6064 (23 December 2026): 17_export_package.py stops with exit code 2, before the previous export is replaced, when a file listed in MANIFEST.json is missing or, without --from-rerun, differs in size or SHA-256 checksum (RULES.md, rule 34; 4 new tests, 228 in all); RULES.md rule 6 also names macro-F1 and the held-out box coverage among the uses of the outer test labels; README_repro.md describes the check. rev5_tests.log written again; no result file changed.",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -409,13 +434,13 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 28052,
-   "sha256": "952090789eb9035f5454c166af18425cbc585f52fbb427c62ec98f327ad12777"
+   "bytes": 28378,
+   "sha256": "e0be711347082a12ca0d540a537af4fd85e9b84f7646a80535e3054745bac310"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 28205,
-   "sha256": "03d7d27b46a1b5525143f434af5a768c8f8a367ce0a8e3dd4aa82a5eb04fecb7"
+   "bytes": 28990,
+   "sha256": "56794e2987557415f0aa8f3e7453588788a877d16cfe5c3f923e6ac13f56af35"
   },
   {
    "path": "pyproject.toml",
@@ -560,7 +585,7 @@
   {
    "path": "results/logs/rev5_tests.log",
    "bytes": 341,
-   "sha256": "47ba5196b871fda1bbe83ade9f2a0cbc2b0178c36e096e75473797bd4f418218"
+   "sha256": "3ede1ab3f1699523ac64828d854681c8d90d58211c1a8140b5bcfc62420d4aba"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -1194,8 +1219,8 @@
   },
   {
    "path": "scripts/17_export_package.py",
-   "bytes": 11191,
-   "sha256": "4c5a379d23aedcc2a8961cad9e9d2d57040b85829ae600833990882d28aa5b43"
+   "bytes": 12557,
+   "sha256": "bdc199f49088c49c08ae72ff631419f4a82447cc0471b3405c1fea47a658b3be"
   },
   {
    "path": "scripts/18_supplementary.py",
@@ -1434,8 +1459,8 @@
   },
   {
    "path": "tests/test_public_export.py",
-   "bytes": 14534,
-   "sha256": "1e5b39b11a4d129a6d5d34f9fe0bfa4b06c3ed4e022a513512a10662a3ab51f0"
+   "bytes": 18014,
+   "sha256": "d56255f98f8dfa9951cc9f25e614c2cd62c9f0c74ec628750c77a2de1c1f511f"
   },
   {
    "path": "tests/test_relevance_bins.py",

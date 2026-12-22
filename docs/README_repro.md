@@ -32,7 +32,7 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the paper, sheet by sheet: unrounded where they are computed from the CSV files (except the column `BA` of sheets `2_main_by_k` and `3_table1_budgets`, a text "mean ± SD" with 3 decimals; sheet `3_table1_budgets` also gives the unrounded mean as `BA_mean`), and with the rounding of the source where they are read from a JSON summary (for example, the stability indices with 4 decimals from `exp_<tag>_meta.json` and the regrets with 6 decimals from `ablation_fixed.json`); the Section 2.1 counts are in `label_checks.json` and the run times in `runtime.json` |
 | `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S11 cited in the manuscript (`18_supplementary.py`) |
 | `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`), and again on 22 December 2026, with the reference of all six traits taken over the same outer folds as the methods at each `k` (`RULES.md`, rule 31) |
-| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, the new `rev5_public_check.log` of that review, `rev5_tests.log` and `rev5_result_audit.log`, written again on 22 December 2026 with the new tests, and `rev5_posthoc.log` and `rev5_label_checks.log` of 22 December 2026, and `rev5_iterative_cap.log` of the fourth review of that day (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
+| `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, the new `rev5_public_check.log` of that review, `rev5_result_audit.log`, written again on 22 December 2026 with the new tests, `rev5_posthoc.log` and `rev5_label_checks.log` of 22 December 2026, `rev5_iterative_cap.log` of the fourth review of that day, and `rev5_tests.log`, written again on 23 December 2026 (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
 
 ## Source data (not redistributed)
 
@@ -143,7 +143,10 @@ fold-level predictions and splits, and it gives no eHALOPH value with its specie
 the `.py` files of `src/` and `tests/` and the `rev5_*.log` files only if `MANIFEST.json` lists them, so a local
 file that is not part of the archive stays out; it prints the names it leaves out. It includes
 `LICENSE`, `README.md` and `CITATION.cff`, so it names the authors: it is not a copy for double-blind review.
-`run_revision5.sh` passes `--from-rerun`, which records the environment of the new run. `--private` builds a
+Before the previous export is replaced, every file listed in `MANIFEST.json` must exist and have the size and
+SHA-256 checksum recorded there; otherwise the script stops with exit code 2 and exports nothing.
+`run_revision5.sh` passes `--from-rerun`, which records the environment of the new run and checks only that the
+listed files exist, since a new computation changes some of them. `--private` builds a
 separate local copy with the two species-level tables; `06_experiments.py --private-species` writes, for the
 variant and settings given, a local row-to-name map, `data/interim/<tag>/fold_species_names.json`, which no
 export includes.

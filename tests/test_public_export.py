@@ -185,8 +185,9 @@ def test_raw_inputs_need_one_record_per_setting(tmp_path, settings):
         inputs.verify_inputs(tmp_path, allow_absent=True)
 
 
-def _project_copy(tmp_path, monkeypatch, *options):
-    """A project root for export.main(): the published MANIFEST.json, configuration and scripts, and fixture files."""
+def _project_copy(tmp_path, monkeypatch, *options, extra=()):
+    """A project root for export.main(): the published configuration and scripts, fixture files and the extra files
+    named, and a MANIFEST.json with the published keys whose file list describes these files."""
     root = SCRIPTS.parent
     monkeypatch.setattr(export, "ROOT", tmp_path)
     monkeypatch.setattr(sys, "argv", ["17_export_package.py", "--public", *options])
@@ -208,18 +209,32 @@ def _project_copy(tmp_path, monkeypatch, *options):
         for suffix in export.SUFFIXES:
             row = {"predictions.csv": PRED, "splits.json": json.dumps([SPLIT])}.get(suffix, "fixture")
             (tmp_path / "results/tables" / f"exp_{variant}_{suffix}").write_text(row)
+    for rel in extra:
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("fixture\n")
+    manifest = json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))
+    manifest["files"] = [{"path": p.relative_to(tmp_path).as_posix(), "bytes": p.stat().st_size,
+                          "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                         for p in sorted(tmp_path.rglob("*")) if p.is_file() and p.name != "MANIFEST.json"]
+    (tmp_path / "MANIFEST.json").write_text(json.dumps(manifest))
     return root
+
+
+def _other_raw_inputs(tmp_path):
+    """Other versions of both source files, under the names that configs/default.yaml gives."""
+    config = yaml.safe_load((tmp_path / "configs/default.yaml").read_text(encoding="utf-8"))["data"]
+    raw = [tmp_path / config[key] for key in inputs.KEYS]
+    raw[0].parent.mkdir(parents=True, exist_ok=True)
+    _zip(raw[0], "Dataset/Species_mean_traits.xlsx", b"fixture")
+    raw[1].write_text("fixture")
+    return raw
 
 
 @pytest.mark.parametrize("other", [False, True])
 def test_package_root_and_manifest(tmp_path, monkeypatch, other):
     root = _project_copy(tmp_path, monkeypatch, *["--allow-other-inputs"] * other)
-    config = yaml.safe_load((tmp_path / "configs/default.yaml").read_text(encoding="utf-8"))["data"]
-    raw = [tmp_path / config[key] for key in inputs.KEYS]
     if other:  # other versions of both source files
-        raw[0].parent.mkdir(parents=True, exist_ok=True)
-        _zip(raw[0], "Dataset/Species_mean_traits.xlsx", b"fixture")
-        raw[1].write_text("fixture")
+        raw = _other_raw_inputs(tmp_path)
     export.main()
     [archive] = (tmp_path / "results/package").glob("*.zip")
     with zipfile.ZipFile(archive) as z:
@@ -245,12 +260,12 @@ def test_package_root_and_manifest(tmp_path, monkeypatch, other):
 def test_public_package_takes_only_listed_code_and_logs(tmp_path, monkeypatch, capsys):
     """--public exports a .py file of src/ or tests/ and a rev5_*.log file only if MANIFEST.json lists it, and
     prints the names of the others."""
-    root = _project_copy(tmp_path, monkeypatch)
-    listed = {f["path"] for f in json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["files"]}
     kept = ["src/halofs/__init__.py", "tests/conftest.py", "results/logs/rev5_main.log"]
     local = ["src/halofs/local_check.py", "tests/test_local.py", "results/logs/rev5_local.log"]
+    root = _project_copy(tmp_path, monkeypatch, extra=kept)
+    listed = {f["path"] for f in json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["files"]}
     assert set(kept) <= listed and not set(local) & listed
-    for rel in kept + local:
+    for rel in local:
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text("fixture\n")
     export.main()
@@ -260,6 +275,55 @@ def test_public_package_takes_only_listed_code_and_logs(tmp_path, monkeypatch, c
     assert set(kept) <= names and not set(local) & names
     printed = capsys.readouterr().out
     assert "Left out, not listed in MANIFEST.json" in printed and all(rel in printed for rel in local)
+
+
+def _previous_export(tmp_path):
+    """A file of an earlier export, which a refused export must leave as it was."""
+    old = tmp_path / "results/package/halofs_reproducibility_package/MANIFEST.json"
+    old.parent.mkdir(parents=True)
+    old.write_text("previous export")
+    return old
+
+
+@pytest.mark.parametrize("change", ["missing module", "other size", "same size, other bytes"])
+def test_export_stops_when_a_listed_file_is_missing_or_changed(tmp_path, monkeypatch, capsys, change):
+    """A module listed in MANIFEST.json that is missing, or a result file changed after the archive, stops the export
+    with exit code 2 before the previous export is replaced (without the check the module was left out silently and
+    the changed file was packaged with a new checksum, so that the package agreed with its own manifest)."""
+    module, result = "src/halofs/__init__.py", "results/tables/exp_main_folds.csv"
+    _project_copy(tmp_path, monkeypatch, extra=[module])
+    old = _previous_export(tmp_path)
+    if change == "missing module":
+        (tmp_path / module).unlink()
+    else:
+        (tmp_path / result).write_text("fixture, changed" if change == "other size" else "fixturE")
+    with pytest.raises(SystemExit) as stopped:
+        export.main()
+    assert stopped.value.code == 2
+    expected = f"{module} missing" if change == "missing module" else f"{result} differs"
+    assert expected in capsys.readouterr().err
+    assert old.read_text() == "previous export"
+    assert not list((tmp_path / "results/package").glob("*.zip"))
+
+
+def test_rerun_export_needs_the_listed_files_but_not_their_checksums(tmp_path, monkeypatch, capsys):
+    """--from-rerun (a new computation) packages a changed result with its new checksum, but a listed module that is
+    missing still stops the export."""
+    module, result = "src/halofs/__init__.py", "results/tables/exp_main_folds.csv"
+    _project_copy(tmp_path, monkeypatch, "--from-rerun", "--allow-other-inputs", extra=[module])
+    _other_raw_inputs(tmp_path)
+    (tmp_path / result).write_text("rerun")
+    export.main()
+    [archive] = (tmp_path / "results/package").glob("*.zip")
+    with zipfile.ZipFile(archive) as z:
+        man = json.loads(z.read("halofs_reproducibility_package/MANIFEST.json"))
+    assert man["export"]["from_full_rerun"]
+    assert {"path": result, "bytes": 5, "sha256": hashlib.sha256(b"rerun").hexdigest()} in man["files"]
+    (tmp_path / module).unlink()
+    with pytest.raises(SystemExit) as stopped:
+        export.main()
+    assert stopped.value.code == 2 and f"{module} missing" in capsys.readouterr().err
+    assert archive.exists()
 
 
 def test_manifest_check(tmp_path):

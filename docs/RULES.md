@@ -58,7 +58,8 @@ This file lists every rule that the manuscript summarises in one line. Module na
    All preprocessing, grouping, representatives, `pi`, intervals, `k` selection and classifier fitting use
    only the training part. Apart from the stratified split itself, which uses the labels of all species to
    balance the classes across folds, as any stratified cross-validation does, outer test labels are used only
-   for the final evaluation (BA, held-out regret).
+   for the final evaluation: BA, macro-F1 (kept in the fold files, not reported in the manuscript) and the
+   held-out regret and box coverage of rule 21.
 7. Fold seed `s = 42 + 100*rep + fold`; `pi` bootstrap uses `s`, scenario bootstrap `s+1`, held-out
    scenarios `s+7`, random baseline subsets `default_rng(s)` (outer) and `default_rng(s+12345)` (inner).
    Fold and inner-split membership is stored in `results/tables/exp_<tag>_splits.json`. Row numbers index
@@ -294,3 +295,12 @@ This file lists every rule that the manuscript summarises in one line. Module na
     holds the complete check (all five stages, limits 10 and 200): the script stops before any computation if
     a run with other limits or only some stages would write to it (such a run takes `--out`), and
     `18_supplementary.py` stops if the file is missing or incomplete.
+
+## 9. Check added on 23 December 2026
+
+34. **Export check** (`17_export_package.py`): before `results/package/` is replaced, every file listed in
+    `MANIFEST.json` must exist and, without `--from-rerun`, have the size and SHA-256 checksum recorded there;
+    otherwise the script stops with exit code 2 and leaves the previous export as it was. Until then a missing
+    module of `src/` was left out without a message, and a result file changed after the archive was packaged
+    with its new checksum, so that the package agreed with its own manifest. After a new computation
+    (`--from-rerun`, passed by `run_revision5.sh`) only the presence of the listed files is checked.

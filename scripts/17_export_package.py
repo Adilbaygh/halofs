@@ -7,6 +7,9 @@ not part of the archive is not exported (the names left out are printed).
 --from-rerun is used by run_revision5.sh for a new computation.
 --allow-other-inputs accepts source files other than the published snapshots (scripts/verify_inputs.py) and
 records them in the export section (raw_inputs_used); run_revision5.sh passes it when OTHER_INPUTS=1.
+Before the old export is replaced, every file listed in MANIFEST.json must exist and, without --from-rerun, have the
+size and SHA-256 checksum recorded there; otherwise the script stops with exit code 2 and leaves results/package as it
+was, so that a missing module or a changed result cannot enter a package whose own manifest would then agree with it.
 The public licence and citation identify the authors. This is not a blind-review archive.
 """
 import argparse
@@ -95,6 +98,20 @@ def copy_without_species(src, dst):
     dst.write_text(json.dumps(splits), encoding="utf-8")
 
 
+def reference_problems(reference, from_rerun):
+    """Files listed in the reference MANIFEST.json that are missing or, unless the export follows a new computation
+    (--from-rerun), differ from the recorded size and SHA-256 checksum (RULES.md, rule 34)."""
+    problems = []
+    for rec in reference.get("files", []):
+        path = ROOT / rec["path"]
+        if not path.is_file():
+            problems.append(f"{rec['path']} missing")
+        elif not from_rerun and (("bytes" in rec and path.stat().st_size != rec["bytes"])
+                                 or sha256(path) != rec["sha256"]):
+            problems.append(f"{rec['path']} differs")
+    return problems
+
+
 def environment():
     versions = {}
     for name in PACKAGES:
@@ -123,6 +140,11 @@ def main():
     except (OSError, ValueError, TypeError, KeyError) as exc:
         ap.error(f"Input verification failed: {exc}")
     reference = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
+    problems = reference_problems(reference, args.from_rerun)
+    if problems:
+        more = f" and {len(problems) - 5} more" if len(problems) > 5 else ""
+        ap.error("files listed in MANIFEST.json are missing or changed, so nothing was exported and the previous "
+                 f"export is kept: {', '.join(problems[:5])}{more}")
     out = ROOT / "results/package"
     pkg = out / ("halofs_reproducibility_package" if public else "halofs_private")
     if pkg.exists():

@@ -33,11 +33,38 @@ On Windows, in PowerShell, create the environment with `python -m venv .venv` an
 `.venv\Scripts\python.exe scripts\verify_public_results.py`. The full rerun needs bash: in Git Bash (part of Git for
 Windows), run `PYTHON=.venv/Scripts/python.exe PYTHONUTF8=1 bash run_revision5.sh` in the repository folder.
 
-The full rerun needs the two source-data files in `data/raw/`. They are not part of this repository;
-`docs/README_repro.md` gives their sources, versions and file names, and `MANIFEST.json` their checksums;
-`scripts/verify_inputs.py` checks both files against these checksums, and `run_revision5.sh` runs that check
-before it writes anything. A rerun writes into `results/` and overwrites the published files there; `git status`
-shows what changed, and `git checkout -- results` restores the published files.
+The full rerun also needs the two source-data files described in the next section. A rerun writes into
+`results/` and overwrites the published files there; `git status` shows what changed, and
+`git checkout -- results` restores the published files.
+
+## Source data for a full rerun
+
+The two source-data files are not part of this repository, but both can be downloaded free of charge;
+`docs/README_repro.md`, "Source data", gives their versions and how to cite them.
+
+1. TRY: register (free) on the TRY website, https://www.try-db.org, and sign in. In the TRY File Archive,
+   https://www.try-db.org/TryWeb/Data.php, download dataset No. 81, "The global spectrum of plant form and
+   function" (Díaz et al., 2022, doi: 10.17871/TRY.81); downloading means accepting TRY's terms of use. Put the
+   zip file in `data/raw/` without unpacking it: the code reads the table `Dataset/Species_mean_traits.xlsx` in it.
+2. eHALOPH: open https://ehaloph.uc.pt/listplants with no search filter, click "Export", choose the separator
+   "Tab" in the "Export Plant Data" window and click "Export" again. Put the downloaded text file in `data/raw/`;
+   it is tab-separated, whatever its extension. If the export of the whole list fails, try again. Our export of
+   4 December 2026 has 1,305 records.
+3. Rename the two files to the names that `configs/default.yaml` gives (`try_file`, `ehaloph_file`), that is,
+   `Try202612413937480_Dataset.zip` and `plant-data_2026-12-04.csv`, the names of the files of the published run.
+4. `python scripts/verify_inputs.py` checks that the two files are the files of the published run (sizes and
+   SHA-256 checksums in `MANIFEST.json`, `raw_inputs`); `run_revision5.sh` runs this check before it writes
+   anything.
+
+eHALOPH is revised from time to time, and a new TRY download need not be the same file byte for byte, so your
+files can differ from those of the published run. Such files can be used under the names of step 3 or under
+their own names, written into `configs/default.yaml`, with the option `--allow-other-inputs`:
+`python scripts/verify_inputs.py --allow-other-inputs` gives the size and SHA-256 checksum of each file and says
+whether the code reads the same data as in the published run (for TRY, also the same table in an archive packed
+anew), and `OTHER_INPUTS=1 bash run_revision5.sh` (in Git Bash on Windows,
+`OTHER_INPUTS=1 PYTHON=.venv/Scripts/python.exe PYTHONUTF8=1 bash run_revision5.sh`) reruns everything with these
+files and records them in the manifest of the exported package (`raw_inputs_used`). Results computed from other
+data can differ from the published ones.
 
 Two derived files that hold the species-level eHALOPH values of all matched species,
 `results/tables/species_table.csv` and `results/tables/label_checks.xlsx`, are not included either, because

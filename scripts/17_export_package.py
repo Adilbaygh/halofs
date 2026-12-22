@@ -3,6 +3,8 @@
 Default and --public remove species-level tables and names in prediction/split files.
 --private is explicit and requires the two raw inputs and private tables.
 --from-rerun is used by run_revision5.sh for a new computation.
+--allow-other-inputs accepts source files other than the published snapshots (scripts/verify_inputs.py) and
+records them in the export section (raw_inputs_used); run_revision5.sh passes it when OTHER_INPUTS=1.
 The public licence and citation identify the authors. This is not a blind-review archive.
 """
 import argparse
@@ -106,10 +108,14 @@ def main():
     mode.add_argument("--public", action="store_true", help="omit species names from predictions/splits (default)")
     mode.add_argument("--private", action="store_true", help="include private derived data for local use only")
     ap.add_argument("--from-rerun", action="store_true", help="record the environment of a fresh full run")
+    ap.add_argument("--allow-other-inputs", action="store_true",
+                    help="accept other versions of the source files and record them (raw_inputs_used)")
     args = ap.parse_args()
     public = not args.private
+    inputs = []
     try:
-        verified = verify_inputs(ROOT, allow_absent=public and not args.from_rerun)
+        verified = verify_inputs(ROOT, allow_absent=public and not args.from_rerun,
+                                 allow_other=args.allow_other_inputs, report=inputs)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         ap.error(f"Input verification failed: {exc}")
     reference = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
@@ -161,13 +167,15 @@ def main():
         for key in ("updated", "retained_reference_files"):
             if key in reference:
                 manifest[key] = reference[key]
+    export = {"date": args.date.isoformat(), "environment": environment(),
+              "from_full_rerun": args.from_rerun, "raw_inputs_verified": verified,
+              "reference_manifest_sha256": sha256(ROOT / "MANIFEST.json")}
+    if args.allow_other_inputs:
+        export["raw_inputs_used"] = inputs
     manifest.update(public=public, config="configs/default.yaml",
                     left_out_with_public={"files": [f"results/tables/{f}" for f in EHALOPH_VALUE_FILES],
                                           "fields": {f"results/tables/exp_*{s}": k for s, k in SPECIES_FIELDS.items()}},
-                    export={"date": args.date.isoformat(), "environment": environment(),
-                            "from_full_rerun": args.from_rerun, "raw_inputs_verified": verified,
-                            "reference_manifest_sha256": sha256(ROOT / "MANIFEST.json")},
-                    missing_expected_files=[])
+                    export=export, missing_expected_files=[])
     files = [{"path": p.relative_to(pkg).as_posix(), "bytes": p.stat().st_size, "sha256": sha256(p)}
              for p in sorted(pkg.rglob("*")) if p.is_file()]
     manifest["files"] = files

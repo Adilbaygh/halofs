@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
+import yaml
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -74,10 +75,68 @@ def test_verify_reference_inputs(tmp_path):
         inputs.verify_inputs(tmp_path, allow_absent=True)
 
 
-def test_package_root_and_manifest(tmp_path, monkeypatch):
+def _zip(path, member, data, year=2026):
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(zipfile.ZipInfo(member, (year, 12, 4, 0, 0, 0)), data)
+
+
+def test_verify_other_inputs(tmp_path, capsys):
+    """Other versions of the source files: described, accepted only with allow_other."""
+    member, table = "Dataset/Species_mean_traits.xlsx", b"table"
+    _zip(tmp_path / "a.zip", member, table)
+    (tmp_path / "b").write_bytes(b"b")
+
+    def record(name, **extra):
+        data = (tmp_path / name).read_bytes()
+        return {"file": name, "source": "fixture", "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                **extra}
+
+    digest = {"name": member, "bytes": len(table), "sha256": hashlib.sha256(table).hexdigest()}
+    (tmp_path / "MANIFEST.json").write_text(json.dumps({"raw_inputs": [record("a.zip", table=digest), record("b")]}))
+    cfg = tmp_path / "configs"
+    cfg.mkdir()
+    (cfg / "default.yaml").write_text("data: {try_file: new.zip, ehaloph_file: b}\n")
+    with pytest.raises(ValueError, match="configured inputs"):
+        inputs.verify_inputs(tmp_path)  # without allow_other, only the published names
+    (tmp_path / "b").unlink()
+    assert inputs.verify_inputs(tmp_path, allow_absent=True, allow_other=True) is False
+    (tmp_path / "b").write_bytes(b"b")
+    with pytest.raises(FileNotFoundError, match="new.zip"):
+        inputs.verify_inputs(tmp_path, allow_absent=True, allow_other=True)
+    (tmp_path / "new.zip").write_bytes((tmp_path / "a.zip").read_bytes())  # the published archive, renamed
+    report = []
+    assert inputs.verify_inputs(tmp_path, allow_other=True, report=report) is True
+    assert [r["published_file"] for r in report] == ["a.zip", "b"] and "published_table" not in report[0]
+    _zip(tmp_path / "new.zip", member, table, year=2027)  # the same table in an archive packed anew
+    report = []
+    assert inputs.verify_inputs(tmp_path, allow_other=True, report=report) is True
+    assert report[0]["published_file"] is None and report[0]["published_table"] is True
+    assert "is the published table" in capsys.readouterr().out
+    (tmp_path / "b").write_bytes(b"c")  # a newer export under the same name
+    report = []
+    assert inputs.verify_inputs(tmp_path, allow_other=True, report=report) is False
+    assert report[1] == {"setting": "ehaloph_file", "file": "b", "bytes": 1,
+                         "sha256": hashlib.sha256(b"c").hexdigest(), "published_file": None}
+    assert "b (ehaloph_file): 1 bytes" in capsys.readouterr().out
+    _zip(tmp_path / "new.zip", member, b"other table")
+    report = []
+    assert inputs.verify_inputs(tmp_path, allow_other=True, report=report) is False
+    assert report[0]["published_table"] is False
+    _zip(tmp_path / "new.zip", "Dataset/other.xlsx", table)
+    with pytest.raises(ValueError, match="cannot read"):
+        inputs.verify_inputs(tmp_path, allow_other=True)
+    (cfg / "default.yaml").write_text("data: {try_file: t.xlsx, ehaloph_file: b}\n")
+    (tmp_path / "t.xlsx").write_bytes(table)  # the table itself instead of the archive
+    report = []
+    inputs.verify_inputs(tmp_path, allow_other=True, report=report)
+    assert report[0]["published_table"] is True
+
+
+@pytest.mark.parametrize("other", [False, True])
+def test_package_root_and_manifest(tmp_path, monkeypatch, other):
     root = SCRIPTS.parent
     monkeypatch.setattr(export, "ROOT", tmp_path)
-    monkeypatch.setattr(sys, "argv", ["17_export_package.py", "--public"])
+    monkeypatch.setattr(sys, "argv", ["17_export_package.py", "--public"] + ["--allow-other-inputs"] * other)
     for rel in ("configs/default.yaml", "MANIFEST.json", "scripts/07_paper_tables.py",
                 "scripts/18_supplementary.py", "scripts/verify_inputs.py", "scripts/17_export_package.py"):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -96,16 +155,29 @@ def test_package_root_and_manifest(tmp_path, monkeypatch):
         for suffix in export.SUFFIXES:
             row = {"predictions.csv": PRED, "splits.json": json.dumps([SPLIT])}.get(suffix, "fixture")
             (tmp_path / "results/tables" / f"exp_{variant}_{suffix}").write_text(row)
+    config = yaml.safe_load((tmp_path / "configs/default.yaml").read_text(encoding="utf-8"))["data"]
+    raw = [tmp_path / config[key] for key in inputs.KEYS]
+    if other:  # other versions of both source files
+        raw[0].parent.mkdir(parents=True, exist_ok=True)
+        _zip(raw[0], "Dataset/Species_mean_traits.xlsx", b"fixture")
+        raw[1].write_text("fixture")
     export.main()
     [archive] = (tmp_path / "results/package").glob("*.zip")
     with zipfile.ZipFile(archive) as z:
         base = "halofs_reproducibility_package/"
         man = json.loads(z.read(base + "MANIFEST.json"))
         assert man["public"] and not man["export"]["raw_inputs_verified"]
+        used = man["export"].get("raw_inputs_used")
+        if other:
+            assert [u["file"] for u in used] == [p.name for p in raw]
+            assert not any(u["published_file"] or u.get("published_table") for u in used)
+        else:
+            assert used is None
         assert man["raw_inputs"] == json.loads((root / "MANIFEST.json").read_text())["raw_inputs"]
         names = {rec["path"] for rec in man["files"]}
         assert {"LICENSE", "CITATION.cff", "scripts/07_paper_tables.py", "scripts/18_supplementary.py",
                 "scripts/verify_inputs.py", "configs/default.yaml", "results/tables/paper_tables.xlsx"} <= names
         assert not set(man["left_out_with_public"]["files"]) & names
+        assert not {n for n in names if n.startswith("data/raw/")} - {"data/raw/README.md"}
         for rec in man["files"]:
             assert hashlib.sha256(z.read(base + rec["path"])).hexdigest() == rec["sha256"]

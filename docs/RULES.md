@@ -330,7 +330,13 @@ published rows of Tables S12 and S14 from the archive (rule 43).
     `k < m` (all 40 of the main analysis); the 3 others, all at `k = 2` with `m = 4` (`ssd_combined`, `cap2000`,
     `thr_lo`), are listed in Table S13. With `L = 0` UB-rank is a minimax subset for `k = 1` and `k = m - 1` (Remark 1
     of the manuscript); the largest training lower bound was 0.0024 in the main analysis and 0.0023-0.0046 over the
-    eight data sets.
+    eight data sets, yet at `k = 2` all 259 training entries of the main analysis with `u_jg > 0` had `l_jg > 0`
+    before rounding (mean `l_jg/u_jg` 0.011; `r24_lower_bounds.csv`). Tables S5 and S10 give UB-rank rows
+    (`r24_ubrank_budgets.csv`, `r24_ubrank_variants.csv`): its BA and held-out regret are the archived values of the
+    minimax subset in the same fold, budget and classifier plus the difference between UB-rank and the minimax subset
+    in the rerun (0 wherever UB-rank chose the minimax subset), at the archived common `k*` and at its own `k*` chosen
+    in the rerun (the reruns chose another common `k*` than the archived run in one outer fold of `thr_lo`; the
+    archived one is kept); its stability is that of its subsets in the reruns.
 36. **TRY aggregation** (`r24_try_rows.py`, `r24_experiments.py --try-rows`): the main analysis repeated with two
     other ways of combining TRY rows (rule 1): `median_rows` (`--try-rows median`), the median of each trait over the
     rows of a binomial, and `median_names` (`--try-rows median-names`), the median over the rows of all TRY binomials
@@ -361,8 +367,14 @@ published rows of Tables S12 and S14 from the archive (rule 43).
     only reflects its tie rule.
 40. **Synthetic regimes with UB-rank** (`21_synthetic_regimes_ubrank.py`): the 27 regimes of
     rule 25 rerun with the same replicates, random streams and selector settings and UB-rank added; `--check`
-    compares the five published selectors with `synthetic_regimes.csv` (on Linux the same choices, and values
-    within 1e-16). It writes
+    compares the five published selectors with `synthetic_regimes.csv` in the regimes and replicates run and stops
+    before writing anything if a row or a flag differs, a balanced accuracy differs by more than 1e-9, a number of
+    any selector is missing or infinite, or a selection differs in more pairs of replicate and budget than
+    `--max-pairs` allows (default 0; 10 in `run_r24.sh`; on Windows 11, rounding at a quantile bin edge changed the
+    selection in 3 of the 2,160 pairs, `README_repro.md`). It lists these pairs, does not compare there what depends
+    on the selection (regret, BA, `hit_AB`, `pop_optimal` and the `diff_*` flags), records the largest difference of
+    the other numbers, which can exceed rounding on another system, and stops on them only when `--tol` is given (on
+    Linux: the same choices, and values within 1e-16). It writes
     `synthetic_regimes_ubrank.json` and `_summary.csv`; its per-replicate file `synthetic_regimes_ubrank.csv`
     (3.5 MB, about 30 minutes on 4 cores) is not archived. In these regimes the lower bounds are positive
     (`l/u` about 0.06 at `k = 2`).
@@ -371,12 +383,20 @@ published rows of Tables S12 and S14 from the archive (rule 43).
     from near zero to about half the upper bounds), 1,000 replicates each, seed 20261223; true regret of the
     minimax, UB-rank, maximin and midpoint subsets for a known coefficient matrix, and box regret (eq. (11)).
     The first 50 replicates of every regime are recomputed with `halofs.optimization`, and the run stops on any
-    difference. Table S16.
+    difference; halofs chose the same subsets in all 3,200, but in 552 of them every lower bound was 0, so that all
+    subsets tie for maximin. Each replicate therefore also records whether the optimum of each criterion is tied
+    (several subsets within 1e-12 of it; for the minimax subset before and after its midpoint-score rule; for UB-rank
+    its `k`-th and `(k+1)`-th single-group upper scores) and whether every lower bound is 0; the summary gives these
+    shares, the share of replicates in which a selector's box regret exceeds `R*` and the two-sided p value of the
+    paired t-test behind each 95 % interval, and `regime_tests` in the JSON file counts the regimes with a significant
+    difference, unadjusted (the interval excludes 0) and after Holm's correction over the 64 regimes of each
+    comparison. Table S16.
 42. **Paired differences** (`23_synthetic_paired_ci.py`): from `synthetic_regimes.csv` (rule 25), the
     mean paired difference in population regret between each method and the minimax subset, overall and per
     regime, with stratified bootstrap (10,000 draws, replicates resampled within regimes) and t intervals; from
     the per-replicate file of rule 40, the same for UB-rank (skipped when that file is absent). `--check` compares a
-    rerun with the archived files. Table S15.
+    rerun with the archived files (largest difference `--tol`, default 1e-9); part 2 passes only where the rerun of
+    rule 40 gives the archived selections (not on Windows 11, `README_repro.md`). Table S15.
 43. **Archived and rerun values in Tables S12-S16** (`18_supplementary.py`): the rows of the published analysis
     in Tables S12 and S14 repeat the archived values (sheets `4_regret`, `5_stability` and `11_coverage` of
     `paper_tables.xlsx` and `posthoc_checks.json`), and the other rows come from the reruns of rules 35-39. The

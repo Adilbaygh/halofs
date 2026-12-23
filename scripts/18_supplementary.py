@@ -6,12 +6,13 @@ and iterative_cap.json from 20_iterative_cap.py, for Table S11) and the small ex
 run_toy_example.py). Version 1.1.0 adds Tables S12-S16: Tables S12-S14 from the r24_*.csv and r24_try_rows.json
 files that r24_supplement_tables.py writes from results/r24/, Table S15 from the files of
 21_synthetic_regimes_ubrank.py and 23_synthetic_paired_ci.py, and Table S16 from those of
-22_interval_box_simulation.py. The manuscript cites the post hoc checks and Tables S11-S16, so the script stops if
-posthoc_checks.json or a file of Tables S12-S16 is missing or if iterative_cap.json is missing or does not hold the
-complete check (all five stages, limits 10 and 200).
+22_interval_box_simulation.py; it also adds the UB-rank rows of Tables S5 and S10 (r24_ubrank_budgets.csv and
+r24_ubrank_variants.csv). The manuscript cites the post hoc checks and Tables S11-S16, so the script stops, before
+it writes anything, if posthoc_checks.json or a file of the UB-rank rows or of Tables S12-S16 is missing or if
+iterative_cap.json is missing or does not hold the complete check (all five stages, limits 10 and 200).
 Only public files are read, so the script also runs in the public package. Values are rounded once, here
-(the BA "mean ± SD" text of Table S5 once, in 07_paper_tables.py); values that the scripts store rounded
-(the stability indices in exp_<tag>_meta.json, the ablation and synthetic JSON summaries) are shown with
+(the BA "mean ± SD" text of Table S5 once, in 07_paper_tables.py or r24_supplement_tables.py); values that the
+scripts store rounded (the stability indices in exp_<tag>_meta.json, the ablation and synthetic JSON summaries) are shown with
 their stored decimals, except that Tables S4 and S10 round stability to 2 decimals.
 No author names are written (so the file is also suitable for double-blind review).
 
@@ -55,6 +56,14 @@ def required(name, script, complete=lambda d: True):
     return data
 
 
+def required_csv(name, script):
+    """A result table that the manuscript cites (Tables S5, S10, S12-S16): stop with a clear message if it is missing."""
+    path = T / name
+    if not path.is_file():
+        raise SystemExit(f"results/tables/{name} is missing: run python scripts/{script} first")
+    return pd.read_csv(path)
+
+
 # Post hoc checks (19_posthoc_checks.py) and the check of the iteration limit of the iterative imputer
 # (20_iterative_cap.py, Table S11: all five stages, limits 10 and 200).
 PH = required("posthoc_checks.json", "19_posthoc_checks.py")
@@ -62,6 +71,10 @@ IC = required("iterative_cap.json", "20_iterative_cap.py",
               lambda d: d.get("reference_cap") == 10 and d.get("caps") == [10, 200]
               and set(d.get("stages", {})) == {"main", "full", "variants", "sweep", "ablation"}
               and all(set(s.get("caps", {})) == {"10", "200"} for s in d["stages"].values()))
+# UB-rank (version 1.1.0) in the main analysis and the variants: rows of Tables S5 and S10 (r24_supplement_tables.py)
+UBB = required_csv("r24_ubrank_budgets.csv", "r24_supplement_tables.py")
+UBV = required_csv("r24_ubrank_variants.csv", "r24_supplement_tables.py")
+UB_MAIN = UBV.set_index("Variant").loc["main"]
 LC = {"units": pd.DataFrame(LJ["units"]), "alternative_rules": pd.DataFrame(LJ["alternatives"])}   # counts only
 TRAIT = {"plant_height": "height", "seed_mass": "seed mass", "leaf_area": "leaf area", "lma": "LMA",
          "leaf_n": "leaf nitrogen", "stem_density": "SSD"}
@@ -340,6 +353,14 @@ if "7_tau_rho" in PT:
 # ---------------------------------------------------------------- S5
 heading("Table S5. Balanced accuracy at the common and own budgets, tests against chance and paired differences")
 t = PT["3_table1_budgets"].copy()
+parts = []   # UB-rank (version 1.1.0) after the minimax row of each classifier and budget
+for (clf_, budget_), g in t.groupby(["clf", "budget"], sort=False):
+    i = list(g["method"]).index("Minimax regret") + 1
+    u = UBB[(UBB.clf == clf_) & (UBB.budget == budget_)]
+    if len(u) != 1:
+        raise SystemExit(f"r24_ubrank_budgets.csv: one UB-rank row expected for {clf_}, {budget_}")
+    parts += [g.iloc[:i], u, g.iloc[i:]]
+t = pd.concat(parts, ignore_index=True)
 t["clf"] = t["clf"].map({"logreg": "LR", "rf": "RF"})
 t["k_star_counts"] = t["k_star_counts"].map(kstar_text)
 t = t[["clf", "budget", "method", "BA", "p_vs_chance", "diff_vs_minimax_common", "p_vs_minimax_common", "diff_vs_all",
@@ -350,11 +371,22 @@ table(t, nd={"p vs 1/3 (one-sided)": 3, "p": 3, "p ": 3, "Difference from minima
              "Difference from all six": 4})
 pf = PT["3b_paired_folds_logreg_common"].copy()
 formula = pf["test_formula"].iloc[0]
+u5 = UBB[(UBB.clf == "logreg") & (UBB.budget == "common")].iloc[0]
+n5, f5 = int(u5["folds_same_BA_as_minimax_common"]), int(u5["n_folds"])
+ub5_folds = f"all {f5}" if n5 == f5 else f"{n5} of the {f5}"
+ub5_cases = (f"it chose the minimax subset in all {int(UB_MAIN['cases'])} fold-budget cases, so its BA is that of "
+             "the minimax subset at the same k" if int(UB_MAIN["cases_ubrank_differs"]) == 0 else
+             f"it chose another subset than the minimax subset in {int(UB_MAIN['cases_ubrank_differs'])} of the "
+             f"{int(UB_MAIN['cases'])} fold-budget cases")
 note("Common budget: the k* selected by inner cross-validation for the minimax subset with LR, applied to every "
      "selector; own budget: every selector and classifier choose their own k* in the same inner folds (smallest k "
      "within 0.02 of the best inner BA); k* (folds) lists each chosen k* with its number of outer folds. The "
      "own-budget minimax rows are compared with minimax at the common budget, which for LR is the same "
-     "selection in every fold. Test: " + formula + ". Per-fold BA of LR at the common budget:")
+     "selection in every fold. Test: " + formula + ". UB-rank (version 1.1.0; scripts/r24_supplement_tables.py, "
+     "results/tables/r24_ubrank_budgets.csv) is the upper-bound ranking of Table S13 in the rerun of the main "
+     f"analysis (results/r24/), at the archived common k* or at its own k* chosen in the rerun; {ub5_cases}, and its "
+     f"BA of LR at the common budget equals that of the minimax subset in {ub5_folds} folds below. Per-fold BA of LR "
+     "at the common budget:")
 cols = ["rep", "fold", "n_train", "n_test", "k_star"] + [c for c in pf.columns if c in
                                                          ("Minimax regret", "Maximin", "Midpoint", "mRMR-G", "mRMR",
                                                           "Random", "All six traits")]
@@ -446,7 +478,13 @@ note("Nogueira (d = 5): trait universe of the five traits that pass the observat
      "representative). Tie-breaking: the midpoint "
      "optimum was tied in some folds, and the deterministic rule returns the first tied subset in the order of the "
      "groups; 'random' draws one tied optimum uniformly (1,000 draws), 'orderings' applies the deterministic rule under "
-     "all 720 orderings of the traits.")
+     "all 720 orderings of the traits."
+     + (f" UB-rank, the upper-bound ranking of Table S13 (version 1.1.0), chose the minimax subset in all "
+        f"{int(UB_MAIN['cases'])} fold-budget cases of the main analysis, so its stability equals that of the "
+        "minimax subset." if int(UB_MAIN["cases_ubrank_differs"]) == 0 else
+        f" UB-rank, the upper-bound ranking of Table S13 (version 1.1.0), chose another subset than the minimax "
+        f"subset in {int(UB_MAIN['cases_ubrank_differs'])} of the {int(UB_MAIN['cases'])} fold-budget cases of the "
+        "main analysis."))
 t2, t3 = PH["main"]["2"]["midpoint_ties"], PH["main"]["3"]["midpoint_ties"]
 r2, r3 = t2["mean_heldout_regret_e3"], t3["mean_heldout_regret_e3"]
 note(f"Post hoc (scripts/19_posthoc_checks.py): breaking the midpoint ties by the largest sum of the upper scores "
@@ -559,7 +597,11 @@ if "6_sensitivity" in PT:
     h = heading("Table S10. Sensitivity variants (LR at the common budget; held-out regret at k = 2 and 3, stability at k = 2)")
     h.paragraph_format.page_break_before = True
     t = PT["6_sensitivity"].copy()
-    ab = {"minimax": "MM", "maximin": "MX", "midpoint": "MD", "mrmr_g": "mRG", "mrmr": "mR", "random": "rand", "all": "all"}
+    if sorted(UBV["Variant"]) != sorted(t["Variant"]):
+        raise SystemExit("r24_ubrank_variants.csv: other data sets than sheet 6_sensitivity")
+    t = t.merge(UBV, on="Variant", how="left", validate="one_to_one")   # UB-rank, version 1.1.0
+    ab = {"minimax": "MM", "ubrank": "UB", "maximin": "MX", "midpoint": "MD", "mrmr_g": "mRG", "mrmr": "mR",
+          "random": "rand", "all": "all"}
     keep = ["Variant", "Species", "Classes", "m", "k_star_counts"]
     keep += [f"BA_{m}" for m in ab if f"BA_{m}" in t]
     keep += [f"p_{m}" for m in ab if f"p_{m}" in t]
@@ -569,19 +611,31 @@ if "6_sensitivity" in PT:
     ren.update({f"BA_{m}": f"BA {a}" for m, a in ab.items()})
     ren.update({f"p_{m}": f"p {a}" for m, a in ab.items()})
     t1 = t1.rename(columns=ren)
-    note("Part 1: BA and one-sided p values against chance (1/3) by the corrected resampled t-test for the seven feature "
-         "sets (MM minimax, MX maximin, MD midpoint, mRG mRMR-G, mR mRMR, rand random, all six traits); k* (folds) "
-         "lists each chosen k* with its number of outer folds.")
-    table(t1, nd={c: 3 for c in t1.columns if c.startswith(("BA", "p "))})
+    other_k = [f"{n} outer fold{'s' if n > 1 else ''} of {v}"
+               for v, n in zip(UBV["Variant"], UBV["folds_rerun_other_k_star"]) if n]
+    note("Part 1: BA and one-sided p values against chance (1/3) by the corrected resampled t-test for the eight feature "
+         "sets (MM minimax, UB UB-rank, MX maximin, MD midpoint, mRG mRMR-G, mR mRMR, rand random, all six traits); "
+         "k* (folds) lists each chosen k* with its number of outer folds. UB-rank, the upper-bound ranking of Table S13 "
+         "(version 1.1.0; scripts/r24_supplement_tables.py, results/tables/r24_ubrank_variants.csv), comes from the "
+         "reruns of results/r24/ at the archived k*: its BA and held-out regret are the archived values of the minimax "
+         "subset plus the difference between UB-rank and the minimax subset in the rerun, which is 0 wherever it chose "
+         f"the minimax subset (all but {int(UBV['cases_ubrank_differs'].sum())} of the {int(UBV['cases'].sum())} "
+         "fold-budget cases)."
+         + (" The reruns chose another common k* than the archived runs in " + " and ".join(other_k) + "."
+            if other_k else ""))
+    table(t1, nd={c: 3 for c in t1.columns if c.startswith(("BA", "p "))}, size=7)
     t2 = pd.DataFrame({"Variant": t["Variant"]})
     for k in (2, 3):
-        for m in ["minimax", "maximin", "midpoint", "mrmr_g", "mrmr"]:
+        for m in ["minimax", "ubrank", "maximin", "midpoint", "mrmr_g", "mrmr"]:
             c = f"regret_k{k}_{m}"
-            if c in t:
+            if m == "ubrank":   # stored x1e-3
+                t2[f"k={k} {ab[m]}"] = t[f"{c}_e3"]
+            elif c in t:
                 t2[f"k={k} {ab[m]}"] = 1e3 * t[c]
         if f"best_other_k{k}" in t:
             t2[f"k={k} best other"] = t[f"best_other_k{k}"]
-    note("Part 2: mean held-out regret (×10^-3) over the outer folds; 'best other' is the competitor with the smallest regret.")
+    note("Part 2: mean held-out regret (×10^-3) over the outer folds; 'best other' is the one of maximin, midpoint, "
+         "mRMR-G and mRMR with the smallest regret.")
     table(t2, nd={c: 3 for c in t2.columns})
     t3 = pd.DataFrame({"Variant": t["Variant"]})
     # d: the traits of the stability universe (06_experiments.py extends the candidates of the full data by any
@@ -589,7 +643,7 @@ if "6_sensitivity" in PT:
     uni = {v: json.loads((T / f"exp_{v}_meta.json").read_text(encoding="utf-8"))["stability_universe"]
            for v in t["Variant"]}
     t3["d"] = [len(uni[v]) for v in t["Variant"]]
-    for m in ["minimax", "maximin", "midpoint", "mrmr_g", "mrmr"]:
+    for m in ["minimax", "ubrank", "maximin", "midpoint", "mrmr_g", "mrmr"]:
         for ix, nm in (("nogueira", "Nogueira"), ("sechidis", "Sechidis")):
             c = f"{ix}_d5_k2_{m}"
             if c in t:
@@ -600,7 +654,8 @@ if "6_sensitivity" in PT:
              for v in t["Variant"] if set(uni[v]) - set(base)]
     note(f"Part 3: stability at k = 2: Nogueira and Sechidis indices on the d traits of the stability universe, the "
          f"{words.get(len(base), len(base))} candidate traits of the full data (d = {len(base)}), extended by any trait "
-         "that was selected in an outer fold" + (": " + "; ".join(wider) if wider else "") + ".")
+         "that was selected in an outer fold" + (": " + "; ".join(wider) if wider else "")
+         + "; UB-rank over its subsets in the reruns.")
     table(t3, nd={c: 2 for c in t3.columns if c != "d"})
     pv = t1[[c for c in t1.columns if c.startswith("p ")]].to_numpy(dtype=float)
     n_tests, (n_sets, n_feats) = int(np.isfinite(pv).sum()), pv.shape
@@ -800,14 +855,6 @@ PUB = {"Minimax regret": "minimax", "Maximin": "maximin", "Midpoint": "midpoint"
 TOL_REGRET, TOL_STAB = 0.005, 1e-3   # x1e-3 for held-out regret; stability indices (stored with 4 decimals)
 
 
-def required_csv(name, script):
-    """A result table that the manuscript cites (Tables S12-S16): stop with a clear message if it is missing."""
-    path = T / name
-    if not path.is_file():
-        raise SystemExit(f"results/tables/{name} is missing: run python scripts/{script} first")
-    return pd.read_csv(path)
-
-
 def archived(k):
     """Published values at budget k: mean held-out and box regret x1e-3 (Table 2, sheet 4_regret) and stability
     of the minimax subset (Table S7, sheet 5_stability, d = 5)."""
@@ -891,6 +938,10 @@ ho_lo = int((UX["heldout_regret_ubrank_e3"] < UX["heldout_regret_minimax_e3"] - 
 ho_hi = int((UX["heldout_regret_ubrank_e3"] > UX["heldout_regret_minimax_e3"] + 1e-9).sum())
 mk = sorted({(int(a), int(b)) for a, b in zip(UX["m"], UX["k"])})
 lb = UC.set_index("data_set")["largest_lower_bound"]
+LB = required_csv("r24_lower_bounds.csv", "r24_supplement_tables.py").set_index("k")   # main analysis, published box
+lb2 = LB.loc[2]
+lb2_text = (f"all {int(lb2['entries_u_positive'])}" if int(lb2["lower_bounds_positive"]) == int(lb2["entries_u_positive"])
+            else f"{int(lb2['lower_bounds_positive'])} of the {int(lb2['entries_u_positive'])}")
 note("Post hoc check, not pre-specified (scripts/r24_experiments.py --upper-ranking and r24_supplement_tables.py; "
      "results/tables/r24_ubrank_counts.csv and r24_ubrank_cases.csv; RULES.md, rule 35). UB-rank selects the k groups "
      "with the largest upper scores F_U({g}) = Σ_j w_j u_jg, ties to the smaller group index; by Remark 1 it is a "
@@ -903,7 +954,10 @@ note("Post hoc check, not pre-specified (scripts/r24_experiments.py --upper-rank
      + f"; it had the higher box regret in {box_hi} of them, as the minimax subset minimizes it, and a held-out regret "
      f"lower in {ho_lo} and higher in {ho_hi}. The largest training lower bound l_jg of any fold and budget was "
      f"{fmt(float(lb.get('main', np.nan)), 4)} in the main analysis and {fmt(float(lb.min()), 4)}–"
-     f"{fmt(float(lb.max()), 4)} over the eight data sets, so the boxes are close to the setting L = 0 of Remark 1.")
+     f"{fmt(float(lb.max()), 4)} over the eight data sets, so the boxes are close to the setting L = 0 of Remark 1, "
+     f"although the lower bounds are not 0: at k = 2 in the main analysis, {lb2_text} training entries with u_jg > 0 "
+     f"had l_jg > 0 before rounding, and l_jg/u_jg averaged {fmt(float(lb2['l_over_u_mean']), 3)} over the folds "
+     "(results/tables/r24_lower_bounds.csv).")
 u13 = UC.rename(columns={"data_set": "Data set", "outer_folds": "Outer folds", "cases_k_below_m": "Cases with k < m",
                          "ubrank_differs": "UB-rank differs", "largest_lower_bound": "Largest l_jg"})
 table(u13, nd={"Largest l_jg": 4})
@@ -988,6 +1042,7 @@ lowest = {b: all(row["MM"] < row[AB6[m]] for _, row in g[g.k.isin([2, 3])].iterr
           for b, g in s14.groupby("Box")}
 ub14 = [f"{row['Box']} at k = {row['k']} ({row['UB']:.3f} against {row['MM']:.3f})"
         for _, row in s14[s14.k.isin([2, 3])].iterrows() if abs(row["UB"] - row["MM"]) > 1e-6]
+no_mx = [b for b, g in s14.groupby("Box", sort=False) if g[g.k.isin([2, 3])][AB6["maximin"]].isna().any()]
 note("Post hoc checks, not pre-specified (Section 4 of the manuscript; scripts/r24_experiments.py, "
      "r24_calibration.py and r24_supplement_tables.py; results/tables/r24_box_coverage.csv and r24_box_selection.csv; "
      "RULES.md, rules 37-39). The outer folds, groups and selectors are those of the main analysis. Miller–Madow: "
@@ -1006,7 +1061,9 @@ note("Post hoc checks, not pre-specified (Section 4 of the manuscript; scripts/r
      "R*: minimax regret of the box; the last column counts folds in which the held-out regret of the minimax subset "
      "exceeded R* for at least one held-out matrix (Corollary 1 bounds it only inside the box). The published rows "
      "repeat Table S6 (sheets 4_regret and 11_coverage of paper_tables.xlsx; the rerun differs by at most "
-     f"{gap14['entries']:.4f} in a share and {gap14['R*']:.4f} ×10^−3 in R*); Held-out / training is new.")
+     f"{gap14['entries']:.4f} in a share and {gap14['R*']:.4f} ×10^−3 in R*); Held-out / training is new. The checks "
+     "ran on Windows 11; on another computer the bounds can differ in the last digits (docs/README_repro.md), which "
+     "can move single held-out entries or matrices across the box boundary and change these counts slightly.")
 table(c14, nd={"Mean η": 4, "Entries inside, %": 1, "Entries above u, %": 1, "Entries below l, %": 1,
                "Held-out / training": 2, "Mean R* ×10^−3": 2})
 note("Part 2, selections: outer folds in which each interval criterion chose another subset than with the published "
@@ -1021,6 +1078,8 @@ note("Part 2, selections: outer folds in which each interval criterion chose ano
      + "; ".join(f"{b} {v:.3f}" for b, v in stab.items()) + ". The minimax subset had a lower mean held-out regret "
      "than maximin, midpoint, mRMR-G and mRMR at k = 2 and 3 with every box" + (
          "" if all(lowest.values()) else " except " + ", ".join(b for b, v in lowest.items() if not v))
+     + (" (with " + " and ".join(no_mx) + " only than the last three, as maximin was not evaluated there)"
+        if no_mx else "")
      + "; that of UB-rank was the same" + (" except with " + ", ".join(ub14) if ub14 else "") + ".")
 table(s14, nd={**{AB6[m]: 3 for m in MN6}, "Nogueira, MM": 3, "Sechidis, MM": 3})
 
@@ -1035,12 +1094,19 @@ UO = required_csv("synthetic_regimes_ubrank_paired_overall.csv", "23_synthetic_p
 UR = required_csv("synthetic_regimes_ubrank_paired_by_regime.csv", "23_synthetic_paired_ci.py")
 SU = required("synthetic_regimes_ubrank.json", "21_synthetic_regimes_ubrank.py")
 chk = SU["check_against_published"]
+# The largest difference of the numbers that 21_ --check compares; a rerun on another system lists under
+# other_selection the selections that rounding changed (--max-pairs; RULES.md, rule 40), and the note names them.
+largest = max(float(chk[c]) for c in ("pop_regret", "BA", "width", "two_eps", "pop_entries_in_box", "hit_AB"))
+other = chk.get("other_selection", [])
+same = "the published selectors gave the archived results" + (
+    f" except in {len({(o['regime'], o['rep'], o['k']) for o in other})} pairs of replicate and budget, where "
+    f"rounding changed {len(other)} selections" if other else "")
 excl = {m: int(sum(excludes_zero(a, b) for a, b in zip(PR[PR.k == 2][f"diff_{m}_lo"], PR[PR.k == 2][f"diff_{m}_hi"])))
         for m in ("maximin", "midpoint", "mrmr_g", "mrmr")}
 note("Post hoc analysis, not pre-specified (scripts/23_synthetic_paired_ci.py on the published per-replicate file "
      "results/tables/synthetic_regimes.csv; UB-rank from scripts/21_synthetic_regimes_ubrank.py, which reran the 27 "
-     "regimes with UB-rank added: the published selectors gave the archived results, largest difference "
-     f"{max(v for v in chk.values()):.1e}; RULES.md, rules 40 and 42). Population regret ×10^−3 over all replicates "
+     f"regimes with UB-rank added: {same}, largest difference {largest:.1e}; RULES.md, rules 40 and 42). "
+     "Population regret ×10^−3 over all replicates "
      "(40 per regime, 1,080 per k); a paired difference is a selector's population regret minus that of the minimax "
      "subset in the same replicate, so a positive difference favours the minimax subset. Overall intervals: "
      "percentile intervals of the mean from 10,000 stratified bootstrap draws (replicates resampled within each "
@@ -1068,6 +1134,8 @@ table(t15, nd={"Population regret ×10^−3": 4, "Difference ×10^−3": 4})
 u2 = UO[UO.k == 2].iloc[0]
 note(f"At k = 2 the per-regime bootstrap intervals (10,000 draws; Part 2) excluded zero in {excl['maximin']} regimes "
      f"for maximin, {excl['midpoint']} for midpoint, {excl['mrmr_g']} for mRMR-G and {excl['mrmr']} for mRMR. "
+     "In a rerun on Windows 11, rounding at a quantile bin edge changed the maximin subset of one replicate at k = 2 "
+     "(README_repro.md), and the interval of maximin minus the minimax subset at k = 2 in Part 1 then included zero. "
      f"UB-rank differed from the minimax subset in {int(UO[UO.k == 1].iloc[0]['ubrank_differs'])} and "
      f"{int(u2['ubrank_differs'])} of the {int(u2['replicates']):,} replicates at k = 1 and 2; at k = 2 its box "
      f"regret was higher in all {int(u2['box_diff_pos'])} differing replicates (by "
@@ -1075,8 +1143,10 @@ note(f"At k = 2 the per-regime bootstrap intervals (10,000 draws; Part 2) exclud
      f"{fmt(float(u2['BA_diff']), 4)} on average. The training lower bounds were positive in "
      f"{100 * float(u2['L_pos_share']):.2f} % of the entries with u_jg > 0 (at least "
      f"{100 * float(u2['L_pos_min']):.1f} % in every replicate); l_jg/u_jg averaged {fmt(float(u2['l_over_u_mean']), 3)} "
-     f"(replicate means {fmt(float(u2['l_over_u_min']), 3)}–{fmt(float(u2['l_over_u_max']), 3)}), unlike the main "
-     "analysis, where nearly all lower bounds are 0 (Table S13). Part 2, the 27 regimes at k = 2 (n training size, "
+     f"(replicate means {fmt(float(u2['l_over_u_min']), 3)}–{fmt(float(u2['l_over_u_max']), 3)}), against "
+     f"{fmt(float(lb2['l_over_u_mean']), 3)} in the main analysis at k = 2, where {lb2_text} lower bounds with "
+     f"u_jg > 0 were positive before rounding but at most {fmt(float(lb2['l_max']), 4)} (Table S13). Part 2, the 27 "
+     "regimes at k = 2 (n training size, "
      "missing A the missing rate of the strongest block; MM minimax, MX maximin, MD midpoint, mRG mRMR-G, mR mRMR; "
      "differences ×10^−3 with bootstrap 95 % intervals; the k = 1 rows are in "
      "results/tables/synthetic_regimes_paired_by_regime.csv):")
@@ -1105,10 +1175,32 @@ table(t15c.reset_index(drop=True), nd={"missing A": 2, "signal": 1, "UB − MM":
 h = heading("Table S16. Simulation at the level of the interval box: the minimax subset against UB-rank, maximin "
             "and the midpoint subset in 64 regimes (post hoc analysis)")
 h.paragraph_format.page_break_before = True
-BJ = required("interval_box_simulation.json", "22_interval_box_simulation.py")
+BJ = required("interval_box_simulation.json", "22_interval_box_simulation.py",
+              lambda d: "regime_tests" in d and "verified_checks_L_zero" in d)
 BX = required_csv("interval_box_simulation_summary.csv", "22_interval_box_simulation.py")
-sig = {m: (int((BX[f"diff_{m}_lo"] > 0).sum()), int((BX[f"diff_{m}_hi"] < 0).sum()))
-       for m in ("ubrank", "maximin", "midpoint")}
+CMP = ("ubrank", "maximin", "midpoint")
+
+
+def holm_reject(p, alpha=0.05):
+    """Holm's step-down rejections at family-wise level alpha (as in 22_interval_box_simulation.py)."""
+    p = np.asarray(p, dtype=float)
+    reject = np.zeros(len(p), dtype=bool)
+    for i, j in enumerate(np.argsort(p, kind="stable")):
+        if p[j] > alpha / (len(p) - i):
+            break
+        reject[j] = True
+    return reject
+
+
+sig, holm16 = {}, {}
+for m in CMP:   # significant regimes: the t 95 % interval excludes 0; Holm over the 64 regimes of each comparison
+    d, holm16[m] = BX[f"diff_{m}_pct"], holm_reject(BX[f"p_{m}"])
+    sig[m] = {"unadjusted": {"minimax_better": int((BX[f"diff_{m}_lo"] > 0).sum()),
+                             "minimax_worse": int((BX[f"diff_{m}_hi"] < 0).sum())},
+              "holm": {"minimax_better": int((holm16[m] & (d > 0)).sum()),
+                       "minimax_worse": int((holm16[m] & (d < 0)).sum())}}
+    if any(sig[m][x] != BJ["regime_tests"][m][x] for x in ("unadjusted", "holm")):
+        raise SystemExit(f"interval_box_simulation.json: the significant regimes of {m} differ from the summary")
 spread = sorted(BJ["by_spread"], key=float, reverse=True)
 note("Post hoc analysis, not pre-specified (scripts/22_interval_box_simulation.py, seed "
      f"{BJ['seed']}; results/tables/interval_box_simulation.json and interval_box_simulation_summary.csv; RULES.md, "
@@ -1120,44 +1212,75 @@ note("Post hoc analysis, not pre-specified (scripts/22_interval_box_simulation.p
      "z, e ~ N(0, 1), and the box L = min_b a(b), U = max_b a(b) (eq. (3) with η = 0). The relative spread s sets "
      "the level of the lower bounds. Regimes: m = 4, 6, 8, 10; k = 2, 3; ν = 0.2, 0.5; s = 1, 0.5, 0.25, 0.125; "
      f"{BJ['reps']:,} replicates each. The minimax, maximin and midpoint subsets were checked against halofs in the "
-     f"first {BJ['verified_reps_per_regime']} replicates of every regime (no subset tied with another). True regret: "
-     "max_T F_A(T) − F_A(S) for the true matrix A, as a percentage of max_T F_A(T); a difference is a selector's true "
-     "regret minus that of the minimax subset in the same replicate (percentage points), with a t 95 % interval. "
-     "Part 1, by spread:")
+     f"first {BJ['verified_reps_per_regime']} replicates of every regime: halofs chose the same subsets in all "
+     f"{BJ['verified_checks']:,} checks, {BJ['verified_checks_L_zero']:,} of which had every lower bound 0. A criterion "
+     "is tied when several subsets share its optimal value; the ties are broken as in halofs (the minimax subset by "
+     "its midpoint score and then by the group order, maximin and the midpoint subset by the group order). True "
+     "regret: max_T F_A(T) − F_A(S) for the true matrix A, as a percentage of max_T F_A(T); a difference is a "
+     "selector's true regret minus that of the minimax subset in the same replicate (percentage points), with a t "
+     "95 % interval. Part 1, by spread (All l = 0: replicates in which every lower bound is 0; Tied: replicates with "
+     "a tied optimum of the criterion, for the minimax subset before its midpoint-score rule):")
 rows = []
 for s in spread:
     b = BJ["by_spread"][s]
     row = {"s": float(s), "Replicates": b["replicates"], "l > 0, %": 100 * b["L_pos_share"],
-           "Own-group l/u": b["own_L_over_U"], "A entries inside, %": 100 * b["A_in_box_entries"]}
-    for m in ("ubrank", "maximin", "midpoint"):
+           "All l = 0, %": 100 * b["L_zero_share"], "Own-group l/u": b["own_L_over_U"],
+           "A entries inside, %": 100 * b["A_in_box_entries"],
+           **{f"Tied {AB6[m]}, %": 100 * b["tied"][m] for m in ("minimax", "maximin", "midpoint")}}
+    for m in CMP:
         row[f"{AB6[m]} differs, %"] = 100 * b[m]["differs"]
         row[f"{AB6[m]} − MM"] = b[m]["mean_diff_pct"]
         row[f"95 % CI {AB6[m]}"] = ci_text(*b[m]["ci95"], nd=2)
     rows.append(row)
 t16 = pd.DataFrame(rows)
-table(t16, nd={"s": 3, "l > 0, %": 1, "Own-group l/u": 3, "A entries inside, %": 1,
-               **{c: 1 for c in t16.columns if "differs" in c}, **{c: 2 for c in t16.columns if "− MM" in c}},
-      size=7)
+table(t16, nd={"s": 3, "l > 0, %": 1, "All l = 0, %": 1, "Own-group l/u": 3, "A entries inside, %": 1,
+               **{c: 1 for c in t16.columns if c.startswith("Tied") or "differs" in c},
+               **{c: 2 for c in t16.columns if "− MM" in c}}, size=7)
 mean_true = {m: float(BX[f"true_{m}_pct"].mean()) for m in ("minimax", "ubrank", "maximin", "midpoint")}
-mid_differs = float(np.mean([BJ["by_spread"][s]["midpoint"]["differs"] for s in spread]))
-note(f"Over the 64 regimes the interval excluded zero with the minimax subset better in {sig['ubrank'][0]} regimes "
-     f"and worse in {sig['ubrank'][1]} for UB-rank, better in {sig['maximin'][0]} and worse in {sig['maximin'][1]} "
-     f"for maximin, and better in {sig['midpoint'][0]} and worse in {sig['midpoint'][1]} for the midpoint subset. "
-     "Mean true regret over all replicates, % of the optimum: "
+final = {s: 100 * BJ["by_spread"][s]["tied"]["minimax_final"] for s in spread}
+low_ub = BX[BX["diff_ubrank_pct"] < 0]
+low_ub_s = sorted({float(x) for x in low_ub["s"]})
+low_ub_sig = int((BX["diff_ubrank_hi"] < 0).sum())   # Holm rejects only where the interval excludes 0
+equal_box = {m: int(round(1000 * float((BX[f"differs_{m}"] - BX[f"box_above_{m}"]).sum()))) for m in CMP}
+differ = {m: int(round(1000 * float(BX[f"differs_{m}"].sum()))) for m in CMP}
+U, H = ({m: sig[m][x] for m in CMP} for x in ("unadjusted", "holm"))
+tied_after = [f"{v:.2f} % of the replicates at s = {float(s):g}" for s, v in final.items() if v > 0]
+note("After its midpoint-score rule the minimax optimum stayed tied in "
+     + (" and ".join(tied_after) + " and in none otherwise" if tied_after else "no replicate")
+     + "; maximin is tied mostly where many lower bounds are 0, since "
+     "with l = 0 in every entry all subsets have the maximin score 0. Over the 64 regimes the interval excluded zero "
+     f"with the minimax subset better in {U['ubrank']['minimax_better']} regimes and worse in "
+     f"{U['ubrank']['minimax_worse']} for UB-rank, better in {U['maximin']['minimax_better']} and worse in "
+     f"{U['maximin']['minimax_worse']} for maximin, and better in {U['midpoint']['minimax_better']} and worse in "
+     f"{U['midpoint']['minimax_worse']} for the midpoint subset; after Holm's correction over the 64 regimes of each "
+     "comparison (the two-sided t-test behind the intervals), these counts are "
+     f"{H['ubrank']['minimax_better']} and {H['ubrank']['minimax_worse']}, {H['maximin']['minimax_better']} and "
+     f"{H['maximin']['minimax_worse']}, and {H['midpoint']['minimax_better']} and {H['midpoint']['minimax_worse']} "
+     "(marked * in Part 2). "
+     + (f"UB-rank had a lower mean true regret than the minimax subset in {len(low_ub)} regimes"
+        + (f", all with s = {low_ub_s[0]:g}" if len(low_ub_s) == 1 else "")
+        + (", none of them significantly. " if low_ub_sig == 0 else f", {low_ub_sig} of them significantly. ")
+        if len(low_ub) else "UB-rank never had a lower mean true regret than the minimax subset. ")
+     + "Mean true regret over all replicates, % of the optimum: "
      + ", ".join(f"{MN6[m].lower() if m != 'ubrank' else 'UB-rank'} {v:.2f}" for m, v in mean_true.items())
-     + f". The midpoint subset differed from the minimax subset in {100 * mid_differs:.1f} % of the replicates, and "
-     "there its box regret R(S) was larger (no ties). Part 2, the 64 regimes (true regret, % of the optimum, and "
-     "differences in percentage points with t 95 % intervals; 'inside, %': replicates whose whole true matrix lies "
-     "in the box; R* is the minimax regret of the box):")
+     + f". The midpoint subset differed from the minimax subset in {100 * BX['differs_midpoint'].mean():.1f} % of "
+     "the replicates, and there its box regret R(S) was larger "
+     + ("in every replicate" if equal_box["midpoint"] == 0 else f"except in {equal_box['midpoint']} replicates")
+     + f"; UB-rank and maximin differed in {differ['ubrank']:,} and {differ['maximin']:,} of the 64,000 replicates "
+     f"and had the same box regret as the minimax subset (a tie of R) in {equal_box['ubrank']} and "
+     f"{equal_box['maximin']} of them. Part 2, the 64 regimes (true regret, % of the optimum, and differences in "
+     "percentage points with t 95 % intervals, * significant after Holm's correction; 'inside, %': replicates whose "
+     "whole true matrix lies in the box; R* is the minimax regret of the box):")
 t16b = pd.DataFrame({"m": BX["m"], "k": BX["k"], "ν": BX["nu"], "s": BX["s"], "l > 0, %": 100 * BX["L_pos_share"],
                      "inside, %": 100 * BX["A_in_box"], "R*": BX["R_star"],
                      **{AB6[m]: BX[f"true_{m}_pct"] for m in ("minimax", "ubrank", "maximin", "midpoint")}})
-for m in ("ubrank", "maximin", "midpoint"):
+for m in CMP:
     t16b[f"{AB6[m]} − MM"] = BX[f"diff_{m}_pct"]
-    t16b[f"95 % CI {AB6[m]}"] = [ci_text(a, b, 2) for a, b in zip(BX[f"diff_{m}_lo"], BX[f"diff_{m}_hi"])]
+    t16b[f"95 % CI {AB6[m]}"] = [ci_text(a, b, 2) + ("*" if r else "")
+                                 for a, b, r in zip(BX[f"diff_{m}_lo"], BX[f"diff_{m}_hi"], holm16[m])]
 table(t16b, nd={"ν": 1, "s": 3, "l > 0, %": 1, "inside, %": 1, "R*": 3,
                 **{AB6[m]: 2 for m in ("minimax", "ubrank", "maximin", "midpoint")},
-                **{f"{AB6[m]} − MM": 2 for m in ("ubrank", "maximin", "midpoint")}}, size=7)
+                **{f"{AB6[m]} − MM": 2 for m in CMP}}, size=7)
 
 path = OUT / "Supplementary_Material.docx"
 doc.save(path)

@@ -43,7 +43,8 @@
     "ci95": [
      0.535,
      0.6274
-    ]
+    ],
+    "box_above_R_star": 0.215
    },
    "maximin": {
     "differs": 0.2974,
@@ -51,7 +52,8 @@
     "ci95": [
      0.259,
      0.3618
-    ]
+    ],
+    "box_above_R_star": 0.2974
    },
    "midpoint": {
     "differs": 0.1581,
@@ -59,7 +61,16 @@
     "ci95": [
      -0.2721,
      -0.2048
-    ]
+    ],
+    "box_above_R_star": 0.1581
+   },
+   "L_zero_share": 0.0,
+   "tied": {
+    "minimax": 0.0,
+    "minimax_final": 0.0,
+    "maximin": 0.0063,
+    "midpoint": 0.0021,
+    "ubrank": 0.0
    }
   },
   "0.25": {
@@ -73,7 +84,8 @@
     "ci95": [
      1.1829,
      1.3747
-    ]
+    ],
+    "box_above_R_star": 0.325
    },
    "maximin": {
     "differs": 0.4722,
@@ -81,7 +93,8 @@
     "ci95": [
      1.2444,
      1.4704
-    ]
+    ],
+    "box_above_R_star": 0.4722
    },
    "midpoint": {
     "differs": 0.2425,
@@ -89,7 +102,16 @@
     "ci95": [
      -0.4229,
      -0.2846
-    ]
+    ],
+    "box_above_R_star": 0.2425
+   },
+   "L_zero_share": 0.0016,
+   "tied": {
+    "minimax": 0.0,
+    "minimax_final": 0.0,
+    "maximin": 0.0762,
+    "midpoint": 0.0018,
+    "ubrank": 0.0
    }
   },
   "0.5": {
@@ -103,7 +125,8 @@
     "ci95": [
      1.4682,
      1.7391
-    ]
+    ],
+    "box_above_R_star": 0.3676
    },
    "maximin": {
     "differs": 0.7319,
@@ -111,7 +134,8 @@
     "ci95": [
      2.955,
      3.3796
-    ]
+    ],
+    "box_above_R_star": 0.7319
    },
    "midpoint": {
     "differs": 0.426,
@@ -119,7 +143,16 @@
     "ci95": [
      -0.4426,
      -0.1702
-    ]
+    ],
+    "box_above_R_star": 0.426
+   },
+   "L_zero_share": 0.0975,
+   "tied": {
+    "minimax": 0.0008,
+    "minimax_final": 0.0,
+    "maximin": 0.49,
+    "midpoint": 0.0024,
+    "ubrank": 0.0
    }
   },
   "1.0": {
@@ -133,7 +166,8 @@
     "ci95": [
      0.0774,
      0.3516
-    ]
+    ],
+    "box_above_R_star": 0.3014
    },
    "maximin": {
     "differs": 0.8851,
@@ -141,7 +175,8 @@
     "ci95": [
      4.4375,
      5.0018
-    ]
+    ],
+    "box_above_R_star": 0.8846
    },
    "midpoint": {
     "differs": 0.5998,
@@ -149,8 +184,58 @@
     "ci95": [
      -0.0695,
      0.3041
-    ]
+    ],
+    "box_above_R_star": 0.5998
+   },
+   "L_zero_share": 0.5807,
+   "tied": {
+    "minimax": 0.0131,
+    "minimax_final": 0.0003,
+    "maximin": 0.9407,
+    "midpoint": 0.0719,
+    "ubrank": 0.0
    }
+  }
+ },
+ "verified_checks": 3200,
+ "verified_checks_L_zero": 552,
+ "ties_note": "verified_cases_tied_with_another_subset counts only the checks in which halofs returned another subset with the same value of the criterion; equal subsets do not show that the optimum was unique: 'tied' gives the shares of replicates in which several subsets shared the optimal value (minimax before and after its midpoint-score rule; for UB-rank a tie between the k-th and (k+1)-th single-group upper scores)",
+ "regime_tests": {
+  "ubrank": {
+   "regimes": 64,
+   "unadjusted": {
+    "minimax_better": 50,
+    "minimax_worse": 0
+   },
+   "holm": {
+    "minimax_better": 45,
+    "minimax_worse": 0
+   },
+   "mean_lower_than_minimax": 5
+  },
+  "maximin": {
+   "regimes": 64,
+   "unadjusted": {
+    "minimax_better": 59,
+    "minimax_worse": 0
+   },
+   "holm": {
+    "minimax_better": 56,
+    "minimax_worse": 0
+   },
+   "mean_lower_than_minimax": 2
+  },
+  "midpoint": {
+   "regimes": 64,
+   "unadjusted": {
+    "minimax_better": 3,
+    "minimax_worse": 26
+   },
+   "holm": {
+    "minimax_better": 1,
+    "minimax_worse": 17
+   },
+   "mean_lower_than_minimax": 52
   }
  }
 }

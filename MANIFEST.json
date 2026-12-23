@@ -484,6 +484,46 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-24",
+   "files": [
+    "CITATION.cff",
+    "README.md",
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "results/tables/interval_box_simulation.json",
+    "results/tables/interval_box_simulation_summary.csv",
+    "results/tables/r24_lower_bounds.csv",
+    "results/tables/r24_ubrank_budgets.csv",
+    "results/tables/r24_ubrank_variants.csv",
+    "run_r24.sh",
+    "scripts/07_paper_tables.py",
+    "scripts/18_supplementary.py",
+    "scripts/21_synthetic_regimes_ubrank.py",
+    "scripts/22_interval_box_simulation.py",
+    "scripts/23_synthetic_paired_ci.py",
+    "scripts/r24_supplement_tables.py",
+    "tests/test_r24.py",
+    "tests/test_r24_synthetic.py"
+   ],
+   "change": "Version 1.1.0, completed before its release: UB-rank rows in Supplementary Tables S5 and S10 (r24_supplement_tables.py writes r24_ubrank_budgets.csv and r24_ubrank_variants.csv from the archived runs; the archived minimax values and budgets k* are kept) and the lower bounds of the main analysis at k = 1-4 (r24_lower_bounds.csv); notes to Tables S5, S7, S10 and S13-S16 completed or corrected. 22_interval_box_simulation.py also counts ties, checks with all lower bounds zero and box regrets above R*, and gives p values with the number of regimes with a significant difference before and after Holm correction over the 64 regimes (interval_box_simulation.json and interval_box_simulation_summary.csv: the 41 earlier columns unchanged, new columns appended). 21_synthetic_regimes_ubrank.py --check stops before writing anything if a selection differs in more pairs of replicate and budget than --max-pairs allows (0 by default, 10 in run_r24.sh; on Windows 11, rounding at a quantile bin edge changed the selection in 3 of the 2,160 pairs), if a row, or outside those pairs a flag or a balanced accuracy, differs from the archive, or if a number is missing; it lists the pairs and records the largest differences of the other numbers, which can exceed rounding on another system (it stops on them only with --tol); 23_synthetic_paired_ci.py --check takes --tol. 07_paper_tables.py also runs with other source files and then labels the line of Figure 1 with minimax regret alone. The note to Table S15 says what these changed selections do on Windows 11. RULES.md rules 35 and 40-42, README.md, README_repro.md (also the software versions of the Linux run, which used scikit-learn 1.9.1, not 1.10.0 as the previous entry says, and the differences on Windows 11 and their cause) and CITATION.cff; 24 new tests (270 in all). rev5_tests.log and Supplementary_Material.docx written again; no other published result changed.",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -568,13 +608,13 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 35544,
-   "sha256": "43cf3f2bb5e7e65b0a011f877075f54d383e9dc4f7061a291377e51fa934c5bf"
+   "bytes": 39676,
+   "sha256": "9dda53e772bb83f19c78146ca78673149ddf90a3bb25c415c3cdf32ec1fe3b04"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 36779,
-   "sha256": "0b0342de9c347eb2737485995fef3d35e83f9bd0f0afa627cbc297e3fe370ce6"
+   "bytes": 39222,
+   "sha256": "8291728f328ebf2b646f806536f2c742b434d4562c2cd3f65f5a83080c3a30f4"
   },
   {
    "path": "pyproject.toml",
@@ -763,8 +803,8 @@
   },
   {
    "path": "results/logs/rev5_tests.log",
-   "bytes": 341,
-   "sha256": "0e737b92c992504a8753b8004e5fc22fe7640fcde8506b602853a8d87e48ba25"
+   "bytes": 351,
+   "sha256": "d779c6040ec5a913f60d6b9e80b94af68e7f45c6f38b18c3580b1e4b50c0ab1d"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -1103,8 +1143,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 90167,
-   "sha256": "8c107f06f920ff5e33b601826982d3fb7e8cc54831f3297efe4e34381a10e21c"
+   "bytes": 92232,
+   "sha256": "022d2e4e413c475ca857f1c9af5cbcf1660b3a84a84b23f7dfcdddd7ae44959c"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -1613,13 +1653,13 @@
   },
   {
    "path": "results/tables/interval_box_simulation.json",
-   "bytes": 4160,
-   "sha256": "dba7030ca3db68552a99d1643b253ce50a32ed13a6e4cc8bdfedaad32ed4b685"
+   "bytes": 6317,
+   "sha256": "9c627fa0c8a1a49fba76388bda151fee90486fecabcece11883fa926dc72feb9"
   },
   {
    "path": "results/tables/interval_box_simulation_summary.csv",
-   "bytes": 31550,
-   "sha256": "3c81e3bb23b6157627bfdc5236127cee646e18bc737931ddd31b46a529cae366"
+   "bytes": 38734,
+   "sha256": "9cde901438d42dd105fd4fb33038ee2c5699c700241ac1507f06e3764e638683"
   },
   {
    "path": "results/tables/iterative_cap.json",
@@ -1652,6 +1692,11 @@
    "sha256": "d34904a7d6966a4e5f1a24c05680e37d3e0bb8a75bd0be2aa2484988dc7b20fa"
   },
   {
+   "path": "results/tables/r24_lower_bounds.csv",
+   "bytes": 192,
+   "sha256": "5c2c6a0658d0b162afe77729f8aa4eac73cf861c82000798fc231c84cf6668f3"
+  },
+  {
    "path": "results/tables/r24_try_rows.json",
    "bytes": 249,
    "sha256": "c1608f660329a26fb3b07d7e84dfef49a1c64987bccf7ac1e5a49140fb56dddb"
@@ -1662,6 +1707,11 @@
    "sha256": "56035619c14184e0fd7d0aa47965a6dee6997342f9c0dfef68389a51e52cfec5"
   },
   {
+   "path": "results/tables/r24_ubrank_budgets.csv",
+   "bytes": 749,
+   "sha256": "0423bf81635734eec53c4d8a506d748ad0abb38d9ca5117dccd1e6c595d3adbd"
+  },
+  {
    "path": "results/tables/r24_ubrank_cases.csv",
    "bytes": 523,
    "sha256": "c1baaf6077cc53185c7ed0d5ba517e2e8253f7cc6ccc5f9bc564c7287f197692"
@@ -1670,6 +1720,11 @@
    "path": "results/tables/r24_ubrank_counts.csv",
    "bytes": 269,
    "sha256": "5f2768adb43cc8a63d8546466d6ac23c3979b3db15a9afe1c0cc186b17ce1f78"
+  },
+  {
+   "path": "results/tables/r24_ubrank_variants.csv",
+   "bytes": 805,
+   "sha256": "210faffc81828221549f2790fd90a007e325528d9db60442f9ce9bcb1966e8e3"
   },
   {
    "path": "results/tables/runtime.json",
@@ -1743,8 +1798,8 @@
   },
   {
    "path": "run_r24.sh",
-   "bytes": 2862,
-   "sha256": "636cf5785541244621668fc02b26887109de494d1c5dfb7ed6eabb3c17fe8caf"
+   "bytes": 3124,
+   "sha256": "226913ae649052191c60ae18a175fb54939940ff707e924a278cb77d51af4d93"
   },
   {
    "path": "run_revision5.sh",
@@ -1758,8 +1813,8 @@
   },
   {
    "path": "scripts/07_paper_tables.py",
-   "bytes": 21461,
-   "sha256": "8527f5acdaa63f82b483406d1a2ede06d5fd7f677c872b77ab8d4873f0cd3aad"
+   "bytes": 22122,
+   "sha256": "94205b464f8f3a4af35d6c32aee315947b17f06dddb6fe23b034a7ae48340132"
   },
   {
    "path": "scripts/09_synthetic_correlated.py",
@@ -1803,8 +1858,8 @@
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 85679,
-   "sha256": "188677cd581e01176688e0166252f7419778b4c7d26fc0751de5857e077cc1eb"
+   "bytes": 95503,
+   "sha256": "46c53e3dd01f07e27f745af910902c2a3571359f072519a950ccde71d792f38b"
   },
   {
    "path": "scripts/19_posthoc_checks.py",
@@ -1818,18 +1873,18 @@
   },
   {
    "path": "scripts/21_synthetic_regimes_ubrank.py",
-   "bytes": 11129,
-   "sha256": "ea3476ac36192a7c7cb7fc34abde6289c4c5319960369644b1cc9acce47f2d84"
+   "bytes": 16428,
+   "sha256": "d71008af4249fc6d3bb5d5f7da626e9b50232775b85e377adee196de59adc8db"
   },
   {
    "path": "scripts/22_interval_box_simulation.py",
-   "bytes": 10978,
-   "sha256": "59c38e51ba9b51ffdc032b79560c0bbf8e4b8a39c1dcd6dd083a6a7dcf2ebe2d"
+   "bytes": 16053,
+   "sha256": "f27dac1b526b03088bb90d849d4b6003ece10060a06a0fd5820da286e5be3770"
   },
   {
    "path": "scripts/23_synthetic_paired_ci.py",
-   "bytes": 12786,
-   "sha256": "31ad35aefdaf2ab2fcf52aec8c507ca5a1cf13ee3c81bcb10bbf6686c35a2c88"
+   "bytes": 13183,
+   "sha256": "060cc24bf1ceecbea7976d44ca64d4c179a77c743db9e4059066c1ad0005a105"
   },
   {
    "path": "scripts/_common.py",
@@ -1853,8 +1908,8 @@
   },
   {
    "path": "scripts/r24_supplement_tables.py",
-   "bytes": 12505,
-   "sha256": "ea71b78ff39c685d9d067411a2c9b49008febd5c80d4e8ef28c1076d9d44e212"
+   "bytes": 22110,
+   "sha256": "f36dc8118e973566680945dd827752bc66db3b65daa106d1ecc17fbee6650d7b"
   },
   {
    "path": "scripts/r24_tables.py",
@@ -2088,8 +2143,13 @@
   },
   {
    "path": "tests/test_r24.py",
-   "bytes": 12671,
-   "sha256": "9360686484955c233d1627f98342e4ed5ea9290580192b3b843a1bfde996eb48"
+   "bytes": 12774,
+   "sha256": "4a19fcbbe088eff7efe991adb22fe5c929bf0ae74ba5e50fa7346f4f66c3b1d7"
+  },
+  {
+   "path": "tests/test_r24_synthetic.py",
+   "bytes": 9229,
+   "sha256": "83bdb227e6dd11e02011cb7ced69b35f3077b94d11dc80bf0a8ed84fe85e1ae9"
   },
   {
    "path": "tests/test_relevance_bins.py",

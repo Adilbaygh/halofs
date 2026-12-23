@@ -15,10 +15,13 @@ Part 2 reads results/tables/synthetic_regimes_ubrank.csv, the per-replicate file
   paired difference, the differences in box regret and BA and the summaries of the lower bounds; per regime,
   t intervals. Without that file part 2 is skipped and its archived results are left as they are.
 Parts 1 and 2 each start numpy.random.default_rng(20261223); the draws follow the order of the computations below.
-With --check nothing is written: the results are compared with the files in results/tables (largest absolute
-difference at most 1e-9, same rows and columns) and the script exits with code 1 on any difference.
+With --check nothing is written: the results are compared with the files in results/tables (same rows and columns,
+largest absolute difference at most --tol, default 1e-9) and the script exits with code 1 on any difference. Part 2
+reads the rerun of 21_, so where that rerun gives another selection (on Windows 11, UB-rank in one replicate at
+k = 1; docs/README_repro.md) its counts and intervals differ and --check fails at every --tol below the largest
+difference (1.23 there).
 
-Run:  python scripts/23_synthetic_paired_ci.py [--check] [--outdir DIR]
+Run:  python scripts/23_synthetic_paired_ci.py [--check [--tol TOL]] [--outdir DIR]
       -> results/tables/synthetic_regimes_regret_overall.csv, synthetic_regimes_paired_overall.csv,
          synthetic_regimes_paired_by_regime.csv, synthetic_regimes_ubrank_paired_overall.csv,
          synthetic_regimes_ubrank_paired_by_regime.csv
@@ -207,6 +210,7 @@ def compare(name, new):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="compare with the archived files and write nothing")
+    ap.add_argument("--tol", type=float, default=1e-9, help="largest absolute difference allowed by --check")
     ap.add_argument("--outdir", default=None, help="folder for the results (default results/tables)")
     args = ap.parse_args()
     out = part1(pd.read_csv(T / "synthetic_regimes.csv"))
@@ -220,7 +224,7 @@ def main():
         bad = 0
         for name, df in out.items():
             d = compare(name, df)
-            if d is None or d > 1e-9:
+            if d is None or d > args.tol:
                 bad += 1
                 if d is not None:
                     print(f"FAILED {name}: largest absolute difference {d:.3g}")

@@ -6,8 +6,8 @@ Oteshova (Karakalpak State University named after Berdakh, Nukus, Uzbekistan), p
 International Conference on Applied Innovations in IT (ICAIIT).
 
 Version 1.1.0 adds the checks asked for by the peer review of the manuscript in December 2026
-(Supplementary Tables S12–S16; `docs/RULES.md`, section 10) and leaves the published analysis as it was. All
-versions are archived on Zenodo under the concept DOI
+(Supplementary Tables S12–S16 and UB-rank rows in Tables S5 and S10; `docs/RULES.md`, section 10) and leaves
+the published analysis as it was. All versions are archived on Zenodo under the concept DOI
 [10.5281/zenodo.25511592](https://doi.org/10.5281/zenodo.25511592), which the manuscript cites and which leads
 to the newest version; version 1.0.0 is [10.5281/zenodo.25511593](https://doi.org/10.5281/zenodo.25511593).
 

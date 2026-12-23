@@ -15,7 +15,8 @@ strong block (Section 6 of the manuscript; RULES.md, rule 25).
 Version 1.1.0 (peer review of December 2026): Figure 1 is 1.435 in instead of 2.2 in high at the column width, with
 its legend in two rows below the axes and STIX text like the manuscript's Times; the line of minimax regret also
 stands for UB-rank, whose BA of LR is the same in every outer fold and at every k (checked against
-results/r24/ranking_main_folds.csv). Its values are unchanged.
+results/r24/ranking_main_folds.csv; where that file does not match, as with other inputs, the line is labelled with
+minimax regret alone and a message says so). Its values are unchanged.
 Values are written unrounded (values read from a JSON summary keep the rounding of that file; the column BA
 of sheets 2 and 3 is a "mean ± SD" text with 3 decimals, and sheet 3 also has the unrounded BA_mean);
 18_supplementary.py rounds the numbers once, for display.
@@ -340,10 +341,17 @@ mk = {"minimax": "o", "maximin": "s", "midpoint": "^", "mrmr_g": "v", "mrmr": "D
 # Figure 1 is drawn at its printed size (one manuscript column, 2.9 in wide), so no text is below 7 pt in print. Since
 # version 1.1.0 it is 1.435 in high instead of 2.2 in, and the line of minimax regret also stands for UB-rank, which
 # has the same BA of LR in every outer fold at every k (results/r24/ranking_main_folds.csv, method "upper").
+# With other inputs (README.md) or without that file, the line is labelled with minimax regret alone.
 f1_key = ["rep", "fold", "k"]
-f1_ub = pd.read_csv(ROOT / "results/r24/ranking_main_folds.csv").query("clf == 'logreg' and method == 'upper'")
-if not f1_ub.set_index(f1_key).BA.sort_index().equals(lg[lg.method == "minimax"].set_index(f1_key).BA.sort_index()):
-    raise ValueError("Figure 1: UB-rank and minimax regret differ in an outer fold, so they need two lines")
+f1_mm = lg[lg.method == "minimax"].set_index(f1_key).BA.sort_index()
+f1_path = ROOT / "results/r24/ranking_main_folds.csv"
+f1_ub = (pd.read_csv(f1_path).query("clf == 'logreg' and method == 'upper'").set_index(f1_key).BA.sort_index()
+         if f1_path.is_file() else pd.Series(dtype=float))
+f1_same = f1_ub.index.equals(f1_mm.index) and bool(np.allclose(f1_ub, f1_mm, rtol=0, atol=1e-9))
+if not f1_same:
+    print("Figure 1: the line of minimax regret is not labelled with UB-rank: results/r24/ranking_main_folds.csv "
+          "is missing or does not give UB-rank the BA of LR of these minimax subsets in every outer fold and at every "
+          "k (other inputs?); r24_experiments.py --upper-ranking reruns UB-rank on the same data")
 with plt.rc_context({"font.family": "STIXGeneral", "font.size": 8, "axes.labelsize": 8, "legend.fontsize": 7.4,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
                      "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.pad": 2, "ytick.major.pad": 2}):
@@ -355,7 +363,7 @@ with plt.rc_context({"font.family": "STIXGeneral", "font.size": 8, "axes.labelsi
         ax.errorbar(g.mean().index + (i - 2.5) * 0.07, g.mean(), yerr=g.std() / np.sqrt(g.count()), color=f"C{i}",
                     marker=mk[mth], ms=3, capsize=1.5, capthick=0.7, elinewidth=0.7, lw=0.7)
         hs[mth] = plt.Line2D([], [], color=f"C{i}", marker=mk[mth], ms=3, lw=0.7, label=NAMES[mth])
-    hs["minimax"].set_label("Minimax, UB-rank")
+    hs["minimax"].set_label("Minimax, UB-rank" if f1_same else NAMES["minimax"])
     # all six traits on the same folds as the methods at each k (sheet 2b): a short dashed segment per k
     for r in fig1_ref.itertuples():
         ax.plot([r.k - 0.33, r.k + 0.33], [r.BA_mean] * 2, color="k", ls=(0, (4, 2)), lw=0.8, zorder=1)

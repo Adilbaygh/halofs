@@ -30,8 +30,10 @@ RUN="scripts/r24_experiments.py --upper-ranking --overwrite"
   > $L/r24_tables.log 2>&1
 "$PY" scripts/r24_supplement_tables.py > $L/r24_supplement_tables.log 2>&1
 # Synthetic checks (rules 40-42); they ran on Linux in December 2026. 21_ also writes the per-replicate file that
-# part 2 of 23_ reads (synthetic_regimes_ubrank.csv, not archived).
-"$PY" scripts/21_synthetic_regimes_ubrank.py --check > $L/r24_synthetic_regimes_ubrank.log 2>&1   # about 30 min
+# part 2 of 23_ reads (synthetic_regimes_ubrank.csv, not archived). --max-pairs 10 (0.5 % of the 2,160 pairs of
+# replicate and budget): on Windows 11 rounding at a bin edge changed the selection in 3 pairs; --check lists such
+# pairs in synthetic_regimes_ubrank.json and stops if there are more (docs/RULES.md, rule 40).
+"$PY" scripts/21_synthetic_regimes_ubrank.py --check --max-pairs 10 > $L/r24_synthetic_regimes_ubrank.log 2>&1  # 30 min
 "$PY" scripts/22_interval_box_simulation.py > $L/r24_interval_box_simulation.log 2>&1             # about 15 min
 "$PY" scripts/23_synthetic_paired_ci.py > $L/r24_synthetic_paired_ci.log 2>&1
 "$PY" scripts/18_supplementary.py > $L/r24_supplementary.log 2>&1

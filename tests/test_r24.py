@@ -222,7 +222,8 @@ def test_options_are_undone_and_change_the_scenarios(opts):
 # ---------------------------------------------------------------- the archived files
 
 def test_tables_of_the_supplement_follow_from_the_archived_runs():
-    """r24_supplement_tables.py gives the archived results/tables/r24_* files from results/r24/ alone."""
+    """r24_supplement_tables.py gives the archived results/tables/r24_* files from results/r24/ and the archived
+    runs of the main analysis and its variants (exp_*_folds.csv, _kstar.csv and _meta.json)."""
     for name, text in supplement.tables().items():
         assert (ROOT / "results/tables" / name).read_bytes() == text.encode("utf-8"), name
 

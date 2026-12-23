@@ -1,0 +1,9 @@
+{
+ "species": 352,
+ "species_with_several_rows": 10,
+ "species_level_row_first": 10,
+ "values_from_later_rows": 0,
+ "species_trait_pairs_differing_between_rows": 26,
+ "species_with_only_infraspecific_rows": 3,
+ "species_with_several_try_names": 6
+}

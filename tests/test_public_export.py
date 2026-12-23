@@ -196,7 +196,7 @@ def _project_copy(tmp_path, monkeypatch, *options, extra=()):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_bytes((root / rel).read_bytes())
     for name in ["README.md", "LICENSE", "CITATION.cff", ".gitignore", ".gitattributes",
-                 "pyproject.toml", "requirements.txt", "requirements-lock.txt", "run_revision5.sh",
+                 "pyproject.toml", "requirements.txt", "requirements-lock.txt", "run_revision5.sh", "run_r24.sh",
                  "data/raw/README.md", "results/supplementary/Supplementary_Material.docx",
                  *["scripts/" + f for f in export.SCRIPTS], *["configs/" + f for f in export.CONFIGS],
                  *["docs/" + f for f in export.DOCS], *["results/figures/" + f for f in export.FIGURES],
@@ -250,7 +250,8 @@ def test_package_root_and_manifest(tmp_path, monkeypatch, other):
         assert man["raw_inputs"] == json.loads((root / "MANIFEST.json").read_text())["raw_inputs"]
         names = {rec["path"] for rec in man["files"]}
         assert {"LICENSE", "CITATION.cff", "scripts/07_paper_tables.py", "scripts/18_supplementary.py",
-                "scripts/verify_inputs.py", "configs/default.yaml", "results/tables/paper_tables.xlsx"} <= names
+                "scripts/verify_inputs.py", "configs/default.yaml", "results/tables/paper_tables.xlsx",
+                "run_r24.sh", "scripts/23_synthetic_paired_ci.py", "results/tables/r24_box_coverage.csv"} <= names
         assert not set(man["left_out_with_public"]["files"]) & names
         assert not {n for n in names if n.startswith("data/raw/")} - {"data/raw/README.md"}
         for rec in man["files"]:
@@ -258,12 +259,14 @@ def test_package_root_and_manifest(tmp_path, monkeypatch, other):
 
 
 def test_public_package_takes_only_listed_code_and_logs(tmp_path, monkeypatch, capsys):
-    """--public exports a .py file of src/ or tests/ and a rev5_*.log file only if MANIFEST.json lists it, and
-    prints the names of the others."""
-    kept = ["src/halofs/__init__.py", "tests/conftest.py", "results/logs/rev5_main.log"]
-    local = ["src/halofs/local_check.py", "tests/test_local.py", "results/logs/rev5_local.log"]
-    root = _project_copy(tmp_path, monkeypatch, extra=kept)
-    listed = {f["path"] for f in json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["files"]}
+    """--public exports a .py file of src/ or tests/, a file of results/r24/ and a rev5_*.log or r24_*.log file
+    only if MANIFEST.json lists it, and prints the names of the others."""
+    kept = ["src/halofs/__init__.py", "tests/conftest.py", "results/logs/rev5_main.log",
+            "results/r24/listed_result.csv", "results/logs/r24_listed.log"]
+    local = ["src/halofs/local_check.py", "tests/test_local.py", "results/logs/rev5_local.log",
+             "results/r24/local_cache.csv", "results/logs/r24_local.log"]
+    _project_copy(tmp_path, monkeypatch, extra=kept)
+    listed = {f["path"] for f in json.loads((tmp_path / "MANIFEST.json").read_text(encoding="utf-8"))["files"]}
     assert set(kept) <= listed and not set(local) & listed
     for rel in local:
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)

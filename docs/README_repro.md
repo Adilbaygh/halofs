@@ -17,7 +17,8 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `scripts/` | numbered scripts; `06_experiments.py` is the main nested cross-validation; `verify_inputs.py` checks the two source-data files and `verify_public_results.py` audits the published fold-level results (see "Checking inputs and creating an archive") |
 | `configs/` | `default.yaml` (main parameters; settings fixed in the scripts, such as the lighter inner-CV selector and the held-out scenarios, are listed in `RULES.md`), `synthetic_regimes.yaml` (pre-specified synthetic grid) |
 | `docs/` | this guide and `RULES.md`; `17_export_package.py` copies both into the standalone package it builds |
-| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter; since the code review of 21 December 2026 also cross-validation folds, ablation, public export, the corrected t-tests in `paper_tables.xlsx`, edge cases of the selectors and the tie rule of the minimax solver; since 22 December 2026 also the check of other versions of the source data, the input checks of the solvers, the name matching, the post hoc checks and the JSON format of the result files; since the fourth review of that day also numerical edge cases (selections given as NumPy arrays, integer input to the log transform, traits observed with a single value, the counterexample of Table S3) and the manifest check of `verify_public_results.py`; since the fifth review of that day also the 256 distinct vertices of Table S3, the guard that keeps a partial run of `20_iterative_cap.py` from replacing `iterative_cap.json`, the result files that `18_supplementary.py` requires and the file list of the public export) |
+| `tests/` | unit tests (exact difference against box-vertex enumeration, toy example, Sechidis measure against the `stabm` example value 0.5322911, mRMR-G, unit conversion and plausibility filter; since the code review of 21 December 2026 also cross-validation folds, ablation, public export, the corrected t-tests in `paper_tables.xlsx`, edge cases of the selectors and the tie rule of the minimax solver; since 22 December 2026 also the check of other versions of the source data, the input checks of the solvers, the name matching, the post hoc checks and the JSON format of the result files; since the fourth review of that day also numerical edge cases (selections given as NumPy arrays, integer input to the log transform, traits observed with a single value, the counterexample of Table S3) and the manifest check of `verify_public_results.py`; since the fifth review of that day also the 256 distinct vertices of Table S3, the guard that keeps a partial run of `20_iterative_cap.py` from replacing `iterative_cap.json`, the result files that `18_supplementary.py` requires and the file list of the public export; since version 1.1.0 also the code of the checks of the peer review, `tests/test_r24.py`) |
+| `run_r24.sh` | the checks of version 1.1.0, added after the peer review of December 2026 (`RULES.md`, section 10; Supplementary Tables S12–S16): the reruns on the real data, which need the source data, the synthetic checks and the supplement (see "Checks of version 1.1.0") |
 | `run_revision5.sh` | one command that checks the source data, regenerates every result except the solver run times (`10_runtime.py`), audits the new fold-level results and exports a standalone copy of the public package to `results/package/`, which is not tracked (about 1.75 h on 4 cores); with `OTHER_INPUTS=1`, it also runs with other versions of the source data (see "Checking inputs and creating an archive") |
 | `results/tables/species_table.csv` | not in the public version (see "Source data"; `.gitignore` keeps it out); written by `14_label_checks.py`: all 655 eHALOPH species matched to TRY with at least one retained salinity value, and the 3 matched species whose values were all removed by the plausibility filter: match type (accepted name / synonym), retained records and units, `[L, U]` in mM, admissible classes, label or exclusion reason, flags (near a threshold, percent records, records above 2000 mM); `row` is the row number used in the folds and predictions of the main analysis (the same numbering is used by `ssd_combined`, `no_syn` and the `tau` sweep; `mM_only`, `cap2000`, `thr_lo`, `thr_hi` and `no_pct` number other species sets; the predictions and splits give row numbers only, also in a rerun; with `--private-species`, `06_experiments.py` writes the row-to-name map `data/interim/<tag>/fold_species_names.json`, which is never committed or exported) |
 | `results/tables/label_checks.xlsx` | not in the public version; written and kept out in the same way: unit table, alternative labelling rules and class changes, record-level values for matched species, the values removed by the plausibility filter (sheet `excluded_records`), near-threshold and percent records; `label_checks.json` gives the counts |
@@ -28,10 +29,14 @@ listed in `RULES.md`; file checksums, software versions and source-data details 
 | `results/tables/stability_ties_main.json` | stability under random tie-breaking and under all orderings of the groups |
 | `results/tables/posthoc_checks.json` | post hoc checks of 22 December 2026 (`19_posthoc_checks.py`, `RULES.md`, rule 28) |
 | `results/tables/iterative_cap.json` | check of the iteration limit of the iterative imputer (`20_iterative_cap.py`, `RULES.md`, rule 33, Supplementary Table S11): the fits that stop at the limit, and the selections, regrets and counts of the paper recomputed with 200 rounds |
+| `results/r24/` | results of the checks of version 1.1.0 on the real data (`r24_experiments.py`, `r24_calibration.py`, `r24_try_rows.py`; run on Windows 11, `RULES.md`, rules 35–39): for each run `<run>`, `<run>_folds.csv`, `<run>_kstar.csv` and `<run>_details.jsonl` in the form of the `exp_<variant>_*` files, with UB-rank as the method `upper`, `<run>_meta.json` (options, software versions, stability and, for the published settings, the comparison with the archived files) and `<run>_summary.json` (means over the folds, written by `r24_tables.py`). The runs are `ranking_main` and `ranking_<variant>` (UB-rank added to the published analyses, rule 35), `try_median` and `try_median_names` (rule 36), `miller_madow` (rule 37) and `size_matched` (rule 38). `calibration_validation.csv`, `calibration_folds.csv` and `calibration_summary.json` belong to rule 39; `try_rows.json` holds counts of TRY rows, without names. The runs also write their scenario and held-out matrices (`*_matrices.npz`, 27 MB in all), which are not archived |
+| `results/tables/r24_*` | the summaries of `results/r24/` behind Supplementary Tables S12–S14, written by `r24_supplement_tables.py` |
+| `results/tables/synthetic_regimes_ubrank*`, `synthetic_regimes_regret_overall.csv`, `synthetic_regimes_*paired*` | the 27 synthetic regimes with the upper-bound ranking (UB-rank) added, and the paired differences with 95 % intervals (Table S15; `RULES.md`, rules 40 and 42); the per-replicate file `synthetic_regimes_ubrank.csv` is not archived |
+| `results/tables/interval_box_simulation*` | the interval-box simulation with lower bounds above zero (Table S16; `RULES.md`, rule 41) |
 | `results/tables/runtime.json` | run time of the exact minimax regret solver for *m* = 4–12 groups (*p* = 20, *k* = 2, 3), written by `10_runtime.py` on 4 December 2026; timings depend on the machine |
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the paper, sheet by sheet: unrounded where they are computed from the CSV files (except the column `BA` of sheets `2_main_by_k` and `3_table1_budgets`, a text "mean ± SD" with 3 decimals; sheet `3_table1_budgets` also gives the unrounded mean as `BA_mean`), and with the rounding of the source where they are read from a JSON summary (for example, the stability indices with 4 decimals from `exp_<tag>_meta.json` and the regrets with 6 decimals from `ablation_fixed.json`); the Section 2.1 counts are in `label_checks.json` and the run times in `runtime.json` |
-| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S11 cited in the manuscript (`18_supplementary.py`) |
-| `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`), and again on 22 December 2026, with the reference of all six traits taken over the same outer folds as the methods at each `k` (`RULES.md`, rule 31) |
+| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S16 cited in the manuscript (`18_supplementary.py`; Tables S12–S16 since version 1.1.0) |
+| `results/figures/` | Figure 1 of the manuscript and an additional regret and stability figure (600 dpi); Figure 1 was redrawn at its printed size with larger text on 21 December 2026 (`07_paper_tables.py`; same values), on Windows 11 (`updated` in `MANIFEST.json`), and again on 22 December 2026, with the reference of all six traits taken over the same outer folds as the methods at each `k` (`RULES.md`, rule 31); in version 1.1.0 it was drawn again on Windows 11, 1.435 in instead of 2.2 in high, with its legend in two rows below the axes, STIX text and one line for minimax regret and UB-rank, which have the same BA of LR in every outer fold and at every `k` (same values) |
 | `results/logs/` | logs of the run that produced these files (`bash run_revision5.sh`, 7 December 2026), except `rev5_tables.log`, written again on 21 December 2026 after the code review, the new `rev5_public_check.log` of that review, `rev5_result_audit.log`, written again on 22 December 2026 with the new tests, `rev5_posthoc.log` and `rev5_label_checks.log` of 22 December 2026, `rev5_iterative_cap.log` of the fourth review of that day, and `rev5_tests.log`, written again on 23 December 2026 (see `updated` in `MANIFEST.json`); the log of the package export itself is written to `results/logs/package_export.log` and is not tracked |
 
 ## Source data (not redistributed)
@@ -181,6 +186,44 @@ python scripts/20_iterative_cap.py                # limits 10 and 200, all stage
 python scripts/20_iterative_cap.py --caps 10 50 --stages main --out local_cap.json   # other runs: another file
 ```
 
+### Checks of version 1.1.0
+
+The peer review of the manuscript in December 2026 asked for the upper-bound ranking as a baseline, a box
+calibrated on training data, a check of the bias of the plug-in mutual information on small test parts, paired
+intervals and lower bounds above zero in the synthetic checks, and another way of combining the TRY rows of a
+species. Version 1.1.0 adds these checks and leaves the published analysis and its result files as they were
+(`RULES.md`, section 10; Supplementary Tables S12–S16). `bash run_r24.sh` runs them all (in Git Bash on
+Windows: `PYTHON=.venv/Scripts/python.exe PYTHONUTF8=1 bash run_r24.sh`); like `run_revision5.sh`, it first
+checks the source data, and it writes the files of version 1.1.0 and the supplement:
+
+- the reruns on the real data (`RULES.md`, rules 35–39; about 25 minutes with 8 processes on Windows 11):
+  `r24_try_rows.py` (counts of TRY rows), `r24_experiments.py --upper-ranking` for the main analysis and the seven
+  variants (rule 35) and, for the main analysis, with each of the options `--try-rows median`, `--try-rows
+  median-names` (rule 36), `--relevance miller-madow` (rule 37) and `--scenario-size test` (rule 38),
+  `r24_calibration.py` (rule 39) and `r24_tables.py` (a summary of every run). They write to `results/r24/`, over
+  the archived files (`--overwrite`; without this option they stop if the run is there). `--keep-training` also
+  keeps the scenario matrices, which `r24_calibration.py` and `r24_tables.py` read;
+- `21_synthetic_regimes_ubrank.py --check` (about 30 minutes on 4 cores), `22_interval_box_simulation.py`
+  (about 15 minutes on 4 cores) and `23_synthetic_paired_ci.py` (under a minute);
+- `r24_supplement_tables.py` and `18_supplementary.py`.
+
+The reruns on the real data ran on Windows 11 (software versions in `updated` in `MANIFEST.json`). Their
+interval bounds can differ from those of the published Linux run in the last digits (see "Where each reported
+result comes from"), so `18_supplementary.py` takes the rows of the published analysis in Tables S12 and S14
+from the archive and stops if the rerun departs from it by more than such differences (`RULES.md`, rule 43).
+The synthetic scripts ran on Linux with Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1,
+scikit-learn 1.10.0 and joblib 1.6.0; there `21_synthetic_regimes_ubrank.py` gave the published choices of the
+five published selectors in all 27 regimes (values within 1e-16). Its per-replicate file,
+`synthetic_regimes_ubrank.csv` (3.5 MB), is not archived: part 2 of `23_synthetic_paired_ci.py` (UB-rank in
+Table S15) reads it and is skipped without it, so run `21_synthetic_regimes_ubrank.py` first to check that part.
+`23_synthetic_paired_ci.py --check` compares a rerun with the archived files and writes nothing.
+
+```bash
+bash run_r24.sh                                   # all checks of version 1.1.0 (needs the source data)
+python scripts/21_synthetic_regimes_ubrank.py --check   # synthetic regimes with UB-rank (about 30 min)
+python scripts/23_synthetic_paired_ci.py --check  # paired intervals of Table S15 against the archived files
+```
+
 ## Where each reported result comes from
 
 | Manuscript item | Script | Output |
@@ -189,7 +232,7 @@ python scripts/20_iterative_cap.py --caps 10 50 --stages main --out local_cap.js
 | Full-data groups, `R*`, `Gamma`, `2 eps` | `11_full_fit.py` | `full_fit.json` |
 | Section 3.3, agreement with box-vertex enumeration (25 random boxes for the pairwise difference, 10 for the regret) | `tests/test_exact_diff_vs_bruteforce.py` | `rev5_tests.log` |
 | Section 3.3, run times (0.04–0.86 s for *m* = 8–12, *k* = 3) | `10_runtime.py` (not part of `run_revision5.sh`) | `runtime.json` |
-| Table 1, Figure 1 (BA, common and own budgets, corrected t-tests, paired differences; BA at each fixed `k` and the reference of all six traits on the same folds) | `06_experiments.py --variant main --inner-rf`, `07_paper_tables.py` | `exp_main_*`, sheets `3_table1_budgets`, `3b_paired_folds_logreg_common`, `2_main_by_k`, `2b_fig1_reference`, `fig1_BA_vs_k.png`, `rev5_tables.log` |
+| Table 1, Figure 1 (BA, common and own budgets, corrected t-tests, paired differences; BA at each fixed `k` and the reference of all six traits on the same folds) | `06_experiments.py --variant main --inner-rf`, `07_paper_tables.py` | `exp_main_*`, sheets `3_table1_budgets`, `3b_paired_folds_logreg_common`, `2_main_by_k`, `2b_fig1_reference`, `fig1_BA_vs_k.png`, `rev5_tables.log`; the UB-rank line of Figure 1: `results/r24/ranking_main_folds.csv` (version 1.1.0) |
 | Table 2 (held-out regret, stability), box coverage | `06_experiments.py`, `07_paper_tables.py` | sheets `4_regret`, `5_stability`, `11_coverage` |
 | Tie-breaking sensitivity | `16_stability_ties.py` | `stability_ties_main.json`, sheet `5b_ties` |
 | Section 5.3 and notes to Tables S6 and S7, post hoc checks (upper-score ranking, held-out regret above `R*`, midpoint ties broken by the upper score, confidence intervals) | `19_posthoc_checks.py` | `posthoc_checks.json`, `rev5_posthoc.log` |
@@ -197,7 +240,12 @@ python scripts/20_iterative_cap.py --caps 10 50 --stages main --out local_cap.js
 | Synthetic benchmark and regimes | `09_synthetic_correlated.py`, `15_synthetic_regimes.py` | `synthetic_*`, sheets `9_synthetic`, `10_regimes`, `10b_regimes_overall`, `10c_hit_by_missing_A` |
 | Section 5.5 and Table S10, sensitivity analysis | `06_experiments.py --variant <v>` | `exp_<v>_*`, sheet `6_sensitivity` |
 | Section 6, iteration limit of the iterative imputer; Table S11 | `20_iterative_cap.py` | `iterative_cap.json`, `rev5_iterative_cap.log` |
-| Supplementary Tables S1–S11 | `18_supplementary.py` | `results/supplementary/Supplementary_Material.docx` |
+| Tables 1 and 2, row UB-rank; Section 5.3, UB-rank against the minimax subset (Table S13) | `r24_experiments.py` (`RULES.md`, rule 35), `r24_supplement_tables.py` | `results/r24/ranking_main_*` (the summary has the BA at the common and own budgets, the held-out regret and the stability), `ranking_<variant>_*`, `r24_ubrank_counts.csv`, `r24_ubrank_cases.csv` |
+| Section 2.1 and Table S12, TRY aggregation | `r24_try_rows.py`, `r24_experiments.py` (rule 36), `r24_supplement_tables.py` | `r24_try_rows.json`, `r24_try_variants.csv` |
+| Sections 4 and 5.3 and Table S14, checks of the box (calibrated margin, size-matched scenarios, Miller–Madow) | `r24_experiments.py`, `r24_calibration.py` (rules 37–39), `r24_supplement_tables.py` | `r24_box_coverage.csv`, `r24_box_selection.csv` |
+| Section 5.4 and Table S15, paired intervals and UB-rank in the synthetic regimes | `21_synthetic_regimes_ubrank.py`, `23_synthetic_paired_ci.py` (rules 40 and 42) | `synthetic_regimes_ubrank.json`, `_summary.csv`, `synthetic_regimes_regret_overall.csv`, `synthetic_regimes_*paired*` |
+| Section 5.4 and Table S16, interval-box simulation | `22_interval_box_simulation.py` (rule 41) | `interval_box_simulation.json`, `_summary.csv` |
+| Supplementary Tables S1–S16 | `18_supplementary.py` | `results/supplementary/Supplementary_Material.docx` |
 | Grouping threshold sweep | `06_experiments.py --tau-rho <t> --no-inner --repeats 2 --tag tau<t>` | `exp_tau<t>_*`, sheet `7_tau_rho` |
 
 All random seeds are fixed (see `RULES.md`, rules 6, 7, 15, 19, 24 and 25, and `seeds` in `MANIFEST.json`), so
@@ -251,3 +299,7 @@ installed; without it (it is not in
 the copy of 21 December 2026. The PNG figures can also differ in their pixels, though not in the values they
 show, from one operating system to another (font rendering): `fig1_BA_vs_k.png` was drawn on Windows 11 and
 `fig2_regret_stability.png` on Linux. Other versions of the numerical libraries can change the last digits.
+Version 1.1.0 (peer review of December 2026) adds the scripts and result files of its checks (see "Checks of
+version 1.1.0") and changes no other result file except three: `fig1_BA_vs_k.png`, drawn again lower and with UB-rank
+named (same values), `Supplementary_Material.docx` (Tables S12–S16 and notes to Tables S3, S6 and S9)
+and `rev5_tests.log`, written again with the new tests.

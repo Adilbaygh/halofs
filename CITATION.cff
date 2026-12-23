@@ -5,7 +5,8 @@ title: "halofs: minimax regret selection of correlated plant trait groups under 
 abstract: >-
   Code, configuration, fold-level results, result tables and supplementary tables for the manuscript
   "Minimax Regret Selection of Correlated Plant Trait Groups under Interval Uncertainty: A Case Study on
-  Halophyte Salinity Records". The code is released under the MIT License; the documentation, result
+  Halophyte Salinity Records". Version 1.1.0 adds the checks of the peer review of December 2026
+  (Supplementary Tables S12-S16). The code is released under the MIT License; the documentation, result
   tables, figures, logs and supplementary tables under CC BY 4.0. The source data (TRY, eHALOPH) are not
   included, and values and classes derived from eHALOPH are not covered by these licences (see README.md).
 authors:
@@ -17,9 +18,9 @@ authors:
     affiliation: "Karakalpak State University named after Berdakh"
     orcid: "https://orcid.org/0009-0005-5136-9750"
 license: MIT
-version: 1.0.0
-date-released: 2026-12-22
-doi: 10.5281/zenodo.25511593
+version: 1.1.0
+date-released: 2026-12-23
+doi: 10.5281/zenodo.25511592
 keywords:
   - feature selection
   - minimax regret

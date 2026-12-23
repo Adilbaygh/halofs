@@ -20,6 +20,12 @@ This file lists every rule that the manuscript summarises in one line. Module na
    (`data/try_loader.py`, column `tpl_status`); it is not used for matching. Of the 352 species of the main
    analysis, 343 have an accepted name there and 9 an unresolved one (6 of them matched to eHALOPH by name and 3
    through synonyms); they are kept, and the paper names this as a limitation (Section 6).
+   Check of version 1.1.0 (`scripts/r24_try_rows.py`, Table S12): 10 of the 352 species of the main analysis have
+   more than one TRY row under their binomial, a species-level row and one to three variety or subspecies rows,
+   whose values differ in 26 species-trait pairs. In all 10 the species-level row comes first in the file and
+   already has every trait value that the later rows give, so no value of the main analysis comes from a later
+   row. 6 of the 352 species are reached by more than one TRY binomial (accepted name and synonyms). Table S12
+   repeats the main analysis with two other aggregations (rule 36).
 2. **Salinity values**: field "Maximum salinity tolerated/tested"; every token `value unit` is parsed, and each
    parsed value is a record (the export of 4 December 2026 has 2,128 in its 1,305 rows; Table S1). "Single
    record" in the paper means a single retained value.
@@ -156,8 +162,8 @@ This file lists every rule that the manuscript summarises in one line. Module na
     Box coverage of these matrices is stored per fold and `k`: the fraction of matrices fully inside `[L, U]`
     (`cov_inside` in `exp_<tag>_folds.csv`) and the shares of entries below and above (`cov_below`, `cov_above`);
     the share of entries inside, the "box coverage" of the paper, is `1 - cov_below - cov_above`. Test-part matrices are estimated from about 70 species, so the plug-in mutual
-    information may be biased upwards relative to the training part (about 280 species); this was not
-    quantified.
+    information may be biased upwards relative to the training part (about 280 species); version 1.1.0 checks
+    this and other causes of the low coverage (rules 37-39, Table S14).
 22. **Corrected resampled t-test** (Nadeau and Bengio, 2003; Bouckaert and Frank, 2004):
     `t = mean(d) / sqrt((1/J + n_te/n_tr) var(d))`, `df = J - 1 = 14` for `J = 15` folds (`J = 10`,
     `df = 9` at `k = 4`, which exists in 10 folds), `n_tr`, `n_te` the mean sizes of the folds in each comparison. Error bars in Fig. 1 are plain standard errors across folds (descriptive only); its reference of all six traits follows rule 31.
@@ -304,3 +310,76 @@ This file lists every rule that the manuscript summarises in one line. Module na
     module of `src/` was left out without a message, and a result file changed after the archive was packaged
     with its new checksum, so that the package agreed with its own manifest. After a new computation
     (`--from-rerun`, passed by `run_revision5.sh`) only the presence of the listed files is checked.
+
+## 10. Checks added in version 1.1.0 (peer review of December 2026)
+
+None of these checks was pre-specified; the published results keep the rules above. Rules 35-39 repeat the main
+analysis, and rule 35 also the variants of Table S10, with the published folds and seeds; each rule names what it
+changes. They reuse `06_experiments.py` (`scripts/r24_common.py`) and change no module of `src/`; their results are
+in `results/r24/`, summarised by `scripts/r24_supplement_tables.py` in `results/tables/r24_*`. They ran on Windows 11
+in December 2026, so their interval bounds can differ slightly from the published Linux values
+(`docs/README_repro.md`, "Where each reported result comes from"); `18_supplementary.py` therefore takes the
+published rows of Tables S12 and S14 from the archive (rule 43).
+
+35. **Upper-bound ranking (UB-rank)** (`r24_experiments.py --upper-ranking`; selector `upper` in `results/r24/`): the
+    `k` groups with the largest single-group upper score `F_U({g}) = sum_j w_j u_jg`, ties to the lower group index
+    (the rule of `19_posthoc_checks.py`), added as a sixth selector in the main analysis and the seven variants of
+    Table S10 and evaluated like the others (BA at the common and own budgets, held-out regret, box regret,
+    stability). The other selectors gave the archived choices and outer-fold predictions in every fold
+    (`against_archive` in `ranking_*_meta.json`). UB-rank chose the minimax subset in 311 of the 314 cases with
+    `k < m` (all 40 of the main analysis); the 3 others, all at `k = 2` with `m = 4` (`ssd_combined`, `cap2000`,
+    `thr_lo`), are listed in Table S13. With `L = 0` UB-rank is a minimax subset for `k = 1` and `k = m - 1` (Remark 1
+    of the manuscript); the largest training lower bound was 0.0024 in the main analysis and 0.0023-0.0046 over the
+    eight data sets.
+36. **TRY aggregation** (`r24_try_rows.py`, `r24_experiments.py --try-rows`): the main analysis repeated with two
+    other ways of combining TRY rows (rule 1): `median_rows` (`--try-rows median`), the median of each trait over the
+    rows of a binomial, and `median_names` (`--try-rows median-names`), the median over the rows of all TRY binomials
+    of the species (accepted name and synonyms). Species, labels, folds and seeds are those of the main analysis; 25
+    trait values of 10 species change with `median_rows` and 39 values of 16 species with `median_names` (2 of them
+    missing before). Table S12 also gives the minimax subsets that change and the mean held-out regret of the six
+    selectors at `k = 2, 3`.
+37. **Miller-Madow correction** (`r24_experiments.py --relevance miller-madow`): in `r_j = I(X_j;Y)/H(Y)` (rule 11)
+    each plug-in entropy, that is, `H(X_j)`, `H(Y)` and `H(X_j,Y)` of the mutual information and the class entropy,
+    gets the Miller-Madow term `(K - 1)/(2n)` (`K` occupied cells, `n` rows of the sample, natural logarithms), and
+    the ratio is clipped to `[0, 1]`. The correction applies wherever `r_j` is used: representatives, `pi_g(k)`,
+    training scenarios and held-out matrices; mRMR and mRMR-G keep their plug-in criterion (rule 17). A species counts
+    in `n` as often as a bootstrap resample holds it, so the correction does not account for repeated species. The
+    representatives stayed the same in every fold. Table S14 gives the coverage, `R*` and the choices.
+38. **Size-matched training scenarios** (`r24_experiments.py --scenario-size test`): each of the 30 training resamples
+    of rule 14 first draws, genus by genus and without replacement, a subsample of the training part with as many
+    species as the outer test part (`n_te`; the last genus is cut at random to reach this size), and rule 14 is then
+    applied to it. Groups, representatives, `pi_g(k)` and the held-out matrices of rule 21 stay the published ones.
+    This gives the training box the sampling variability of matrices estimated from `n_te` species (in the inner folds
+    of rule 20, from as many species as the inner validation part). Table S14.
+39. **Calibrated margin** (`r24_calibration.py`): for every outer fold and budget `k`, `eta` of
+    eq. (3) is the smallest value of 0 and `0.0025 * 2^i`, `i = 0, ..., 6`, at which the boxes of the inner training
+    parts (the three genus-grouped inner folds of rule 6, with the lighter selector of rule 20) contain at least 90 %
+    of the entries of validation matrices built as in rule 21 from the inner validation parts (pooled over the inner
+    folds); the box of the outer training part is then widened by that `eta`. Table S14 gives `eta`, the coverage,
+    `R*` and the choices. The maximin choices are left out: `eta` was at least 0.0025 in every fold, above every
+    training lower bound of the main analysis (rule 35), so every `l_jg` is 0 after widening and the maximin criterion
+    only reflects its tie rule.
+40. **Synthetic regimes with UB-rank** (`21_synthetic_regimes_ubrank.py`): the 27 regimes of
+    rule 25 rerun with the same replicates, random streams and selector settings and UB-rank added; `--check`
+    compares the five published selectors with `synthetic_regimes.csv` (on Linux the same choices, and values
+    within 1e-16). It writes
+    `synthetic_regimes_ubrank.json` and `_summary.csv`; its per-replicate file `synthetic_regimes_ubrank.csv`
+    (3.5 MB, about 30 minutes on 4 cores) is not archived. In these regimes the lower bounds are positive
+    (`l/u` about 0.06 at `k = 2`).
+41. **Interval-box simulation** (`22_interval_box_simulation.py`): 64 regimes (`m` 4-10,
+    `k` 2-3, two levels of overlap between groups, four levels of the relative spread that set the lower bounds
+    from near zero to about half the upper bounds), 1,000 replicates each, seed 20261223; true regret of the
+    minimax, UB-rank, maximin and midpoint subsets for a known coefficient matrix, and box regret (eq. (11)).
+    The first 50 replicates of every regime are recomputed with `halofs.optimization`, and the run stops on any
+    difference. Table S16.
+42. **Paired differences** (`23_synthetic_paired_ci.py`): from `synthetic_regimes.csv` (rule 25), the
+    mean paired difference in population regret between each method and the minimax subset, overall and per
+    regime, with stratified bootstrap (10,000 draws, replicates resampled within regimes) and t intervals; from
+    the per-replicate file of rule 40, the same for UB-rank (skipped when that file is absent). `--check` compares a
+    rerun with the archived files. Table S15.
+43. **Archived and rerun values in Tables S12-S16** (`18_supplementary.py`): the rows of the published analysis
+    in Tables S12 and S14 repeat the archived values (sheets `4_regret`, `5_stability` and `11_coverage` of
+    `paper_tables.xlsx` and `posthoc_checks.json`), and the other rows come from the reruns of rules 35-39. The
+    script stops if the rerun of the published analysis on which they rest differs from the archive by more than
+    0.005e-3 in a mean held-out regret, 0.05e-3 in mean `R*`, 0.0005 in a coverage share or 0.001 in a stability
+    index, or if it changed a published choice.

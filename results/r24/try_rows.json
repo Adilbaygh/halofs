@@ -1,0 +1,379 @@
+{
+ "try_rows": 46047,
+ "try_rows_by_level": {
+  "species": 44956,
+  "variety or subspecies": 922,
+  "genus": 169
+ },
+ "used_traits": [
+  "plant_height",
+  "stem_density",
+  "leaf_area",
+  "lma",
+  "leaf_n",
+  "seed_mass"
+ ],
+ "sets": {
+  "all matched species": {
+   "species": 655,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 22,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 18,
+    "1 species + 2 variety or subspecies": 2,
+    "1 species + 3 variety or subspecies": 2
+   },
+   "of_which_a_used_trait_has_different_values": 21,
+   "of_which_a_candidate_trait_has_different_values": 21,
+   "of_which_the_species_level_row_is_first_in_the_file": 22,
+   "of_which_a_later_row_fills_a_missing_value": 2,
+   "values_taken_from_a_later_row": 4,
+   "species_without_a_species_level_row": 3,
+   "species_with_different_values_by_trait": {
+    "plant_height": 13,
+    "stem_density": 2,
+    "leaf_area": 8,
+    "lma": 8,
+    "leaf_n": 5,
+    "seed_mass": 16
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 52,
+    "median": 1.255,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 13,
+   "of_which_the_median_over_all_binomials_changes_a_value": 13,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 4
+  },
+  "main": {
+   "species": 352,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 10,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 7,
+    "1 species + 2 variety or subspecies": 1,
+    "1 species + 3 variety or subspecies": 2
+   },
+   "of_which_a_used_trait_has_different_values": 10,
+   "of_which_a_candidate_trait_has_different_values": 10,
+   "of_which_the_species_level_row_is_first_in_the_file": 10,
+   "of_which_a_later_row_fills_a_missing_value": 0,
+   "values_taken_from_a_later_row": 0,
+   "species_without_a_species_level_row": 3,
+   "species_with_different_values_by_trait": {
+    "plant_height": 7,
+    "stem_density": 1,
+    "leaf_area": 4,
+    "lma": 4,
+    "leaf_n": 2,
+    "seed_mass": 8
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 26,
+    "median": 1.423,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 6,
+   "of_which_the_median_over_all_binomials_changes_a_value": 6,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 2,
+   "same_data_with_the_rule_species_level_row_first": true
+  },
+  "mM_only": {
+   "species": 268,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 7,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 6,
+    "1 species + 3 variety or subspecies": 1
+   },
+   "of_which_a_used_trait_has_different_values": 7,
+   "of_which_a_candidate_trait_has_different_values": 7,
+   "of_which_the_species_level_row_is_first_in_the_file": 7,
+   "of_which_a_later_row_fills_a_missing_value": 0,
+   "values_taken_from_a_later_row": 0,
+   "species_without_a_species_level_row": 2,
+   "species_with_different_values_by_trait": {
+    "plant_height": 3,
+    "stem_density": 1,
+    "leaf_area": 3,
+    "lma": 3,
+    "leaf_n": 3,
+    "seed_mass": 5
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 18,
+    "median": 1.356,
+    "largest": 3.368
+   },
+   "species_reached_by_several_try_binomials": 6,
+   "of_which_the_median_over_all_binomials_changes_a_value": 6,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 3,
+   "same_data_with_the_rule_species_level_row_first": true
+  },
+  "ssd_combined": {
+   "species": 352,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 10,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 7,
+    "1 species + 2 variety or subspecies": 1,
+    "1 species + 3 variety or subspecies": 2
+   },
+   "of_which_a_used_trait_has_different_values": 10,
+   "of_which_a_candidate_trait_has_different_values": 10,
+   "of_which_the_species_level_row_is_first_in_the_file": 10,
+   "of_which_a_later_row_fills_a_missing_value": 0,
+   "values_taken_from_a_later_row": 0,
+   "species_without_a_species_level_row": 3,
+   "species_with_different_values_by_trait": {
+    "plant_height": 7,
+    "stem_density": 3,
+    "leaf_area": 4,
+    "lma": 4,
+    "leaf_n": 2,
+    "seed_mass": 8
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 28,
+    "median": 1.396,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 6,
+   "of_which_the_median_over_all_binomials_changes_a_value": 6,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 2,
+   "same_data_with_the_rule_species_level_row_first": true
+  },
+  "cap2000": {
+   "species": 350,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 10,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 7,
+    "1 species + 2 variety or subspecies": 1,
+    "1 species + 3 variety or subspecies": 2
+   },
+   "of_which_a_used_trait_has_different_values": 10,
+   "of_which_a_candidate_trait_has_different_values": 10,
+   "of_which_the_species_level_row_is_first_in_the_file": 10,
+   "of_which_a_later_row_fills_a_missing_value": 0,
+   "values_taken_from_a_later_row": 0,
+   "species_without_a_species_level_row": 3,
+   "species_with_different_values_by_trait": {
+    "plant_height": 7,
+    "stem_density": 1,
+    "leaf_area": 4,
+    "lma": 4,
+    "leaf_n": 2,
+    "seed_mass": 8
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 26,
+    "median": 1.423,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 6,
+   "of_which_the_median_over_all_binomials_changes_a_value": 6,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 2,
+   "same_data_with_the_rule_species_level_row_first": true
+  },
+  "thr_lo": {
+   "species": 356,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 12,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 9,
+    "1 species + 2 variety or subspecies": 1,
+    "1 species + 3 variety or subspecies": 2
+   },
+   "of_which_a_used_trait_has_different_values": 12,
+   "of_which_a_candidate_trait_has_different_values": 12,
+   "of_which_the_species_level_row_is_first_in_the_file": 12,
+   "of_which_a_later_row_fills_a_missing_value": 1,
+   "values_taken_from_a_later_row": 3,
+   "species_without_a_species_level_row": 3,
+   "species_with_different_values_by_trait": {
+    "plant_height": 9,
+    "stem_density": 1,
+    "leaf_area": 5,
+    "lma": 5,
+    "leaf_n": 3,
+    "seed_mass": 8
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 31,
+    "median": 1.443,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 7,
+   "of_which_the_median_over_all_binomials_changes_a_value": 7,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 2,
+   "same_data_with_the_rule_species_level_row_first": true
+  },
+  "thr_hi": {
+   "species": 363,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 12,
+   "levels_of_these_rows": {
+    "1 species + 2 variety or subspecies": 1,
+    "1 species + 3 variety or subspecies": 2,
+    "1 species + 1 variety or subspecies": 9
+   },
+   "of_which_a_used_trait_has_different_values": 11,
+   "of_which_a_candidate_trait_has_different_values": 11,
+   "of_which_the_species_level_row_is_first_in_the_file": 12,
+   "of_which_a_later_row_fills_a_missing_value": 1,
+   "values_taken_from_a_later_row": 1,
+   "species_without_a_species_level_row": 2,
+   "species_with_different_values_by_trait": {
+    "plant_height": 7,
+    "stem_density": 1,
+    "leaf_area": 3,
+    "lma": 2,
+    "leaf_n": 3,
+    "seed_mass": 9
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 25,
+    "median": 1.657,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 7,
+   "of_which_the_median_over_all_binomials_changes_a_value": 7,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 4,
+   "same_data_with_the_rule_species_level_row_first": true
+  },
+  "no_pct": {
+   "species": 355,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 10,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 7,
+    "1 species + 2 variety or subspecies": 1,
+    "1 species + 3 variety or subspecies": 2
+   },
+   "of_which_a_used_trait_has_different_values": 10,
+   "of_which_a_candidate_trait_has_different_values": 10,
+   "of_which_the_species_level_row_is_first_in_the_file": 10,
+   "of_which_a_later_row_fills_a_missing_value": 0,
+   "values_taken_from_a_later_row": 0,
+   "species_without_a_species_level_row": 3,
+   "species_with_different_values_by_trait": {
+    "plant_height": 7,
+    "stem_density": 1,
+    "leaf_area": 4,
+    "lma": 4,
+    "leaf_n": 2,
+    "seed_mass": 8
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 26,
+    "median": 1.423,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 6,
+   "of_which_the_median_over_all_binomials_changes_a_value": 6,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 2,
+   "same_data_with_the_rule_species_level_row_first": true
+  },
+  "no_syn": {
+   "species": 314,
+   "candidate_traits": [
+    "plant_height",
+    "leaf_area",
+    "lma",
+    "leaf_n",
+    "seed_mass"
+   ],
+   "species_with_several_try_rows_of_their_binomial": 9,
+   "levels_of_these_rows": {
+    "1 species + 1 variety or subspecies": 6,
+    "1 species + 2 variety or subspecies": 1,
+    "1 species + 3 variety or subspecies": 2
+   },
+   "of_which_a_used_trait_has_different_values": 9,
+   "of_which_a_candidate_trait_has_different_values": 9,
+   "of_which_the_species_level_row_is_first_in_the_file": 9,
+   "of_which_a_later_row_fills_a_missing_value": 0,
+   "values_taken_from_a_later_row": 0,
+   "species_without_a_species_level_row": 2,
+   "species_with_different_values_by_trait": {
+    "plant_height": 7,
+    "stem_density": 1,
+    "leaf_area": 4,
+    "lma": 4,
+    "leaf_n": 2,
+    "seed_mass": 7
+   },
+   "factor_between_largest_and_smallest_value": {
+    "species_trait_pairs": 25,
+    "median": 1.402,
+    "largest": 5.783
+   },
+   "species_reached_by_several_try_binomials": 6,
+   "of_which_the_median_over_all_binomials_changes_a_value": 6,
+   "of_which_the_median_over_all_binomials_fills_a_missing_value": 2,
+   "same_data_with_the_rule_species_level_row_first": true
+  }
+ },
+ "main_with_medians": {
+  "median": {
+   "species_changed": 10,
+   "values_changed": 25,
+   "of_which_missing_before": 0
+  },
+  "median-names": {
+   "species_changed": 16,
+   "values_changed": 39,
+   "of_which_missing_before": 2
+  }
+ }
+}

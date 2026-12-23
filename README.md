@@ -5,8 +5,11 @@ Interval Uncertainty: A Case Study on Halophyte Salinity Records" by Adilbay Kud
 Oteshova (Karakalpak State University named after Berdakh, Nukus, Uzbekistan), prepared for the
 International Conference on Applied Innovations in IT (ICAIIT).
 
-Version 1.0.0 of this repository is archived on Zenodo, doi:
-[10.5281/zenodo.25511593](https://doi.org/10.5281/zenodo.25511593); the paper cites this DOI.
+Version 1.1.0 adds the checks asked for by the peer review of the manuscript in December 2026
+(Supplementary Tables S12–S16; `docs/RULES.md`, section 10) and leaves the published analysis as it was. All
+versions are archived on Zenodo under the concept DOI
+[10.5281/zenodo.25511592](https://doi.org/10.5281/zenodo.25511592), which the manuscript cites and which leads
+to the newest version; version 1.0.0 is [10.5281/zenodo.25511593](https://doi.org/10.5281/zenodo.25511593).
 
 ## Start here
 
@@ -15,9 +18,10 @@ Version 1.0.0 of this repository is archived on Zenodo, doi:
 | `docs/README_repro.md` | contents of the repository, how to rerun everything, and the script behind each table and figure of the manuscript |
 | `docs/RULES.md` | every computational rule and definition that the manuscript summarises in one line |
 | `MANIFEST.json` | SHA-256 checksums of the repository files, software versions, random seeds, and checksums of the two source-data files |
-| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S11 cited in the manuscript |
+| `results/supplementary/Supplementary_Material.docx` | Supplementary Tables S1–S16 cited in the manuscript |
 | `results/tables/paper_tables.xlsx` | the values behind the tables and figures of the manuscript and Supplementary Tables S4–S10, sheet by sheet |
 | `results/tables/iterative_cap.json` | Table S11: the post hoc check of 10 against 200 rounds of the iterative imputer |
+| `run_r24.sh`, `results/r24/` | the checks of version 1.1.0 (Tables S12–S16): upper-bound ranking, other aggregations of the TRY rows, calibrated and size-matched boxes, the Miller–Madow correction, paired intervals in the synthetic regimes and an interval-box simulation (`docs/README_repro.md`, "Checks of version 1.1.0") |
 
 ## Quick start
 
@@ -27,6 +31,7 @@ pip install -r requirements-lock.txt              # exact versions (Python >= 3.
 python -m pytest -q                               # unit tests
 python scripts/verify_public_results.py --check-manifest   # checks the published files (no source data needed)
 bash run_revision5.sh                             # all results except the solver run times (about 1.75 h on 4 cores)
+bash run_r24.sh                                   # the checks of version 1.1.0 (Tables S12-S16)
 ```
 
 On Windows, in PowerShell, create the environment with `python -m venv .venv` and call its Python directly:
@@ -89,7 +94,8 @@ match.
 ## How to cite
 
 Cite this repository as given in `CITATION.cff` (on GitHub: "Cite this repository"), with the DOI of its
-Zenodo record, 10.5281/zenodo.25511593. Please also cite the source data, that is, TRY as
+Zenodo records, 10.5281/zenodo.25511592 (all versions; version 1.0.0: 10.5281/zenodo.25511593). Please also
+cite the source data, that is, TRY as
 described in `docs/README_repro.md`, "Source data", and eHALOPH as J. Santos, M. Al-Azzawi, J. Aronson and
 T. J. Flowers (2016), Plant and Cell Physiology 57(1): e10, doi: 10.1093/pcp/pcv155, with
 https://ehaloph.uc.pt.
@@ -97,7 +103,7 @@ https://ehaloph.uc.pt.
 ## Licence
 
 The code, that is, the Python package, scripts, tests, configuration and shell script (`src/`, `scripts/`,
-`tests/`, `configs/`, `run_revision5.sh`, `pyproject.toml` and the two requirements files), is released
+`tests/`, `configs/`, `run_revision5.sh`, `run_r24.sh`, `pyproject.toml` and the two requirements files), is released
 under the MIT License (`LICENSE`); the words "associated documentation files" in `LICENSE` do not extend it
 to the documentation, results or supplement. The documentation, result tables, figures, logs and the
 supplementary material are released under the Creative Commons Attribution 4.0 International licence

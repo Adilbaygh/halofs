@@ -1,0 +1,146 @@
+{
+ "minutes": 0.5,
+ "chosen_margin": {
+  "1": {
+   "rep 0 fold 0": 0.0025,
+   "rep 0 fold 1": 0.0025,
+   "rep 0 fold 2": 0.0025,
+   "rep 0 fold 3": 0.0025,
+   "rep 0 fold 4": 0.005,
+   "rep 1 fold 0": 0.005,
+   "rep 1 fold 1": 0.005,
+   "rep 1 fold 2": 0.01,
+   "rep 1 fold 3": 0.005,
+   "rep 1 fold 4": 0.005,
+   "rep 2 fold 0": 0.005,
+   "rep 2 fold 1": 0.0025,
+   "rep 2 fold 2": 0.0025,
+   "rep 2 fold 3": 0.005,
+   "rep 2 fold 4": 0.01
+  },
+  "2": {
+   "rep 0 fold 0": 0.01,
+   "rep 0 fold 1": 0.01,
+   "rep 0 fold 2": 0.01,
+   "rep 0 fold 3": 0.01,
+   "rep 0 fold 4": 0.01,
+   "rep 1 fold 0": 0.01,
+   "rep 1 fold 1": 0.01,
+   "rep 1 fold 2": 0.02,
+   "rep 1 fold 3": 0.01,
+   "rep 1 fold 4": 0.01,
+   "rep 2 fold 0": 0.01,
+   "rep 2 fold 1": 0.01,
+   "rep 2 fold 2": 0.01,
+   "rep 2 fold 3": 0.02,
+   "rep 2 fold 4": 0.02
+  },
+  "3": {
+   "rep 0 fold 0": 0.02,
+   "rep 0 fold 1": 0.01,
+   "rep 0 fold 2": 0.02,
+   "rep 0 fold 3": 0.01,
+   "rep 0 fold 4": 0.02,
+   "rep 1 fold 0": 0.02,
+   "rep 1 fold 1": 0.02,
+   "rep 1 fold 2": 0.02,
+   "rep 1 fold 3": 0.02,
+   "rep 1 fold 4": 0.02,
+   "rep 2 fold 0": 0.02,
+   "rep 2 fold 1": 0.01,
+   "rep 2 fold 2": 0.01,
+   "rep 2 fold 3": 0.02,
+   "rep 2 fold 4": 0.04
+  },
+  "4": {
+   "rep 0 fold 1": 0.02,
+   "rep 0 fold 2": 0.02,
+   "rep 0 fold 3": 0.02,
+   "rep 1 fold 1": 0.02,
+   "rep 1 fold 2": 0.02,
+   "rep 1 fold 3": 0.02,
+   "rep 2 fold 1": 0.02,
+   "rep 2 fold 2": 0.02,
+   "rep 2 fold 3": 0.02,
+   "rep 2 fold 4": 0.04
+  }
+ },
+ "validation_coverage": {
+  "1": {
+   "0": 0.663243,
+   "0.0025": 0.886069,
+   "0.005": 0.919376,
+   "0.01": 0.947459,
+   "0.02": 0.9733,
+   "0.04": 0.992505,
+   "0.08": 0.999029,
+   "0.16": 0.999936
+  },
+  "2": {
+   "0": 0.639508,
+   "0.0025": 0.790686,
+   "0.005": 0.856507,
+   "0.01": 0.917836,
+   "0.02": 0.95864,
+   "0.04": 0.985757,
+   "0.08": 0.997887,
+   "0.16": 0.999911
+  },
+  "3": {
+   "0": 0.639508,
+   "0.0025": 0.736406,
+   "0.005": 0.798492,
+   "0.01": 0.871655,
+   "0.02": 0.938363,
+   "0.04": 0.980432,
+   "0.08": 0.997342,
+   "0.16": 0.999911
+  },
+  "4": {
+   "0": 0.63886,
+   "0.0025": 0.720382,
+   "0.005": 0.776064,
+   "0.01": 0.850994,
+   "0.02": 0.926562,
+   "0.04": 0.976262,
+   "0.08": 0.996491,
+   "0.16": 0.999862
+  }
+ }
+}
+k=1 eta calibrated folds 15 entries 0.835 above 0.165 below 0.000 matrices 0.226 R* 7.86e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0          folds 15 entries 0.507 above 0.492 below 0.002 matrices 0.011 R* 2.82e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0.0025     folds 15 entries 0.791 above 0.209 below 0.000 matrices 0.162 R* 5.70e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0.005      folds 15 entries 0.848 above 0.152 below 0.000 matrices 0.261 R* 8.20e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0.01       folds 15 entries 0.890 above 0.110 below 0.000 matrices 0.369 R* 13.20e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0.02       folds 15 entries 0.929 above 0.071 below 0.000 matrices 0.517 R* 23.20e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0.04       folds 15 entries 0.972 above 0.028 below 0.000 matrices 0.769 R* 43.20e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0.08       folds 15 entries 0.996 above 0.004 below 0.000 matrices 0.954 R* 83.20e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=1 eta 0.16       folds 15 entries 1.000 above 0.000 below 0.000 matrices 1.000 R* 163.20e-3 | minimax 0.15 (0); maximin 0.15 (0); midpoint 0.15 (0); mrmr 15.88 (0); mrmr_g 15.88 (0); upper 0.15 (0)
+k=2 eta calibrated folds 15 entries 0.827 above 0.173 below 0.000 matrices 0.251 R* 17.22e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0          folds 15 entries 0.502 above 0.496 below 0.002 matrices 0.007 R* 4.68e-3 | minimax 0.48 (0); maximin 1.21 (0); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0.0025     folds 15 entries 0.638 above 0.362 below 0.000 matrices 0.042 R* 7.72e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0.005      folds 15 entries 0.719 above 0.281 below 0.000 matrices 0.091 R* 10.22e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0.01       folds 15 entries 0.810 above 0.190 below 0.000 matrices 0.219 R* 15.22e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0.02       folds 15 entries 0.893 above 0.107 below 0.000 matrices 0.401 R* 25.22e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0.04       folds 15 entries 0.954 above 0.046 below 0.000 matrices 0.652 R* 45.22e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0.08       folds 15 entries 0.990 above 0.010 below 0.000 matrices 0.900 R* 85.22e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=2 eta 0.16       folds 15 entries 1.000 above 0.000 below 0.000 matrices 0.996 R* 165.22e-3 | minimax 0.48 (0); maximin 1.65 (10); midpoint 0.92 (0); mrmr 1.89 (0); mrmr_g 3.26 (0); upper 0.48 (0)
+k=3 eta calibrated folds 15 entries 0.820 above 0.180 below 0.000 matrices 0.241 R* 16.35e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0          folds 15 entries 0.502 above 0.496 below 0.002 matrices 0.007 R* 3.88e-3 | minimax 0.45 (0); maximin 1.25 (0); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0.0025     folds 15 entries 0.581 above 0.419 below 0.000 matrices 0.022 R* 6.02e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0.005      folds 15 entries 0.646 above 0.354 below 0.000 matrices 0.049 R* 7.68e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0.01       folds 15 entries 0.737 above 0.263 below 0.000 matrices 0.126 R* 11.02e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0.02       folds 15 entries 0.838 above 0.162 below 0.000 matrices 0.277 R* 17.68e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0.04       folds 15 entries 0.933 above 0.067 below 0.000 matrices 0.563 R* 31.02e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0.08       folds 15 entries 0.985 above 0.015 below 0.000 matrices 0.861 R* 57.68e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=3 eta 0.16       folds 15 entries 0.999 above 0.001 below 0.000 matrices 0.990 R* 111.02e-3 | minimax 0.45 (0); maximin 1.62 (9); midpoint 0.64 (0); mrmr 2.81 (0); mrmr_g 1.51 (0); upper 0.45 (0)
+k=4 eta calibrated folds 10 entries 0.860 above 0.140 below 0.000 matrices 0.273 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0          folds 10 entries 0.532 above 0.466 below 0.002 matrices 0.005 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0.0025     folds 10 entries 0.601 above 0.399 below 0.000 matrices 0.015 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0.005      folds 10 entries 0.657 above 0.343 below 0.000 matrices 0.037 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0.01       folds 10 entries 0.740 above 0.260 below 0.000 matrices 0.102 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0.02       folds 10 entries 0.843 above 0.157 below 0.000 matrices 0.243 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0.04       folds 10 entries 0.938 above 0.062 below 0.000 matrices 0.542 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0.08       folds 10 entries 0.989 above 0.011 below 0.000 matrices 0.863 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)
+k=4 eta 0.16       folds 10 entries 1.000 above 0.000 below 0.000 matrices 0.993 R* 0.00e-3 | minimax 0.00 (0); maximin 0.00 (0); midpoint 0.00 (0); mrmr 2.43 (0); mrmr_g 0.00 (0); upper 0.00 (0)

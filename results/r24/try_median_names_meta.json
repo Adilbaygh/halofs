@@ -1,0 +1,221 @@
+{
+ "tag": "try_median_names",
+ "variant": "main",
+ "options": {
+  "upper": true,
+  "relevance": "plugin",
+  "scenario_size": "train",
+  "try_rows": "median-names"
+ },
+ "repeats": 3,
+ "seeds": "outer split 42 + rep; fold seed s = 42 + 100 rep + fold; pi s, scenarios s + 1, held-out s + 7",
+ "inner_classifiers": [
+  "logreg",
+  "rf"
+ ],
+ "n_species": 352,
+ "n_train_mean": 281.6,
+ "n_test_mean": 70.4,
+ "groups_all_species": [
+  [
+   "plant_height",
+   "seed_mass"
+  ],
+  [
+   "leaf_area"
+  ],
+  [
+   "lma"
+  ],
+  [
+   "leaf_n"
+  ]
+ ],
+ "stability": {
+  "1": {
+   "maximin": {
+    "n_sets": 15,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": 1.0
+   },
+   "midpoint": {
+    "n_sets": 15,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": 1.0
+   },
+   "minimax": {
+    "n_sets": 15,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": 1.0
+   },
+   "mrmr": {
+    "n_sets": 15,
+    "nogueira_d6": 0.3486,
+    "nogueira_d5": 0.3214,
+    "sechidis_d5": 0.2781,
+    "nogueira_groups": 0.2762
+   },
+   "mrmr_g": {
+    "n_sets": 15,
+    "nogueira_d6": 0.3486,
+    "nogueira_d5": 0.3214,
+    "sechidis_d5": 0.2781,
+    "nogueira_groups": 0.2762
+   },
+   "upper": {
+    "n_sets": 15,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": 1.0
+   }
+  },
+  "2": {
+   "maximin": {
+    "n_sets": 15,
+    "nogueira_d6": 0.5571,
+    "nogueira_d5": 0.5079,
+    "sechidis_d5": 0.4765,
+    "nogueira_groups": 0.4095
+   },
+   "midpoint": {
+    "n_sets": 15,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": 1.0
+   },
+   "minimax": {
+    "n_sets": 15,
+    "nogueira_d6": 0.4714,
+    "nogueira_d5": 0.4127,
+    "sechidis_d5": 0.3752,
+    "nogueira_groups": 0.2952
+   },
+   "mrmr": {
+    "n_sets": 15,
+    "nogueira_d6": 0.35,
+    "nogueira_d5": 0.2778,
+    "sechidis_d5": 0.4344,
+    "nogueira_groups": 0.5143
+   },
+   "mrmr_g": {
+    "n_sets": 15,
+    "nogueira_d6": 0.4071,
+    "nogueira_d5": 0.3413,
+    "sechidis_d5": 0.2992,
+    "nogueira_groups": 0.2095
+   },
+   "upper": {
+    "n_sets": 15,
+    "nogueira_d6": 0.4714,
+    "nogueira_d5": 0.4127,
+    "sechidis_d5": 0.3752,
+    "nogueira_groups": 0.2952
+   }
+  },
+  "3": {
+   "maximin": {
+    "n_sets": 15,
+    "nogueira_d6": 0.6063,
+    "nogueira_d5": 0.5079,
+    "sechidis_d5": 0.4765,
+    "nogueira_groups": 0.2127
+   },
+   "midpoint": {
+    "n_sets": 15,
+    "nogueira_d6": 0.6,
+    "nogueira_d5": 0.5,
+    "sechidis_d5": 0.4681,
+    "nogueira_groups": 0.2
+   },
+   "minimax": {
+    "n_sets": 15,
+    "nogueira_d6": 0.6,
+    "nogueira_d5": 0.5,
+    "sechidis_d5": 0.4681,
+    "nogueira_groups": 0.2
+   },
+   "mrmr": {
+    "n_sets": 15,
+    "nogueira_d6": 0.4095,
+    "nogueira_d5": 0.2619,
+    "sechidis_d5": 0.382,
+    "nogueira_groups": 0.3547
+   },
+   "mrmr_g": {
+    "n_sets": 15,
+    "nogueira_d6": 0.6063,
+    "nogueira_d5": 0.5079,
+    "sechidis_d5": 0.4765,
+    "nogueira_groups": 0.2127
+   },
+   "upper": {
+    "n_sets": 15,
+    "nogueira_d6": 0.6,
+    "nogueira_d5": 0.5,
+    "sechidis_d5": 0.4681,
+    "nogueira_groups": 0.2
+   }
+  },
+  "4": {
+   "maximin": {
+    "n_sets": 11,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": null
+   },
+   "midpoint": {
+    "n_sets": 11,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": null
+   },
+   "minimax": {
+    "n_sets": 11,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": null
+   },
+   "mrmr": {
+    "n_sets": 11,
+    "nogueira_d6": 0.5364,
+    "nogueira_d5": 0.2273,
+    "sechidis_d5": 0.1779,
+    "nogueira_groups": 0.1426
+   },
+   "mrmr_g": {
+    "n_sets": 11,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": null
+   },
+   "upper": {
+    "n_sets": 11,
+    "nogueira_d6": 1.0,
+    "nogueira_d5": 1.0,
+    "sechidis_d5": 1.0,
+    "nogueira_groups": null
+   }
+  }
+ },
+ "minutes": 3.6,
+ "versions": {
+  "python": "3.13.17",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.0.5"
+ }
+}

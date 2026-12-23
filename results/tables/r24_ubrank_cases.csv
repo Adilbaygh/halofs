@@ -1,0 +1,4 @@
+data_set,rep,fold,m,k,minimax_groups,ubrank_groups,box_regret_minimax_e3,box_regret_ubrank_e3,heldout_regret_minimax_e3,heldout_regret_ubrank_e3
+ssd_combined,2,1,4,2,plant_height+stem_density+seed_mass; leaf_area,plant_height+stem_density+seed_mass; leaf_n,4.596299,4.909787,0.436686,0.136789
+cap2000,1,0,4,2,plant_height+seed_mass; lma,plant_height+seed_mass; leaf_area,4.967539,5.196655,0.618292,1.589345
+thr_lo,2,0,4,2,plant_height+seed_mass; leaf_area,plant_height+seed_mass; leaf_n,4.485434,4.542804,1.343184,1.418834

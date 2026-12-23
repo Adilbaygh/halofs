@@ -1,8 +1,8 @@
 """Build a top-level, rerunnable package with its own checksum manifest.
 
 Default and --public remove species-level tables and names in prediction/split files, and take the .py files of
-src/ and tests/ and the rev5_*.log files only if the reference MANIFEST.json lists them, so that a local file that is
-not part of the archive is not exported (the names left out are printed).
+src/ and tests/, the files of results/r24/ and the rev5_*.log and r24_*.log files only if the reference MANIFEST.json
+lists them, so that a local file that is not part of the archive is not exported (the names left out are printed).
 --private is explicit and requires the two raw inputs and private tables.
 --from-rerun is used by run_revision5.sh for a new computation.
 --allow-other-inputs accepts source files other than the published snapshots (scripts/verify_inputs.py) and
@@ -31,13 +31,24 @@ SUFFIXES = ["folds.csv", "selections.csv", "kstar.csv", "meta.json", "details.js
 OTHER_TABLES = ["ablation_fixed.csv", "ablation_fixed.json", "synthetic_correlated_k2.csv", "synthetic_correlated_k2.json",
                 "synthetic_regimes.csv", "synthetic_regimes_summary.csv", "synthetic_regimes.json",
                 "stability_ties_main.json", "label_checks.json", "full_fit.json", "runtime.json", "paper_tables.xlsx",
-                "posthoc_checks.json", "iterative_cap.json"]
+                "posthoc_checks.json", "iterative_cap.json",
+                # version 1.1.0 (peer review of December 2026): Tables S12-S16
+                "r24_try_variants.csv", "r24_try_rows.json", "r24_ubrank_counts.csv", "r24_ubrank_cases.csv",
+                "r24_box_coverage.csv", "r24_box_selection.csv", "synthetic_regimes_ubrank.json",
+                "synthetic_regimes_ubrank_summary.csv", "synthetic_regimes_regret_overall.csv",
+                "synthetic_regimes_paired_overall.csv", "synthetic_regimes_paired_by_regime.csv",
+                "synthetic_regimes_ubrank_paired_overall.csv", "synthetic_regimes_ubrank_paired_by_regime.csv",
+                "interval_box_simulation.json", "interval_box_simulation_summary.csv"]
 FIGURES = ["fig1_BA_vs_k.png", "fig2_regret_stability.png"]
 # Scripts behind the published numbers.
 SCRIPTS = ["_common.py", "verify_public_results.py", "verify_inputs.py", "06_experiments.py", "07_paper_tables.py", "09_synthetic_correlated.py", "10_runtime.py",
            "11_full_fit.py", "13_ablation_fixed.py", "14_label_checks.py", "15_synthetic_regimes.py",
            "16_stability_ties.py", "17_export_package.py", "18_supplementary.py", "19_posthoc_checks.py",
-           "20_iterative_cap.py", "run_toy_example.py"]
+           "20_iterative_cap.py", "run_toy_example.py",
+           # version 1.1.0 (peer review of December 2026)
+           "21_synthetic_regimes_ubrank.py", "22_interval_box_simulation.py", "23_synthetic_paired_ci.py",
+           "r24_common.py", "r24_experiments.py", "r24_tables.py", "r24_try_rows.py", "r24_calibration.py",
+           "r24_supplement_tables.py"]
 CONFIGS = ["default.yaml", "synthetic_regimes.yaml"]
 # Guide files in docs/.
 DOCS = ["README_repro.md", "RULES.md"]
@@ -173,7 +184,7 @@ def main():
         for filename in files:
             include(Path(d) / filename)
     for filename in ("README.md", "LICENSE", "CITATION.cff", ".gitignore", ".gitattributes",
-                     "pyproject.toml", "requirements.txt", "requirements-lock.txt", "run_revision5.sh",
+                     "pyproject.toml", "requirements.txt", "requirements-lock.txt", "run_revision5.sh", "run_r24.sh",
                      "data/raw/README.md", "results/supplementary/Supplementary_Material.docx"):
         include(filename)
     tables = Path("results/tables")
@@ -189,9 +200,13 @@ def main():
             include(rel)
     for filename in FIGURES:
         include(Path("results/figures") / filename)
+    # results of the checks of version 1.1.0 on the real data (scripts/r24_*.py, run_r24.sh)
+    for p in sorted((ROOT / "results/r24").rglob("*")):
+        if p.is_file() and listed_or_private(p.relative_to(ROOT)):
+            include(p.relative_to(ROOT))
     logs = Path("results/logs")
     (pkg / logs).mkdir()
-    for f in sorted((ROOT / logs).glob("rev5_*.log")):
+    for f in sorted([*(ROOT / logs).glob("rev5_*.log"), *(ROOT / logs).glob("r24_*.log")]):
         if not listed_or_private(f.relative_to(ROOT)):
             continue
         txt = f.read_text(encoding="utf-8", errors="replace").replace(str(ROOT), ".")

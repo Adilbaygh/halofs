@@ -1,0 +1,582 @@
+
+== ranking_main  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (352 species)
+ k = 1 (15 folds): entries inside 0.507, above u 0.492, below l 0.002, matrices inside 0.0111, held-out/training mean entry 5.467, without extra masking 4.459; largest held-out regret of minimax above R* in 1 folds
+   minimax   box   2.82  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00
+   maximin   box   2.82  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   2.82  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  13.80  held-out 15.880 (largest  49.97, relative 0.5812)  stability 0.20 0.15 0.15  minus minimax +15.729 [+1.179, +30.280] p 0.036
+   mrmr      box  13.80  held-out 15.880 (largest  49.97, relative 0.5812)  stability 0.20 0.15 0.15  minus minimax +15.729 [+1.179, +30.280] p 0.036
+   upper     box   2.82  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.502, above u 0.496, below l 0.002, matrices inside 0.0067, held-out/training mean entry 5.500, without extra masking 4.507; largest held-out regret of minimax above R* in 8 folds
+   minimax   box   4.68  held-out  0.481 (largest   5.56, relative 0.0207)  stability 0.39 0.35 0.33
+   maximin   box   7.06  held-out  1.208 (largest   9.49, relative 0.0353)  stability 0.44 0.40 0.32  minus minimax +0.726 [-1.736, +3.188] p 0.537
+   midpoint  box   6.14  held-out  0.922 (largest   7.58, relative 0.0320)  stability 0.57 0.54 0.55  minus minimax +0.440 [-0.388, +1.268] p 0.273
+   mrmr_g    box   8.62  held-out  3.263 (largest  14.14, relative 0.0880)  stability 0.37 0.39 0.36  minus minimax +2.781 [-4.596, +10.158] p 0.432
+   mrmr      box   8.15  held-out  1.893 (largest  10.11, relative 0.0475)  stability 0.14 0.36 0.49  minus minimax +1.411 [-2.876, +5.698] p 0.492
+   upper     box   4.68  held-out  0.481 (largest   5.56, relative 0.0207)  stability 0.39 0.35 0.33  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 3 (15 folds): entries inside 0.502, above u 0.496, below l 0.002, matrices inside 0.0067, held-out/training mean entry 5.598, without extra masking 4.606; largest held-out regret of minimax above R* in 5 folds
+   minimax   box   3.88  held-out  0.450 (largest   4.72, relative 0.0143)  stability 0.34 0.30 0.07
+   maximin   box   6.34  held-out  1.247 (largest  11.56, relative 0.0285)  stability 0.44 0.40 0.10  minus minimax +0.797 [-2.435, +4.029] p 0.605
+   midpoint  box   4.99  held-out  0.642 (largest   6.88, relative 0.0199)  stability 0.51 0.48 0.33  minus minimax +0.192 [-0.360, +0.744] p 0.468
+   mrmr_g    box   7.04  held-out  1.507 (largest  10.25, relative 0.0334)  stability 0.29 0.32 0.05  minus minimax +1.057 [-2.455, +4.569] p 0.529
+   mrmr      box   9.79  held-out  2.810 (largest  16.63, relative 0.0602)  stability -0.05 0.04 0.12  minus minimax +2.360 [-1.660, +6.380] p 0.229
+   upper     box   3.88  held-out  0.450 (largest   4.72, relative 0.0143)  stability 0.34 0.30 0.07  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (10 folds): entries inside 0.532, above u 0.466, below l 0.002, matrices inside 0.0050, held-out/training mean entry 5.207, without extra masking 4.286; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box  10.00  held-out  2.425 (largest  14.71, relative 0.0573)  stability 0.11 0.06 0.12  minus minimax +2.425 [-0.387, +5.237] p 0.083
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.340 ± 0.066 (p 0.43); maximin 0.339 ± 0.070 (p 0.44); midpoint 0.338 ± 0.064 (p 0.45); mrmr_g 0.358 ± 0.074 (p 0.29); mrmr 0.357 ± 0.076 (p 0.30); upper 0.340 ± 0.066 (p 0.43); random 0.350 ± 0.043 (p 0.25)
+ BA logreg_common_archived: minimax 0.340 ± 0.066 (p 0.43); maximin 0.339 ± 0.070 (p 0.44); midpoint 0.338 ± 0.064 (p 0.45); mrmr_g 0.358 ± 0.074 (p 0.29); mrmr 0.357 ± 0.076 (p 0.30); upper 0.340 ± 0.066 (p 0.43); random 0.350 ± 0.043 (p 0.25)
+ BA logreg_own: minimax 0.340 ± 0.066 (p 0.43); maximin 0.339 ± 0.066 (p 0.44); midpoint 0.341 ± 0.058 (p 0.41); mrmr_g 0.344 ± 0.085 (p 0.41); mrmr 0.334 ± 0.088 (p 0.49); upper 0.337 ± 0.067 (p 0.46); random 0.344 ± 0.041 (p 0.32)
+ BA logreg_all_six_traits: 0.338 ± 0.071
+ BA rf_common: minimax 0.324 ± 0.062 (p 0.60); maximin 0.340 ± 0.057 (p 0.42); midpoint 0.349 ± 0.054 (p 0.30); mrmr_g 0.339 ± 0.056 (p 0.44); mrmr 0.351 ± 0.066 (p 0.33); upper 0.324 ± 0.062 (p 0.60); random 0.341 ± 0.024 (p 0.29)
+ BA rf_common_archived: minimax 0.324 ± 0.062 (p 0.60); maximin 0.340 ± 0.057 (p 0.42); midpoint 0.349 ± 0.054 (p 0.30); mrmr_g 0.339 ± 0.056 (p 0.44); mrmr 0.351 ± 0.066 (p 0.33); upper 0.324 ± 0.062 (p 0.60); random 0.341 ± 0.024 (p 0.29)
+ BA rf_own: minimax 0.338 ± 0.060 (p 0.44); maximin 0.321 ± 0.052 (p 0.66); midpoint 0.340 ± 0.053 (p 0.42); mrmr_g 0.348 ± 0.053 (p 0.32); mrmr 0.346 ± 0.057 (p 0.35); upper 0.334 ± 0.060 (p 0.49); random 0.338 ± 0.033 (p 0.41)
+ BA rf_all_six_traits: 0.340 ± 0.052
+ ranking differs from minimax in 0 of 40 cases with k < m
+ changes against the archived main {"reference": "main", "cases_in_both": 55, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 10
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+ archived files: {"cases": 55, "values_found": 55, "upper": {"by_k": {"1": {"box_e3": 2.816005, "heldout_e3": 0.150806, "heldout_largest_e3": 1.528635}, "2": {"box_e3": 4.675878, "heldout_e3": 0.481517, "heldout_largest_e3": 5.563993}, "3": {"box_e3": 3.875775, "heldout_e3": 0.450623, "heldout_largest_e3": 4.720842}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.339712, "rf": 0.324349}}, "minimax": {"by_k": {"1": {"box_e3": 2.816005, "heldout_e3": 0.150806, "heldout_largest_e3": 1.528635}, "2": {"box_e3": 4.675878, "heldout_e3": 0.481517, "heldout_largest_e3": 5.563993}, "3": {"box_e3": 3.875775, "heldout_e3": 0.450623, "heldout_largest_e3": 4.720842}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.339712, "rf": 0.324349}}, "different_from_minimax": 0}
+ against archive: {"rows": 690, "fold_budget_cases": 55, "choices": 275, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 0, "different_predictions": 0, "predictions": 40812, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 6.2e-05, "regret_test": 1.9e-05, "regret_test_max": 1.7e-05, "cov_inside": 0.0, "cov_below": 0.001667, "cov_above": 0.004167, "BA_inner": 0.0, "bounds": 0.000246, "R_star": 7e-06}}
+
+== ranking_mM_only  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (268 species)
+ k = 1 (15 folds): entries inside 0.499, above u 0.498, below l 0.002, matrices inside 0.0111, held-out/training mean entry 5.573, without extra masking 4.681; largest held-out regret of minimax above R* in 6 folds
+   minimax   box   9.37  held-out  1.746 (largest  13.07, relative 0.0682)  stability 0.33 0.69 1.00
+   maximin   box  10.04  held-out  1.738 (largest  12.06, relative 0.0779)  stability 0.25 0.55 0.82  minus minimax -0.008 [-2.909, +2.892] p 0.995
+   midpoint  box   9.37  held-out  1.746 (largest  13.07, relative 0.0682)  stability 0.33 0.69 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  18.68  held-out 19.725 (largest  61.95, relative 0.5676)  stability 1.00 1.00 1.00  minus minimax +17.979 [+2.696, +33.261] p 0.024
+   mrmr      box  18.68  held-out 19.725 (largest  61.95, relative 0.5676)  stability 1.00 1.00 1.00  minus minimax +17.979 [+2.696, +33.261] p 0.024
+   upper     box   9.37  held-out  1.746 (largest  13.07, relative 0.0682)  stability 0.33 0.69 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.480, above u 0.518, below l 0.002, matrices inside 0.0111, held-out/training mean entry 5.522, without extra masking 4.638; largest held-out regret of minimax above R* in 1 folds
+   minimax   box   7.17  held-out  0.518 (largest   5.40, relative 0.0114)  stability 0.46 0.63 0.88
+   maximin   box   7.77  held-out  0.565 (largest   4.51, relative 0.0133)  stability 0.37 0.53 0.76  minus minimax +0.047 [-0.189, +0.284] p 0.676
+   midpoint  box   7.55  held-out  0.512 (largest   5.48, relative 0.0114)  stability 0.50 0.70 0.93  minus minimax -0.005 [-0.031, +0.020] p 0.653
+   mrmr_g    box  12.76  held-out  5.227 (largest  20.81, relative 0.1029)  stability 0.46 0.58 0.66  minus minimax +4.710 [-7.482, +16.901] p 0.421
+   mrmr      box   9.07  held-out  0.622 (largest   7.15, relative 0.0149)  stability 1.00 1.00 1.00  minus minimax +0.105 [-0.412, +0.622] p 0.671
+   upper     box   7.17  held-out  0.518 (largest   5.40, relative 0.0114)  stability 0.46 0.63 0.88  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 3 (15 folds): entries inside 0.480, above u 0.518, below l 0.002, matrices inside 0.0111, held-out/training mean entry 5.569, without extra masking 4.680; largest held-out regret of minimax above R* in 4 folds
+   minimax   box   4.82  held-out  0.363 (largest   4.85, relative 0.0074)  stability 0.22 0.34 0.49
+   maximin   box   5.30  held-out  0.466 (largest   5.29, relative 0.0091)  stability 0.13 0.28 0.37  minus minimax +0.102 [-0.376, +0.581] p 0.653
+   midpoint  box   5.91  held-out  0.767 (largest   6.12, relative 0.0124)  stability 0.25 0.37 0.52  minus minimax +0.404 [-1.779, +2.587] p 0.697
+   mrmr_g    box  10.15  held-out  1.525 (largest  12.43, relative 0.0255)  stability 0.11 0.32 0.29  minus minimax +1.162 [-1.162, +3.486] p 0.302
+   mrmr      box  17.34  held-out  3.602 (largest  22.52, relative 0.0616)  stability 0.89 0.88 0.82  minus minimax +3.239 [-0.198, +6.676] p 0.063
+   upper     box   4.82  held-out  0.363 (largest   4.85, relative 0.0074)  stability 0.22 0.34 0.49  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (10 folds): entries inside 0.435, above u 0.563, below l 0.002, matrices inside 0.0033, held-out/training mean entry 6.238, without extra masking 5.246; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   1.28  held-out  0.076 (largest   0.78, relative 0.0009)  stability 0.08 0.19 -0.00
+   maximin   box   2.40  held-out  0.220 (largest   1.77, relative 0.0028)  stability 0.14 0.34 0.06  minus minimax +0.144 [-0.466, +0.754] p 0.606
+   midpoint  box   1.42  held-out  0.090 (largest   1.16, relative 0.0011)  stability 0.14 0.25 0.16  minus minimax +0.014 [-0.045, +0.073] p 0.606
+   mrmr_g    box   2.40  held-out  0.220 (largest   1.77, relative 0.0028)  stability 0.14 0.34 0.06  minus minimax +0.144 [-0.466, +0.754] p 0.606
+   mrmr      box  12.51  held-out  3.102 (largest  20.51, relative 0.0372)  stability 0.75 0.74 -0.03  minus minimax +3.026 [-3.465, +9.518] p 0.319
+   upper     box   1.28  held-out  0.076 (largest   0.78, relative 0.0009)  stability 0.08 0.19 -0.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 5 (1 folds): entries inside 0.419, above u 0.581, below l 0.000, matrices inside 0.0000, held-out/training mean entry 7.492, without extra masking 6.267; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability - - -
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability - - -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability - - -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability - - -
+   mrmr      box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability - - -
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability - - -
+ BA logreg_common: minimax 0.396 ± 0.057 (p 0.04); maximin 0.390 ± 0.056 (p 0.05); midpoint 0.391 ± 0.059 (p 0.05); mrmr_g 0.421 ± 0.053 (p 0.01); mrmr 0.414 ± 0.061 (p 0.02); upper 0.396 ± 0.057 (p 0.04); random 0.372 ± 0.037 (p 0.04)
+ BA logreg_common_archived: minimax 0.396 ± 0.057 (p 0.04); maximin 0.390 ± 0.056 (p 0.05); midpoint 0.391 ± 0.059 (p 0.05); mrmr_g 0.421 ± 0.053 (p 0.01); mrmr 0.414 ± 0.061 (p 0.02); upper 0.396 ± 0.057 (p 0.04); random 0.372 ± 0.037 (p 0.04)
+ BA logreg_own: minimax 0.396 ± 0.057 (p 0.04); maximin 0.381 ± 0.060 (p 0.09); midpoint 0.390 ± 0.063 (p 0.06); mrmr_g 0.403 ± 0.066 (p 0.04); mrmr 0.401 ± 0.062 (p 0.04); upper 0.396 ± 0.057 (p 0.04); random 0.373 ± 0.038 (p 0.04)
+ BA logreg_all_six_traits: 0.389 ± 0.087
+ BA rf_common: minimax 0.341 ± 0.059 (p 0.41); maximin 0.343 ± 0.058 (p 0.39); midpoint 0.342 ± 0.058 (p 0.39); mrmr_g 0.350 ± 0.059 (p 0.31); mrmr 0.354 ± 0.068 (p 0.30); upper 0.341 ± 0.059 (p 0.41); random 0.339 ± 0.037 (p 0.39)
+ BA rf_common_archived: minimax 0.341 ± 0.059 (p 0.41); maximin 0.343 ± 0.058 (p 0.39); midpoint 0.342 ± 0.058 (p 0.39); mrmr_g 0.350 ± 0.059 (p 0.31); mrmr 0.354 ± 0.068 (p 0.30); upper 0.341 ± 0.059 (p 0.41); random 0.339 ± 0.037 (p 0.39)
+ BA rf_all_six_traits: 0.368 ± 0.035
+ ranking differs from minimax in 0 of 41 cases with k < m
+ changes against the archived mM_only {"reference": "mM_only", "cases_in_both": 56, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10; k=4: groups 0, traits 0 of 1
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10; k=4: groups 0, traits 0 of 1
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10; k=4: groups 0, traits 0 of 1
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10; k=4: groups 0, traits 0 of 1
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 10; k=5: groups 0, traits 0 of 1
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10; k=4: groups 0, traits 0 of 1
+ archived files: {"cases": 56, "values_found": 56, "upper": {"by_k": {"1": {"box_e3": 9.369968, "heldout_e3": 1.744985, "heldout_largest_e3": 13.066641}, "2": {"box_e3": 7.172798, "heldout_e3": 0.517654, "heldout_largest_e3": 5.405283}, "3": {"box_e3": 4.838216, "heldout_e3": 0.36331, "heldout_largest_e3": 4.8525}, "4": {"box_e3": 1.277232, "heldout_e3": 0.076042, "heldout_largest_e3": 0.77775}, "5": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.395943, "rf": 0.340892}}, "minimax": {"by_k": {"1": {"box_e3": 9.369968, "heldout_e3": 1.744985, "heldout_largest_e3": 13.066641}, "2": {"box_e3": 7.172798, "heldout_e3": 0.517654, "heldout_largest_e3": 5.405283}, "3": {"box_e3": 4.838216, "heldout_e3": 0.36331, "heldout_largest_e3": 4.8525}, "4": {"box_e3": 1.277232, "heldout_e3": 0.076042, "heldout_largest_e3": 0.77775}, "5": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.395943, "rf": 0.340892}}, "different_from_minimax": 0}
+ against archive: {"rows": 702, "fold_budget_cases": 56, "choices": 280, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 0, "different_predictions": 0, "predictions": 31618, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 0.000284, "regret_test": 1.1e-05, "regret_test_max": 9.6e-05, "cov_inside": 0.0, "cov_below": 0.0, "cov_above": 0.003333, "BA_inner": 0.011696, "bounds": 0.002957, "R_star": 0.000284}}
+
+== ranking_ssd_combined  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (352 species)
+ k = 1 (15 folds): entries inside 0.515, above u 0.482, below l 0.003, matrices inside 0.0100, held-out/training mean entry 5.375, without extra masking 4.414; largest held-out regret of minimax above R* in 1 folds
+   minimax   box   3.27  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00
+   maximin   box   3.27  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   3.27  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  16.65  held-out 19.656 (largest  59.62, relative 0.6971)  stability 0.17 0.07 0.13  minus minimax +19.506 [+6.193, +32.818] p 0.007
+   mrmr      box  16.65  held-out 19.656 (largest  59.62, relative 0.6971)  stability 0.17 0.08 0.13  minus minimax +19.506 [+6.193, +32.818] p 0.007
+   upper     box   3.27  held-out  0.151 (largest   1.53, relative 0.0063)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.510, above u 0.487, below l 0.003, matrices inside 0.0056, held-out/training mean entry 5.341, without extra masking 4.397; largest held-out regret of minimax above R* in 7 folds
+   minimax   box   4.28  held-out  0.422 (largest   4.99, relative 0.0190)  stability 0.39 0.32 0.37
+   maximin   box   8.12  held-out  1.197 (largest   9.36, relative 0.0352)  stability 0.53 0.43 0.48  minus minimax +0.775 [-1.667, +3.216] p 0.507
+   midpoint  box   5.29  held-out  0.743 (largest   6.42, relative 0.0272)  stability 0.50 0.40 0.49  minus minimax +0.322 [-0.432, +1.075] p 0.376
+   mrmr_g    box  11.63  held-out  7.622 (largest  25.10, relative 0.1794)  stability 0.26 0.35 0.27  minus minimax +7.200 [-7.966, +22.366] p 0.326
+   mrmr      box   9.56  held-out  3.978 (largest  14.58, relative 0.0916)  stability 0.12 0.35 0.36  minus minimax +3.556 [-7.630, +14.743] p 0.506
+   upper     box   4.30  held-out  0.402 (largest   4.92, relative 0.0181)  stability 0.39 0.31 0.37  minus minimax -0.020 [-0.113, +0.073] p 0.653
+ k = 3 (15 folds): entries inside 0.510, above u 0.487, below l 0.003, matrices inside 0.0056, held-out/training mean entry 5.448, without extra masking 4.498; largest held-out regret of minimax above R* in 4 folds
+   minimax   box   3.84  held-out  0.429 (largest   4.28, relative 0.0141)  stability 0.37 0.35 0.27
+   maximin   box   7.07  held-out  1.191 (largest  11.15, relative 0.0274)  stability 0.54 0.48 0.43  minus minimax +0.762 [-2.486, +4.009] p 0.623
+   midpoint  box   4.79  held-out  0.565 (largest   6.79, relative 0.0181)  stability 0.54 0.50 0.48  minus minimax +0.136 [-0.296, +0.568] p 0.511
+   mrmr_g    box   8.21  held-out  3.198 (largest  13.91, relative 0.0657)  stability 0.30 0.38 0.23  minus minimax +2.769 [-6.765, +12.303] p 0.543
+   mrmr      box   8.52  held-out  2.490 (largest  14.92, relative 0.0548)  stability 0.09 0.19 0.23  minus minimax +2.061 [-1.963, +6.085] p 0.291
+   upper     box   3.84  held-out  0.429 (largest   4.28, relative 0.0141)  stability 0.37 0.35 0.27  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (10 folds): entries inside 0.536, above u 0.461, below l 0.002, matrices inside 0.0033, held-out/training mean entry 5.162, without extra masking 4.270; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.70 0.78 0.65
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.70 0.78 0.65  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.70 0.78 0.65  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.70 0.78 0.65  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   7.74  held-out  1.899 (largest  12.35, relative 0.0479)  stability 0.22 0.44 0.28  minus minimax +1.899 [-0.660, +4.457] p 0.128
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.70 0.78 0.65  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.342 ± 0.063 (p 0.40); maximin 0.339 ± 0.071 (p 0.45); midpoint 0.343 ± 0.057 (p 0.38); mrmr_g 0.360 ± 0.072 (p 0.26); mrmr 0.360 ± 0.070 (p 0.26); upper 0.338 ± 0.065 (p 0.45); random 0.350 ± 0.043 (p 0.26)
+ BA logreg_common_archived: minimax 0.342 ± 0.063 (p 0.40); maximin 0.339 ± 0.071 (p 0.45); midpoint 0.343 ± 0.057 (p 0.38); mrmr_g 0.360 ± 0.072 (p 0.26); mrmr 0.360 ± 0.070 (p 0.26); upper 0.338 ± 0.065 (p 0.45); random 0.350 ± 0.043 (p 0.26)
+ BA logreg_own: minimax 0.342 ± 0.063 (p 0.40); maximin 0.343 ± 0.072 (p 0.41); midpoint 0.340 ± 0.061 (p 0.42); mrmr_g 0.349 ± 0.080 (p 0.37); mrmr 0.350 ± 0.072 (p 0.35); upper 0.335 ± 0.066 (p 0.48); random 0.340 ± 0.048 (p 0.40)
+ BA logreg_all_six_traits: 0.340 ± 0.069
+ BA rf_common: minimax 0.340 ± 0.057 (p 0.42); maximin 0.341 ± 0.057 (p 0.40); midpoint 0.346 ± 0.053 (p 0.34); mrmr_g 0.349 ± 0.046 (p 0.28); mrmr 0.369 ± 0.056 (p 0.14); upper 0.337 ± 0.055 (p 0.45); random 0.340 ± 0.025 (p 0.31)
+ BA rf_common_archived: minimax 0.340 ± 0.057 (p 0.42); maximin 0.341 ± 0.057 (p 0.40); midpoint 0.346 ± 0.053 (p 0.34); mrmr_g 0.349 ± 0.046 (p 0.28); mrmr 0.369 ± 0.056 (p 0.14); upper 0.337 ± 0.055 (p 0.45); random 0.340 ± 0.025 (p 0.31)
+ BA rf_all_six_traits: 0.341 ± 0.053
+ ranking differs from minimax in 1 of 40 cases with k < m
+   {"rep": 2, "fold": 1, "k": 2, "m": 4, "minimax": {"groups": [0, 1], "traits": "plant_height + leaf_area", "box_regret_e3": 4.596299, "heldout_regret_e3": 0.436686}, "upper": {"groups": [0, 3], "traits": "plant_height + leaf_n", "box_regret_e3": 4.909787, "heldout_regret_e3": 0.136789}}
+ changes against the archived ssd_combined {"reference": "ssd_combined", "cases_in_both": 55, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 10
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+ archived files: {"cases": 55, "values_found": 55, "upper": {"by_k": {"1": {"box_e3": 3.271375, "heldout_e3": 0.150806, "heldout_largest_e3": 1.528635}, "2": {"box_e3": 4.298553, "heldout_e3": 0.401955, "heldout_largest_e3": 4.923459}, "3": {"box_e3": 3.84018, "heldout_e3": 0.42947, "heldout_largest_e3": 4.281853}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.337715, "rf": 0.336963}}, "minimax": {"by_k": {"1": {"box_e3": 3.271375, "heldout_e3": 0.150806, "heldout_largest_e3": 1.528635}, "2": {"box_e3": 4.277654, "heldout_e3": 0.421977, "heldout_largest_e3": 4.99446}, "3": {"box_e3": 3.84018, "heldout_e3": 0.42947, "heldout_largest_e3": 4.281853}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.342144, "rf": 0.339527}}, "different_from_minimax": 1}
+ against archive: {"rows": 690, "fold_budget_cases": 55, "choices": 275, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 0, "different_predictions": 0, "predictions": 40812, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 6.2e-05, "regret_test": 1.9e-05, "regret_test_max": 0.000185, "cov_inside": 0.0, "cov_below": 0.001667, "cov_above": 0.004167, "BA_inner": 0.0, "bounds": 0.000246, "R_star": 7e-06}}
+
+== ranking_cap2000  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (350 species)
+ k = 1 (15 folds): entries inside 0.508, above u 0.490, below l 0.002, matrices inside 0.0122, held-out/training mean entry 5.059, without extra masking 4.173; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   1.54  held-out  0.002 (largest   0.09, relative 0.0004)  stability 0.69 0.86 1.00
+   maximin   box   1.54  held-out  0.002 (largest   0.09, relative 0.0004)  stability 0.69 0.86 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   1.54  held-out  0.002 (largest   0.09, relative 0.0004)  stability 0.69 0.86 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  13.67  held-out 17.475 (largest  48.01, relative 0.6028)  stability 0.02 -0.01 0.01  minus minimax +17.473 [+0.946, +34.000] p 0.040
+   mrmr      box  13.67  held-out 17.475 (largest  48.01, relative 0.6028)  stability 0.02 -0.01 0.01  minus minimax +17.473 [+0.946, +34.000] p 0.040
+   upper     box   1.54  held-out  0.002 (largest   0.09, relative 0.0004)  stability 0.69 0.86 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.508, above u 0.490, below l 0.002, matrices inside 0.0122, held-out/training mean entry 5.175, without extra masking 4.266; largest held-out regret of minimax above R* in 10 folds
+   minimax   box   4.48  held-out  0.622 (largest   5.44, relative 0.0231)  stability 0.22 0.30 0.31
+   maximin   box   5.36  held-out  0.946 (largest   6.84, relative 0.0341)  stability 0.22 0.30 0.31  minus minimax +0.324 [-0.474, +1.122] p 0.399
+   midpoint  box   6.07  held-out  1.156 (largest   6.99, relative 0.0401)  stability 0.49 0.59 0.64  minus minimax +0.534 [-0.404, +1.471] p 0.242
+   mrmr_g    box   8.11  held-out  5.285 (largest  17.36, relative 0.1510)  stability 0.16 0.21 0.18  minus minimax +4.663 [-7.854, +17.181] p 0.438
+   mrmr      box   6.07  held-out  2.541 (largest  10.38, relative 0.0710)  stability 0.07 0.24 0.31  minus minimax +1.919 [-7.248, +11.087] p 0.660
+   upper     box   4.49  held-out  0.687 (largest   5.73, relative 0.0258)  stability 0.21 0.29 0.30  minus minimax +0.065 [-0.238, +0.367] p 0.653
+ k = 3 (15 folds): entries inside 0.508, above u 0.490, below l 0.002, matrices inside 0.0122, held-out/training mean entry 5.320, without extra masking 4.388; largest held-out regret of minimax above R* in 5 folds
+   minimax   box   3.12  held-out  0.460 (largest   3.48, relative 0.0147)  stability 0.25 0.34 0.14
+   maximin   box   3.99  held-out  0.504 (largest   3.89, relative 0.0178)  stability 0.21 0.29 0.06  minus minimax +0.044 [-0.916, +1.005] p 0.923
+   midpoint  box   4.53  held-out  0.665 (largest   4.09, relative 0.0217)  stability 0.40 0.49 0.37  minus minimax +0.205 [-0.575, +0.985] p 0.581
+   mrmr_g    box   4.31  held-out  0.607 (largest   3.82, relative 0.0202)  stability 0.21 0.29 0.06  minus minimax +0.147 [-0.803, +1.097] p 0.745
+   mrmr      box   7.84  held-out  2.059 (largest  11.06, relative 0.0508)  stability -0.01 0.05 0.11  minus minimax +1.599 [-1.323, +4.521] p 0.260
+   upper     box   3.12  held-out  0.460 (largest   3.48, relative 0.0147)  stability 0.25 0.34 0.14  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (8 folds): entries inside 0.531, above u 0.467, below l 0.002, matrices inside 0.0063, held-out/training mean entry 5.086, without extra masking 4.200; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   5.53  held-out  1.076 (largest   5.35, relative 0.0240)  stability 0.24 0.19 0.00  minus minimax +1.076 [-1.547, +3.699] p 0.364
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.355 ± 0.043 (p 0.19); maximin 0.351 ± 0.039 (p 0.21); midpoint 0.351 ± 0.045 (p 0.25); mrmr_g 0.357 ± 0.041 (p 0.16); mrmr 0.337 ± 0.055 (p 0.46); upper 0.353 ± 0.041 (p 0.20); random 0.347 ± 0.033 (p 0.24)
+ BA logreg_common_archived: minimax 0.355 ± 0.043 (p 0.19); maximin 0.351 ± 0.039 (p 0.21); midpoint 0.351 ± 0.045 (p 0.25); mrmr_g 0.357 ± 0.041 (p 0.16); mrmr 0.337 ± 0.055 (p 0.46); upper 0.353 ± 0.041 (p 0.20); random 0.347 ± 0.033 (p 0.24)
+ BA logreg_own: minimax 0.355 ± 0.043 (p 0.19); maximin 0.348 ± 0.051 (p 0.30); midpoint 0.358 ± 0.035 (p 0.12); mrmr_g 0.348 ± 0.050 (p 0.31); mrmr 0.332 ± 0.056 (p 0.51); upper 0.353 ± 0.041 (p 0.20); random 0.349 ± 0.019 (p 0.08)
+ BA logreg_all_six_traits: 0.343 ± 0.050
+ BA rf_common: minimax 0.344 ± 0.054 (p 0.37); maximin 0.347 ± 0.057 (p 0.34); midpoint 0.347 ± 0.061 (p 0.34); mrmr_g 0.347 ± 0.053 (p 0.33); mrmr 0.355 ± 0.055 (p 0.24); upper 0.351 ± 0.055 (p 0.29); random 0.345 ± 0.025 (p 0.20)
+ BA rf_common_archived: minimax 0.344 ± 0.054 (p 0.37); maximin 0.347 ± 0.057 (p 0.34); midpoint 0.347 ± 0.061 (p 0.34); mrmr_g 0.347 ± 0.053 (p 0.33); mrmr 0.355 ± 0.055 (p 0.24); upper 0.351 ± 0.055 (p 0.29); random 0.345 ± 0.025 (p 0.20)
+ BA rf_all_six_traits: 0.354 ± 0.041
+ ranking differs from minimax in 1 of 38 cases with k < m
+   {"rep": 1, "fold": 0, "k": 2, "m": 4, "minimax": {"groups": [0, 2], "traits": "plant_height + lma", "box_regret_e3": 4.967539, "heldout_regret_e3": 0.618292}, "upper": {"groups": [0, 1], "traits": "plant_height + leaf_area", "box_regret_e3": 5.196655, "heldout_regret_e3": 1.589345}}
+ changes against the archived cap2000 {"reference": "cap2000", "cases_in_both": 53, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 8
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+ archived files: {"cases": 53, "values_found": 53, "upper": {"by_k": {"1": {"box_e3": 1.537568, "heldout_e3": 0.001529, "heldout_largest_e3": 0.091737}, "2": {"box_e3": 4.491184, "heldout_e3": 0.686709, "heldout_largest_e3": 5.727676}, "3": {"box_e3": 3.121212, "heldout_e3": 0.459926, "heldout_largest_e3": 3.477328}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.353492, "rf": 0.350536}}, "minimax": {"by_k": {"1": {"box_e3": 1.537568, "heldout_e3": 0.001529, "heldout_largest_e3": 0.091737}, "2": {"box_e3": 4.475909, "heldout_e3": 0.621937, "heldout_largest_e3": 5.437607}, "3": {"box_e3": 3.121212, "heldout_e3": 0.459926, "heldout_largest_e3": 3.477328}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.355277, "rf": 0.343744}}, "different_from_minimax": 1}
+ against archive: {"rows": 666, "fold_budget_cases": 53, "choices": 265, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 0, "different_predictions": 0, "predictions": 39150, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 2e-06, "regret_test": 4e-06, "regret_test_max": 0.000152, "cov_inside": 0.0, "cov_below": 0.000833, "cov_above": 0.001111, "BA_inner": 0.0, "bounds": 1.4e-05, "R_star": 1e-06}}
+
+== ranking_thr_lo  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (356 species)
+ k = 1 (15 folds): entries inside 0.497, above u 0.501, below l 0.002, matrices inside 0.0111, held-out/training mean entry 4.524, without extra masking 3.696; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.65  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.83 0.92 1.00
+   maximin   box   0.65  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.83 0.92 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.65  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.83 0.92 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  11.73  held-out 14.670 (largest  38.94, relative 0.4941)  stability 0.33 0.29 0.29  minus minimax +14.670 [-3.350, +32.691] p 0.103
+   mrmr      box  13.35  held-out 16.506 (largest  42.63, relative 0.5553)  stability 0.36 0.32 0.31  minus minimax +16.506 [-1.223, +34.235] p 0.066
+   upper     box   0.65  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.83 0.92 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.497, above u 0.501, below l 0.002, matrices inside 0.0111, held-out/training mean entry 4.851, without extra masking 3.992; largest held-out regret of minimax above R* in 8 folds
+   minimax   box   4.43  held-out  0.653 (largest   5.09, relative 0.0261)  stability 0.29 0.32 0.29
+   maximin   box   5.46  held-out  0.892 (largest   8.67, relative 0.0343)  stability 0.44 0.48 0.47  minus minimax +0.239 [-0.399, +0.878] p 0.435
+   midpoint  box   5.45  held-out  1.054 (largest   8.46, relative 0.0436)  stability 0.78 0.83 0.87  minus minimax +0.401 [-0.492, +1.293] p 0.352
+   mrmr_g    box   7.81  held-out  3.853 (largest  15.14, relative 0.1129)  stability 0.41 0.43 0.41  minus minimax +3.200 [-7.046, +13.447] p 0.514
+   mrmr      box   7.81  held-out  3.853 (largest  15.14, relative 0.1129)  stability 0.30 0.43 0.50  minus minimax +3.200 [-7.046, +13.447] p 0.514
+   upper     box   4.44  held-out  0.658 (largest   5.09, relative 0.0266)  stability 0.30 0.33 0.30  minus minimax +0.005 [-0.019, +0.029] p 0.653
+ k = 3 (15 folds): entries inside 0.497, above u 0.501, below l 0.002, matrices inside 0.0111, held-out/training mean entry 5.071, without extra masking 4.192; largest held-out regret of minimax above R* in 5 folds
+   minimax   box   2.95  held-out  0.525 (largest   3.89, relative 0.0161)  stability 0.29 0.32 0.05
+   maximin   box   4.16  held-out  0.814 (largest   5.84, relative 0.0238)  stability 0.54 0.58 0.44  minus minimax +0.289 [-1.417, +1.995] p 0.722
+   midpoint  box   3.45  held-out  0.653 (largest   4.74, relative 0.0199)  stability 0.44 0.48 0.29  minus minimax +0.128 [-1.090, +1.346] p 0.825
+   mrmr_g    box   3.52  held-out  0.846 (largest   6.19, relative 0.0244)  stability 0.44 0.48 0.29  minus minimax +0.321 [-1.375, +2.017] p 0.691
+   mrmr      box   6.44  held-out  1.764 (largest   8.90, relative 0.0472)  stability 0.06 0.17 0.26  minus minimax +1.239 [-1.147, +3.624] p 0.284
+   upper     box   2.95  held-out  0.525 (largest   3.89, relative 0.0161)  stability 0.29 0.32 0.05  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (8 folds): entries inside 0.502, above u 0.495, below l 0.003, matrices inside 0.0021, held-out/training mean entry 5.338, without extra masking 4.424; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.69 0.86 -
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.69 0.86 -  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.69 0.86 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.69 0.86 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   9.83  held-out  3.414 (largest  20.75, relative 0.0772)  stability 0.24 0.20 0.29  minus minimax +3.414 [+0.089, +6.738] p 0.046
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.69 0.86 -  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.321 ± 0.047 (p 0.68); maximin 0.344 ± 0.076 (p 0.40); midpoint 0.311 ± 0.054 (p 0.76); mrmr_g 0.363 ± 0.070 (p 0.23); mrmr 0.351 ± 0.073 (p 0.34); upper 0.321 ± 0.047 (p 0.68); random 0.335 ± 0.033 (p 0.47)
+ BA logreg_common_archived: minimax 0.322 ± 0.047 (p 0.67); maximin 0.344 ± 0.076 (p 0.40); midpoint 0.311 ± 0.054 (p 0.77); mrmr_g 0.364 ± 0.069 (p 0.22); mrmr 0.356 ± 0.067 (p 0.28); upper 0.322 ± 0.047 (p 0.67); random 0.336 ± 0.031 (p 0.44)
+ BA logreg_own: minimax 0.321 ± 0.047 (p 0.68); maximin 0.337 ± 0.042 (p 0.44); midpoint 0.318 ± 0.050 (p 0.70); mrmr_g 0.371 ± 0.051 (p 0.11); mrmr 0.358 ± 0.059 (p 0.23); upper 0.322 ± 0.047 (p 0.67); random 0.336 ± 0.029 (p 0.43)
+ BA logreg_all_six_traits: 0.345 ± 0.058
+ BA rf_common: minimax 0.323 ± 0.064 (p 0.61); maximin 0.340 ± 0.073 (p 0.44); midpoint 0.332 ± 0.066 (p 0.52); mrmr_g 0.346 ± 0.059 (p 0.36); mrmr 0.346 ± 0.053 (p 0.34); upper 0.323 ± 0.064 (p 0.61); random 0.333 ± 0.029 (p 0.52)
+ BA rf_common_archived: minimax 0.324 ± 0.064 (p 0.60); maximin 0.343 ± 0.072 (p 0.41); midpoint 0.334 ± 0.066 (p 0.49); mrmr_g 0.347 ± 0.059 (p 0.35); mrmr 0.349 ± 0.050 (p 0.29); upper 0.324 ± 0.064 (p 0.60); random 0.335 ± 0.027 (p 0.47)
+ BA rf_all_six_traits: 0.351 ± 0.047
+ ranking differs from minimax in 1 of 38 cases with k < m
+   {"rep": 2, "fold": 0, "k": 2, "m": 4, "minimax": {"groups": [0, 1], "traits": "plant_height + leaf_area", "box_regret_e3": 4.485434, "heldout_regret_e3": 1.343184}, "upper": {"groups": [0, 3], "traits": "plant_height + leaf_n", "box_regret_e3": 4.542804, "heldout_regret_e3": 1.418834}}
+ changes against the archived thr_lo {"reference": "thr_lo", "cases_in_both": 53, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 8
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 8
+ archived files: {"cases": 53, "values_found": 53, "upper": {"by_k": {"1": {"box_e3": 0.644996, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}, "2": {"box_e3": 4.43829, "heldout_e3": 0.657887, "heldout_largest_e3": 5.08589}, "3": {"box_e3": 2.954574, "heldout_e3": 0.525367, "heldout_largest_e3": 3.891897}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.321595, "rf": 0.323846}}, "minimax": {"by_k": {"1": {"box_e3": 0.644996, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}, "2": {"box_e3": 4.434467, "heldout_e3": 0.652828, "heldout_largest_e3": 5.089442}, "3": {"box_e3": 2.954574, "heldout_e3": 0.525367, "heldout_largest_e3": 3.891897}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.321595, "rf": 0.323846}}, "different_from_minimax": 1}
+ against archive: {"rows": 666, "fold_budget_cases": 53, "choices": 265, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 2, "different_predictions": 0, "predictions": 39856, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 4e-06, "regret_test": 8e-06, "regret_test_max": 3.1e-05, "cov_inside": 0.0, "cov_below": 0.001667, "cov_above": 0.001111, "BA_inner": 0.053626, "bounds": 7.8e-05, "R_star": 4e-06}}
+
+== ranking_thr_hi  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (363 species)
+ k = 1 (15 folds): entries inside 0.545, above u 0.454, below l 0.001, matrices inside 0.0156, held-out/training mean entry 5.082, without extra masking 4.215; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   1.49  held-out  0.000 (largest   0.02, relative 0.0001)  stability 0.36 0.71 1.00
+   maximin   box   1.49  held-out  0.000 (largest   0.02, relative 0.0001)  stability 0.36 0.71 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   1.49  held-out  0.000 (largest   0.02, relative 0.0001)  stability 0.36 0.71 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  16.57  held-out 18.290 (largest  54.49, relative 0.7077)  stability 0.44 0.41 0.40  minus minimax +18.289 [+4.978, +31.601] p 0.011
+   mrmr      box  16.57  held-out 18.290 (largest  54.49, relative 0.7077)  stability 0.44 0.41 0.40  minus minimax +18.289 [+4.978, +31.601] p 0.011
+   upper     box   1.49  held-out  0.000 (largest   0.02, relative 0.0001)  stability 0.36 0.71 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.545, above u 0.454, below l 0.001, matrices inside 0.0156, held-out/training mean entry 5.082, without extra masking 4.220; largest held-out regret of minimax above R* in 6 folds
+   minimax   box   4.21  held-out  0.372 (largest   3.82, relative 0.0172)  stability 0.29 0.50 0.66
+   maximin   box   4.39  held-out  0.479 (largest   4.45, relative 0.0227)  stability 0.29 0.50 0.66  minus minimax +0.107 [-0.245, +0.459] p 0.525
+   midpoint  box   4.83  held-out  0.921 (largest   5.94, relative 0.0387)  stability 0.13 0.33 0.47  minus minimax +0.549 [-0.728, +1.825] p 0.372
+   mrmr_g    box   5.74  held-out  1.418 (largest   6.78, relative 0.0561)  stability 0.51 0.71 0.87  minus minimax +1.046 [-3.705, +5.797] p 0.644
+   mrmr      box   4.45  held-out  0.401 (largest   3.72, relative 0.0195)  stability 0.60 0.75 0.87  minus minimax +0.028 [-0.175, +0.232] p 0.769
+   upper     box   4.21  held-out  0.372 (largest   3.82, relative 0.0172)  stability 0.29 0.50 0.66  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 3 (15 folds): entries inside 0.545, above u 0.454, below l 0.001, matrices inside 0.0156, held-out/training mean entry 5.172, without extra masking 4.303; largest held-out regret of minimax above R* in 6 folds
+   minimax   box   3.92  held-out  0.505 (largest   3.87, relative 0.0179)  stability 0.37 0.59 0.67
+   maximin   box   4.13  held-out  0.421 (largest   3.30, relative 0.0151)  stability 0.37 0.59 0.67  minus minimax -0.084 [-0.421, +0.253] p 0.603
+   midpoint  box   4.02  held-out  0.503 (largest   4.29, relative 0.0178)  stability 0.46 0.69 0.82  minus minimax -0.002 [-0.577, +0.574] p 0.995
+   mrmr_g    box   4.14  held-out  0.495 (largest   4.15, relative 0.0169)  stability 0.46 0.69 0.82  minus minimax -0.009 [-0.555, +0.537] p 0.972
+   mrmr      box   4.50  held-out  0.689 (largest   4.26, relative 0.0244)  stability 0.70 0.74 0.85  minus minimax +0.184 [-0.813, +1.181] p 0.698
+   upper     box   3.92  held-out  0.505 (largest   3.87, relative 0.0179)  stability 0.37 0.59 0.67  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (11 folds): entries inside 0.537, above u 0.462, below l 0.001, matrices inside 0.0136, held-out/training mean entry 5.397, without extra masking 4.505; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.36 0.71 -
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.36 0.71 -  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.36 0.71 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.36 0.71 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   8.82  held-out  1.746 (largest  10.83, relative 0.0442)  stability 0.18 0.13 0.27  minus minimax +1.746 [-0.105, +3.597] p 0.062
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.36 0.71 -  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.345 ± 0.063 (p 0.37); maximin 0.345 ± 0.063 (p 0.37); midpoint 0.345 ± 0.063 (p 0.37); mrmr_g 0.359 ± 0.059 (p 0.23); mrmr 0.345 ± 0.055 (p 0.36); upper 0.345 ± 0.063 (p 0.37); random 0.348 ± 0.037 (p 0.24)
+ BA logreg_common_archived: minimax 0.345 ± 0.063 (p 0.37); maximin 0.345 ± 0.063 (p 0.37); midpoint 0.345 ± 0.063 (p 0.37); mrmr_g 0.359 ± 0.059 (p 0.23); mrmr 0.345 ± 0.055 (p 0.36); upper 0.345 ± 0.063 (p 0.37); random 0.348 ± 0.037 (p 0.24)
+ BA logreg_own: minimax 0.345 ± 0.063 (p 0.37); maximin 0.348 ± 0.060 (p 0.34); midpoint 0.347 ± 0.062 (p 0.35); mrmr_g 0.370 ± 0.054 (p 0.13); mrmr 0.349 ± 0.043 (p 0.26); upper 0.345 ± 0.063 (p 0.37); random 0.336 ± 0.039 (p 0.45)
+ BA logreg_all_six_traits: 0.377 ± 0.067
+ BA rf_common: minimax 0.370 ± 0.049 (p 0.10); maximin 0.370 ± 0.049 (p 0.10); midpoint 0.370 ± 0.049 (p 0.10); mrmr_g 0.374 ± 0.046 (p 0.07); mrmr 0.364 ± 0.057 (p 0.18); upper 0.370 ± 0.049 (p 0.10); random 0.360 ± 0.033 (p 0.09)
+ BA rf_common_archived: minimax 0.370 ± 0.049 (p 0.10); maximin 0.370 ± 0.049 (p 0.10); midpoint 0.370 ± 0.049 (p 0.10); mrmr_g 0.374 ± 0.046 (p 0.07); mrmr 0.364 ± 0.057 (p 0.18); upper 0.370 ± 0.049 (p 0.10); random 0.360 ± 0.033 (p 0.09)
+ BA rf_all_six_traits: 0.358 ± 0.049
+ ranking differs from minimax in 0 of 41 cases with k < m
+ changes against the archived thr_hi {"reference": "thr_hi", "cases_in_both": 56, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 11
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+ archived files: {"cases": 56, "values_found": 56, "upper": {"by_k": {"1": {"box_e3": 1.487749, "heldout_e3": 0.000398, "heldout_largest_e3": 0.023857}, "2": {"box_e3": 4.208462, "heldout_e3": 0.37011, "heldout_largest_e3": 3.822288}, "3": {"box_e3": 3.916793, "heldout_e3": 0.504587, "heldout_largest_e3": 3.871645}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.344982, "rf": 0.370079}}, "minimax": {"by_k": {"1": {"box_e3": 1.487749, "heldout_e3": 0.000398, "heldout_largest_e3": 0.023857}, "2": {"box_e3": 4.208462, "heldout_e3": 0.37011, "heldout_largest_e3": 3.822288}, "3": {"box_e3": 3.916793, "heldout_e3": 0.504587, "heldout_largest_e3": 3.871645}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.344982, "rf": 0.370079}}, "different_from_minimax": 0}
+ against archive: {"rows": 702, "fold_budget_cases": 56, "choices": 280, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 0, "different_predictions": 0, "predictions": 42778, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 7.6e-05, "regret_test": 6e-05, "regret_test_max": 0.000179, "cov_inside": 0.0, "cov_below": 0.0, "cov_above": 0.001667, "BA_inner": 0.000452, "bounds": 0.000548, "R_star": 7e-06}}
+
+== ranking_no_pct  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (355 species)
+ k = 1 (15 folds): entries inside 0.539, above u 0.458, below l 0.003, matrices inside 0.0156, held-out/training mean entry 4.789, without extra masking 3.945; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.72  held-out  0.001 (largest   0.04, relative 0.0002)  stability 1.00 1.00 1.00
+   maximin   box   0.72  held-out  0.001 (largest   0.04, relative 0.0002)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.72  held-out  0.001 (largest   0.04, relative 0.0002)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   9.07  held-out  8.870 (largest  25.44, relative 0.3676)  stability 0.30 0.25 0.25  minus minimax +8.870 [-4.959, +22.699] p 0.191
+   mrmr      box   9.07  held-out  8.870 (largest  25.44, relative 0.3676)  stability 0.30 0.25 0.25  minus minimax +8.870 [-4.959, +22.699] p 0.191
+   upper     box   0.72  held-out  0.001 (largest   0.04, relative 0.0002)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.520, above u 0.477, below l 0.003, matrices inside 0.0100, held-out/training mean entry 4.906, without extra masking 4.055; largest held-out regret of minimax above R* in 7 folds
+   minimax   box   4.66  held-out  0.568 (largest   4.75, relative 0.0250)  stability 0.43 0.39 0.31
+   maximin   box   5.04  held-out  0.520 (largest   4.34, relative 0.0229)  stability 0.46 0.43 0.35  minus minimax -0.048 [-0.295, +0.199] p 0.682
+   midpoint  box   6.18  held-out  1.167 (largest   9.18, relative 0.0476)  stability 0.89 0.88 0.87  minus minimax +0.599 [-0.592, +1.791] p 0.299
+   mrmr_g    box   7.38  held-out  3.229 (largest  15.58, relative 0.1004)  stability 0.59 0.56 0.50  minus minimax +2.661 [-5.521, +10.843] p 0.497
+   mrmr      box   7.38  held-out  3.229 (largest  15.58, relative 0.1004)  stability 0.41 0.48 0.50  minus minimax +2.661 [-5.521, +10.843] p 0.497
+   upper     box   4.66  held-out  0.568 (largest   4.75, relative 0.0250)  stability 0.43 0.39 0.31  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 3 (15 folds): entries inside 0.520, above u 0.477, below l 0.003, matrices inside 0.0100, held-out/training mean entry 5.002, without extra masking 4.145; largest held-out regret of minimax above R* in 5 folds
+   minimax   box   4.41  held-out  0.665 (largest   5.29, relative 0.0238)  stability 0.46 0.43 0.14
+   maximin   box   5.20  held-out  0.762 (largest   5.69, relative 0.0254)  stability 0.41 0.38 0.06  minus minimax +0.097 [-0.668, +0.862] p 0.789
+   midpoint  box   5.88  held-out  0.916 (largest   6.59, relative 0.0294)  stability 0.53 0.50 0.25  minus minimax +0.252 [-0.556, +1.060] p 0.515
+   mrmr_g    box   5.45  held-out  1.212 (largest   8.58, relative 0.0390)  stability 0.46 0.43 0.14  minus minimax +0.547 [-0.677, +1.771] p 0.354
+   mrmr      box   6.60  held-out  1.382 (largest   9.56, relative 0.0443)  stability 0.06 0.16 0.23  minus minimax +0.717 [-0.498, +1.932] p 0.226
+   upper     box   4.41  held-out  0.665 (largest   5.29, relative 0.0238)  stability 0.46 0.43 0.14  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (11 folds): entries inside 0.543, above u 0.455, below l 0.002, matrices inside 0.0106, held-out/training mean entry 4.834, without extra masking 3.985; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   9.16  held-out  2.722 (largest  17.13, relative 0.0673)  stability 0.18 0.13 0.27  minus minimax +2.722 [-0.363, +5.808] p 0.078
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.357 ± 0.044 (p 0.18); maximin 0.364 ± 0.047 (p 0.13); midpoint 0.366 ± 0.048 (p 0.12); mrmr_g 0.377 ± 0.043 (p 0.05); mrmr 0.374 ± 0.048 (p 0.08); upper 0.357 ± 0.044 (p 0.18); random 0.354 ± 0.018 (p 0.03)
+ BA logreg_common_archived: minimax 0.357 ± 0.044 (p 0.18); maximin 0.364 ± 0.047 (p 0.13); midpoint 0.366 ± 0.048 (p 0.12); mrmr_g 0.377 ± 0.043 (p 0.05); mrmr 0.374 ± 0.048 (p 0.08); upper 0.357 ± 0.044 (p 0.18); random 0.354 ± 0.018 (p 0.03)
+ BA logreg_own: minimax 0.357 ± 0.044 (p 0.18); maximin 0.369 ± 0.050 (p 0.11); midpoint 0.374 ± 0.047 (p 0.07); mrmr_g 0.374 ± 0.047 (p 0.07); mrmr 0.375 ± 0.043 (p 0.05); upper 0.357 ± 0.044 (p 0.18); random 0.353 ± 0.017 (p 0.03)
+ BA logreg_all_six_traits: 0.358 ± 0.072
+ BA rf_common: minimax 0.341 ± 0.041 (p 0.38); maximin 0.347 ± 0.050 (p 0.32); midpoint 0.347 ± 0.038 (p 0.26); mrmr_g 0.365 ± 0.045 (p 0.12); mrmr 0.371 ± 0.043 (p 0.07); upper 0.341 ± 0.041 (p 0.38); random 0.341 ± 0.031 (p 0.35)
+ BA rf_common_archived: minimax 0.341 ± 0.041 (p 0.38); maximin 0.347 ± 0.050 (p 0.32); midpoint 0.347 ± 0.038 (p 0.26); mrmr_g 0.365 ± 0.045 (p 0.12); mrmr 0.371 ± 0.043 (p 0.07); upper 0.341 ± 0.041 (p 0.38); random 0.341 ± 0.031 (p 0.35)
+ BA rf_all_six_traits: 0.328 ± 0.058
+ ranking differs from minimax in 0 of 41 cases with k < m
+ changes against the archived no_pct {"reference": "no_pct", "cases_in_both": 56, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 11
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 11
+ archived files: {"cases": 56, "values_found": 56, "upper": {"by_k": {"1": {"box_e3": 0.721569, "heldout_e3": 0.00062, "heldout_largest_e3": 0.037183}, "2": {"box_e3": 4.654478, "heldout_e3": 0.567993, "heldout_largest_e3": 4.740704}, "3": {"box_e3": 4.413939, "heldout_e3": 0.664989, "heldout_largest_e3": 5.29824}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.356977, "rf": 0.34061}}, "minimax": {"by_k": {"1": {"box_e3": 0.721569, "heldout_e3": 0.00062, "heldout_largest_e3": 0.037183}, "2": {"box_e3": 4.654478, "heldout_e3": 0.567993, "heldout_largest_e3": 4.740704}, "3": {"box_e3": 4.413939, "heldout_e3": 0.664989, "heldout_largest_e3": 5.29824}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.356977, "rf": 0.34061}}, "different_from_minimax": 0}
+ against archive: {"rows": 702, "fold_budget_cases": 56, "choices": 280, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 0, "different_predictions": 0, "predictions": 41910, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 7.9e-05, "regret_test": 1.1e-05, "regret_test_max": 0.000279, "cov_inside": 0.0, "cov_below": 0.0, "cov_above": 0.000833, "BA_inner": 0.022906, "bounds": 0.000389, "R_star": 3e-05}}
+
+== ranking_no_syn  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'first'}  (314 species)
+ k = 1 (15 folds): entries inside 0.544, above u 0.454, below l 0.003, matrices inside 0.0178, held-out/training mean entry 4.727, without extra masking 3.866; largest held-out regret of minimax above R* in 1 folds
+   minimax   box   2.61  held-out  0.015 (largest   0.74, relative 0.0024)  stability 0.57 0.81 1.00
+   maximin   box   2.61  held-out  0.015 (largest   0.74, relative 0.0024)  stability 0.57 0.81 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   2.61  held-out  0.015 (largest   0.74, relative 0.0024)  stability 0.57 0.81 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  18.77  held-out 19.748 (largest  60.47, relative 0.6626)  stability 0.42 0.36 0.33  minus minimax +19.733 [+4.970, +34.496] p 0.012
+   mrmr      box  18.77  held-out 19.748 (largest  60.47, relative 0.6626)  stability 0.42 0.36 0.33  minus minimax +19.733 [+4.970, +34.496] p 0.012
+   upper     box   2.61  held-out  0.015 (largest   0.74, relative 0.0024)  stability 0.57 0.81 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.526, above u 0.472, below l 0.003, matrices inside 0.0144, held-out/training mean entry 4.831, without extra masking 3.962; largest held-out regret of minimax above R* in 6 folds
+   minimax   box   4.19  held-out  0.432 (largest   4.73, relative 0.0156)  stability 0.34 0.50 0.49
+   maximin   box   4.20  held-out  0.388 (largest   4.12, relative 0.0137)  stability 0.33 0.54 0.63  minus minimax -0.043 [-0.246, +0.159] p 0.653
+   midpoint  box   5.05  held-out  1.178 (largest   6.79, relative 0.0467)  stability 0.27 0.37 0.20  minus minimax +0.747 [-1.065, +2.558] p 0.392
+   mrmr_g    box   4.57  held-out  0.289 (largest   3.36, relative 0.0103)  stability 0.41 0.64 0.80  minus minimax -0.142 [-0.506, +0.222] p 0.415
+   mrmr      box   4.57  held-out  0.289 (largest   3.36, relative 0.0103)  stability 0.35 0.61 0.80  minus minimax -0.142 [-0.506, +0.222] p 0.415
+   upper     box   4.19  held-out  0.432 (largest   4.73, relative 0.0156)  stability 0.34 0.50 0.49  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 3 (15 folds): entries inside 0.526, above u 0.472, below l 0.003, matrices inside 0.0144, held-out/training mean entry 5.099, without extra masking 4.198; largest held-out regret of minimax above R* in 2 folds
+   minimax   box   1.55  held-out  0.156 (largest   1.91, relative 0.0054)  stability 0.21 0.43 0.08
+   maximin   box   2.68  held-out  0.185 (largest   2.25, relative 0.0064)  stability 0.34 0.60 -0.02  minus minimax +0.029 [-0.171, +0.229] p 0.761
+   midpoint  box   2.35  held-out  0.493 (largest   2.66, relative 0.0153)  stability 0.22 0.48 0.03  minus minimax +0.338 [-1.025, +1.701] p 0.603
+   mrmr_g    box   2.18  held-out  0.202 (largest   2.35, relative 0.0066)  stability 0.27 0.51 0.03  minus minimax +0.047 [-0.171, +0.264] p 0.653
+   mrmr      box   4.78  held-out  0.632 (largest   4.24, relative 0.0176)  stability 0.26 0.44 0.08  minus minimax +0.476 [-0.933, +1.885] p 0.481
+   upper     box   1.55  held-out  0.156 (largest   1.91, relative 0.0054)  stability 0.21 0.43 0.08  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (5 folds): entries inside 0.546, above u 0.452, below l 0.002, matrices inside 0.0067, held-out/training mean entry 5.199, without extra masking 4.283; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.50 0.77 -
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.50 0.77 -  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.50 0.77 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.50 0.77 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   7.44  held-out  3.689 (largest  24.77, relative 0.0778)  stability -0.00 -0.12 -0.07  minus minimax +3.689 [-2.789, +10.167] p 0.189
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.50 0.77 -  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.362 ± 0.039 (p 0.11); maximin 0.362 ± 0.039 (p 0.11); midpoint 0.358 ± 0.038 (p 0.13); mrmr_g 0.359 ± 0.035 (p 0.11); mrmr 0.357 ± 0.033 (p 0.11); upper 0.362 ± 0.039 (p 0.11); random 0.351 ± 0.024 (p 0.10)
+ BA logreg_common_archived: minimax 0.362 ± 0.039 (p 0.11); maximin 0.362 ± 0.039 (p 0.11); midpoint 0.358 ± 0.038 (p 0.13); mrmr_g 0.359 ± 0.035 (p 0.11); mrmr 0.357 ± 0.033 (p 0.11); upper 0.362 ± 0.039 (p 0.11); random 0.351 ± 0.024 (p 0.10)
+ BA logreg_own: minimax 0.362 ± 0.039 (p 0.11); maximin 0.359 ± 0.035 (p 0.11); midpoint 0.359 ± 0.038 (p 0.12); mrmr_g 0.353 ± 0.035 (p 0.17); mrmr 0.361 ± 0.041 (p 0.12); upper 0.362 ± 0.039 (p 0.11); random 0.347 ± 0.028 (p 0.20)
+ BA logreg_all_six_traits: 0.355 ± 0.054
+ BA rf_common: minimax 0.357 ± 0.053 (p 0.22); maximin 0.357 ± 0.053 (p 0.22); midpoint 0.360 ± 0.059 (p 0.22); mrmr_g 0.372 ± 0.051 (p 0.10); mrmr 0.357 ± 0.068 (p 0.27); upper 0.357 ± 0.053 (p 0.22); random 0.346 ± 0.041 (p 0.30)
+ BA rf_common_archived: minimax 0.357 ± 0.053 (p 0.22); maximin 0.357 ± 0.053 (p 0.22); midpoint 0.360 ± 0.059 (p 0.22); mrmr_g 0.372 ± 0.051 (p 0.10); mrmr 0.357 ± 0.068 (p 0.27); upper 0.357 ± 0.053 (p 0.22); random 0.346 ± 0.041 (p 0.30)
+ BA rf_all_six_traits: 0.351 ± 0.063
+ ranking differs from minimax in 0 of 35 cases with k < m
+ changes against the archived no_syn {"reference": "no_syn", "cases_in_both": 50, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 5
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 5
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 5
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 5
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 5
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 5
+ archived files: {"cases": 50, "values_found": 50, "upper": {"by_k": {"1": {"box_e3": 2.609125, "heldout_e3": 0.014534, "heldout_largest_e3": 0.740163}, "2": {"box_e3": 4.186226, "heldout_e3": 0.431474, "heldout_largest_e3": 4.734576}, "3": {"box_e3": 1.549092, "heldout_e3": 0.155661, "heldout_largest_e3": 1.913135}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.361665, "rf": 0.357126}}, "minimax": {"by_k": {"1": {"box_e3": 2.609125, "heldout_e3": 0.014534, "heldout_largest_e3": 0.740163}, "2": {"box_e3": 4.186226, "heldout_e3": 0.431474, "heldout_largest_e3": 4.734576}, "3": {"box_e3": 1.549092, "heldout_e3": 0.155661, "heldout_largest_e3": 1.913135}, "4": {"box_e3": 0.0, "heldout_e3": 0.0, "heldout_largest_e3": 0.0}}, "BA_common": {"logreg": 0.361665, "rf": 0.357126}}, "different_from_minimax": 0}
+ against archive: {"rows": 630, "fold_budget_cases": 50, "choices": 250, "different_choices": 0, "different_groups_representatives_or_pi": 0, "different_budgets_k_star": 0, "different_predictions": 0, "predictions": 33254, "largest_absolute_difference": {"BA": 0.0, "MacroF1": 0.0, "regret": 4.8e-05, "regret_test": 7e-06, "regret_test_max": 6.2e-05, "cov_inside": 0.0, "cov_below": 0.0, "cov_above": 0.002778, "BA_inner": 0.0, "bounds": 0.000191, "R_star": 7e-06}}
+
+== try_median  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'median'}  (352 species)
+ k = 1 (15 folds): entries inside 0.505, above u 0.493, below l 0.002, matrices inside 0.0067; largest held-out regret of minimax above R* in 1 folds
+   minimax   box   2.81  held-out  0.130 (largest   1.48, relative 0.0052)  stability 1.00 1.00 1.00
+   maximin   box   2.81  held-out  0.130 (largest   1.48, relative 0.0052)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   2.81  held-out  0.130 (largest   1.48, relative 0.0052)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  13.67  held-out 15.496 (largest  49.74, relative 0.5843)  stability 0.20 0.15 0.15  minus minimax +15.367 [+1.170, +29.563] p 0.036
+   mrmr      box  13.67  held-out 15.496 (largest  49.74, relative 0.5843)  stability 0.20 0.15 0.15  minus minimax +15.367 [+1.170, +29.563] p 0.036
+   upper     box   2.81  held-out  0.130 (largest   1.48, relative 0.0052)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.500, above u 0.498, below l 0.002, matrices inside 0.0044; largest held-out regret of minimax above R* in 7 folds
+   minimax   box   4.61  held-out  0.436 (largest   5.36, relative 0.0185)  stability 0.39 0.35 0.33
+   maximin   box   7.19  held-out  1.271 (largest   9.86, relative 0.0385)  stability 0.46 0.43 0.35  minus minimax +0.834 [-1.436, +3.105] p 0.444
+   midpoint  box   5.95  held-out  0.838 (largest   6.98, relative 0.0301)  stability 0.57 0.54 0.55  minus minimax +0.401 [-0.374, +1.177] p 0.286
+   mrmr_g    box   9.32  held-out  4.860 (largest  19.39, relative 0.1257)  stability 0.29 0.30 0.26  minus minimax +4.424 [-5.249, +14.096] p 0.343
+   mrmr      box   8.09  held-out  2.024 (largest  10.95, relative 0.0495)  stability 0.13 0.35 0.49  minus minimax +1.587 [-3.093, +6.268] p 0.479
+   upper     box   4.61  held-out  0.436 (largest   5.36, relative 0.0185)  stability 0.39 0.35 0.33  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 3 (15 folds): entries inside 0.500, above u 0.498, below l 0.002, matrices inside 0.0044; largest held-out regret of minimax above R* in 4 folds
+   minimax   box   3.49  held-out  0.328 (largest   3.86, relative 0.0109)  stability 0.33 0.29 0.06
+   maximin   box   5.95  held-out  1.160 (largest  11.27, relative 0.0264)  stability 0.48 0.44 0.16  minus minimax +0.832 [-2.302, +3.966] p 0.578
+   midpoint  box   4.67  held-out  0.618 (largest   6.52, relative 0.0193)  stability 0.50 0.47 0.32  minus minimax +0.290 [-0.293, +0.874] p 0.304
+   mrmr_g    box   5.88  held-out  1.227 (largest   9.25, relative 0.0265)  stability 0.30 0.33 0.06  minus minimax +0.899 [-2.730, +4.528] p 0.604
+   mrmr      box   8.74  held-out  2.317 (largest  14.46, relative 0.0463)  stability -0.02 0.08 0.12  minus minimax +1.989 [-2.240, +6.218] p 0.330
+   upper     box   3.49  held-out  0.328 (largest   3.86, relative 0.0109)  stability 0.33 0.29 0.06  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (9 folds): entries inside 0.537, above u 0.461, below l 0.003, matrices inside 0.0037; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.72 0.70 -0.03
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.72 0.70 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.72 0.70 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.72 0.70 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   5.36  held-out  1.113 (largest   6.74, relative 0.0269)  stability 0.03 -0.03 -0.05  minus minimax +1.113 [-1.051, +3.276] p 0.270
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.72 0.70 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.342 ± 0.058 (p 0.40); maximin 0.339 ± 0.070 (p 0.45); midpoint 0.347 ± 0.056 (p 0.33); mrmr_g 0.347 ± 0.084 (p 0.39); mrmr 0.344 ± 0.081 (p 0.41); upper 0.342 ± 0.058 (p 0.40); random 0.347 ± 0.041 (p 0.29)
+ BA logreg_common_archived: minimax 0.340 ± 0.068 (p 0.44); maximin 0.340 ± 0.072 (p 0.43); midpoint 0.338 ± 0.067 (p 0.45); mrmr_g 0.360 ± 0.079 (p 0.28); mrmr 0.350 ± 0.080 (p 0.36); upper 0.340 ± 0.068 (p 0.44); random 0.351 ± 0.043 (p 0.24)
+ BA logreg_own: minimax 0.342 ± 0.058 (p 0.40); maximin 0.344 ± 0.081 (p 0.41); midpoint 0.338 ± 0.063 (p 0.44); mrmr_g 0.343 ± 0.089 (p 0.42); mrmr 0.335 ± 0.081 (p 0.49); upper 0.342 ± 0.058 (p 0.40); random 0.347 ± 0.038 (p 0.26)
+ BA logreg_all_six_traits: 0.344 ± 0.069
+ BA rf_common: minimax 0.336 ± 0.062 (p 0.46); maximin 0.348 ± 0.060 (p 0.34); midpoint 0.347 ± 0.050 (p 0.31); mrmr_g 0.352 ± 0.053 (p 0.27); mrmr 0.350 ± 0.061 (p 0.32); upper 0.336 ± 0.062 (p 0.46); random 0.339 ± 0.030 (p 0.36)
+ BA rf_common_archived: minimax 0.322 ± 0.067 (p 0.61); maximin 0.340 ± 0.061 (p 0.42); midpoint 0.349 ± 0.055 (p 0.31); mrmr_g 0.339 ± 0.054 (p 0.43); mrmr 0.358 ± 0.068 (p 0.26); upper 0.322 ± 0.067 (p 0.61); random 0.338 ± 0.021 (p 0.34)
+ BA rf_own: minimax 0.345 ± 0.061 (p 0.37); maximin 0.337 ± 0.061 (p 0.45); midpoint 0.337 ± 0.055 (p 0.45); mrmr_g 0.348 ± 0.050 (p 0.31); mrmr 0.354 ± 0.054 (p 0.25); upper 0.345 ± 0.061 (p 0.37); random 0.342 ± 0.035 (p 0.34)
+ BA rf_all_six_traits: 0.347 ± 0.051
+ ranking differs from minimax in 0 of 39 cases with k < m
+ changes against the archived main {"reference": "main", "cases_in_both": 54, "cases_only_here": 0, "cases_only_in_archive": 1, "cases_other_groups_of_traits": 3, "cases_other_representatives": 3}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 1, traits 1 of 15; k=3: groups 1, traits 1 of 10
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 2, traits 2 of 15; k=3: groups 1, traits 1 of 10
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 1, traits 1 of 10
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 2, traits 1 of 15; k=3: groups 2, traits 1 of 10
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 1, traits 2 of 15; k=3: groups 4, traits 3 of 15; k=4: groups 4, traits 4 of 9
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 1, traits 1 of 15; k=3: groups 1, traits 1 of 10
+
+== try_median_names  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'train', 'try_rows': 'median-names'}  (352 species)
+ k = 1 (15 folds): entries inside 0.522, above u 0.476, below l 0.002, matrices inside 0.0089; largest held-out regret of minimax above R* in 1 folds
+   minimax   box   1.73  held-out  0.001 (largest   0.08, relative 0.0004)  stability 1.00 1.00 1.00
+   maximin   box   1.73  held-out  0.001 (largest   0.08, relative 0.0004)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   1.73  held-out  0.001 (largest   0.08, relative 0.0004)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  15.55  held-out 19.877 (largest  57.27, relative 0.7128)  stability 0.32 0.28 0.28  minus minimax +19.876 [+5.683, +34.069] p 0.009
+   mrmr      box  15.55  held-out 19.877 (largest  57.27, relative 0.7128)  stability 0.32 0.28 0.28  minus minimax +19.876 [+5.683, +34.069] p 0.009
+   upper     box   1.73  held-out  0.001 (largest   0.08, relative 0.0004)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.517, above u 0.482, below l 0.002, matrices inside 0.0067; largest held-out regret of minimax above R* in 6 folds
+   minimax   box   5.43  held-out  0.553 (largest   5.32, relative 0.0224)  stability 0.41 0.38 0.30
+   maximin   box   5.85  held-out  0.678 (largest   6.29, relative 0.0262)  stability 0.51 0.48 0.41  minus minimax +0.126 [-0.709, +0.960] p 0.752
+   midpoint  box   6.88  held-out  1.126 (largest   7.78, relative 0.0448)  stability 1.00 1.00 1.00  minus minimax +0.573 [-0.567, +1.713] p 0.299
+   mrmr_g    box  11.29  held-out  8.586 (largest  28.84, relative 0.2257)  stability 0.34 0.30 0.21  minus minimax +8.033 [-6.297, +22.364] p 0.249
+   mrmr      box   6.63  held-out  2.230 (largest  12.07, relative 0.0707)  stability 0.28 0.43 0.51  minus minimax +1.677 [-5.189, +8.543] p 0.609
+   upper     box   5.45  held-out  0.530 (largest   5.30, relative 0.0217)  stability 0.41 0.38 0.30  minus minimax -0.022 [-0.127, +0.082] p 0.653
+ k = 3 (15 folds): entries inside 0.517, above u 0.482, below l 0.002, matrices inside 0.0067; largest held-out regret of minimax above R* in 6 folds
+   minimax   box   4.39  held-out  0.532 (largest   5.21, relative 0.0166)  stability 0.50 0.47 0.20
+   maximin   box   6.29  held-out  0.809 (largest   8.63, relative 0.0266)  stability 0.51 0.48 0.21  minus minimax +0.276 [-0.314, +0.867] p 0.333
+   midpoint  box   5.89  held-out  0.831 (largest   7.23, relative 0.0241)  stability 0.50 0.47 0.20  minus minimax +0.299 [-0.457, +1.054] p 0.411
+   mrmr_g    box   5.63  held-out  0.790 (largest   8.57, relative 0.0249)  stability 0.51 0.48 0.21  minus minimax +0.258 [-0.433, +0.950] p 0.437
+   mrmr      box   7.28  held-out  1.056 (largest  10.37, relative 0.0302)  stability 0.26 0.38 0.35  minus minimax +0.524 [-0.644, +1.691] p 0.352
+   upper     box   4.39  held-out  0.532 (largest   5.21, relative 0.0166)  stability 0.50 0.47 0.20  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (11 folds): entries inside 0.529, above u 0.469, below l 0.002, matrices inside 0.0061; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   6.10  held-out  0.953 (largest   7.56, relative 0.0246)  stability 0.23 0.18 0.14  minus minimax +0.953 [-0.723, +2.629] p 0.234
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 1.00 1.00 -  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.348 ± 0.054 (p 0.32); maximin 0.341 ± 0.079 (p 0.44); midpoint 0.348 ± 0.053 (p 0.31); mrmr_g 0.349 ± 0.079 (p 0.37); mrmr 0.359 ± 0.064 (p 0.24); upper 0.345 ± 0.057 (p 0.36); random 0.351 ± 0.038 (p 0.22)
+ BA logreg_common_archived: minimax 0.327 ± 0.058 (p 0.58); maximin 0.322 ± 0.061 (p 0.62); midpoint 0.341 ± 0.062 (p 0.41); mrmr_g 0.340 ± 0.068 (p 0.43); mrmr 0.353 ± 0.057 (p 0.27); upper 0.327 ± 0.058 (p 0.58); random 0.350 ± 0.040 (p 0.23)
+ BA logreg_own: minimax 0.348 ± 0.054 (p 0.32); maximin 0.334 ± 0.072 (p 0.49); midpoint 0.343 ± 0.058 (p 0.39); mrmr_g 0.332 ± 0.071 (p 0.51); mrmr 0.327 ± 0.067 (p 0.57); upper 0.342 ± 0.059 (p 0.40); random 0.345 ± 0.037 (p 0.29)
+ BA logreg_all_six_traits: 0.339 ± 0.068
+ BA rf_common: minimax 0.334 ± 0.061 (p 0.50); maximin 0.341 ± 0.056 (p 0.41); midpoint 0.349 ± 0.050 (p 0.29); mrmr_g 0.341 ± 0.059 (p 0.41); mrmr 0.347 ± 0.053 (p 0.33); upper 0.335 ± 0.061 (p 0.48); random 0.339 ± 0.025 (p 0.35)
+ BA rf_common_archived: minimax 0.321 ± 0.071 (p 0.62); maximin 0.334 ± 0.058 (p 0.49); midpoint 0.348 ± 0.057 (p 0.33); mrmr_g 0.329 ± 0.059 (p 0.54); mrmr 0.343 ± 0.058 (p 0.38); upper 0.321 ± 0.071 (p 0.62); random 0.339 ± 0.022 (p 0.33)
+ BA rf_own: minimax 0.331 ± 0.061 (p 0.53); maximin 0.332 ± 0.060 (p 0.52); midpoint 0.346 ± 0.056 (p 0.35); mrmr_g 0.342 ± 0.048 (p 0.37); mrmr 0.342 ± 0.062 (p 0.41); upper 0.331 ± 0.061 (p 0.53); random 0.339 ± 0.032 (p 0.37)
+ BA rf_all_six_traits: 0.336 ± 0.044
+ ranking differs from minimax in 1 of 41 cases with k < m
+   {"rep": 2, "fold": 1, "k": 2, "m": 4, "minimax": {"groups": [0, 2], "traits": "plant_height + lma", "box_regret_e3": 5.514168, "heldout_regret_e3": 0.526584}, "upper": {"groups": [0, 3], "traits": "plant_height + leaf_n", "box_regret_e3": 5.730511, "heldout_regret_e3": 0.190379}}
+ changes against the archived main {"reference": "main", "cases_in_both": 53, "cases_only_here": 3, "cases_only_in_archive": 2, "cases_other_groups_of_traits": 15, "cases_other_representatives": 15}
+   minimax   k=1: groups 1, traits 0 of 15; k=2: groups 5, traits 5 of 15; k=3: groups 7, traits 7 of 13
+   maximin   k=1: groups 1, traits 0 of 15; k=2: groups 6, traits 5 of 15; k=3: groups 9, traits 8 of 13
+   midpoint  k=1: groups 1, traits 0 of 15; k=2: groups 5, traits 5 of 15; k=3: groups 7, traits 7 of 13
+   mrmr_g    k=1: groups 4, traits 4 of 15; k=2: groups 7, traits 6 of 15; k=3: groups 6, traits 5 of 13
+   mrmr      k=1: groups 4, traits 4 of 15; k=2: groups 7, traits 7 of 15; k=3: groups 8, traits 7 of 15; k=4: groups 4, traits 4 of 8
+   upper     k=1: groups 1, traits 0 of 15; k=2: groups 5, traits 5 of 15; k=3: groups 7, traits 7 of 13
+
+== miller_madow  {'upper': True, 'relevance': 'miller-madow', 'scenario_size': 'train', 'try_rows': 'first'}  (352 species)
+ k = 1 (15 folds): entries inside 0.608, above u 0.392, below l 0.000, matrices inside 0.0633, held-out/training mean entry 6.278, without extra masking 4.867; largest held-out regret of minimax above R* in 13 folds
+   minimax   box   3.37  held-out  0.551 (largest   6.43, relative 0.1293)  stability 1.00 1.00 1.00
+   maximin   box   3.37  held-out  0.551 (largest   6.43, relative 0.1293)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   3.37  held-out  0.551 (largest   6.43, relative 0.1293)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   9.72  held-out  7.327 (largest  33.02, relative 0.4613)  stability 0.20 0.15 0.15  minus minimax +6.776 [-0.367, +13.920] p 0.061
+   mrmr      box   9.72  held-out  7.327 (largest  33.02, relative 0.4613)  stability 0.20 0.15 0.15  minus minimax +6.776 [-0.367, +13.920] p 0.061
+   upper     box   3.37  held-out  0.551 (largest   6.43, relative 0.1293)  stability 1.00 1.00 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.608, above u 0.392, below l 0.000, matrices inside 0.0633, held-out/training mean entry 6.362, without extra masking 4.964; largest held-out regret of minimax above R* in 12 folds
+   minimax   box   5.07  held-out  1.073 (largest   9.71, relative 0.0813)  stability 0.37 0.33 0.31
+   maximin   box   7.92  held-out  2.167 (largest  15.70, relative 0.1468)  stability 1.00 1.00 1.00  minus minimax +1.094 [-0.740, +2.929] p 0.222
+   midpoint  box   6.13  held-out  1.362 (largest  11.28, relative 0.0942)  stability 0.57 0.54 0.55  minus minimax +0.289 [-0.472, +1.050] p 0.430
+   mrmr_g    box   7.44  held-out  2.431 (largest  14.39, relative 0.1252)  stability 0.37 0.39 0.36  minus minimax +1.358 [-2.022, +4.739] p 0.403
+   mrmr      box   7.43  held-out  1.988 (largest  12.97, relative 0.1042)  stability 0.14 0.36 0.49  minus minimax +0.915 [-1.960, +3.789] p 0.506
+   upper     box   5.10  held-out  0.997 (largest   9.65, relative 0.0758)  stability 0.40 0.37 0.35  minus minimax -0.076 [-0.337, +0.186] p 0.545
+ k = 3 (15 folds): entries inside 0.608, above u 0.392, below l 0.000, matrices inside 0.0633, held-out/training mean entry 6.545, without extra masking 5.127; largest held-out regret of minimax above R* in 8 folds
+   minimax   box   3.71  held-out  0.691 (largest   6.43, relative 0.0384)  stability 0.33 0.29 0.06
+   maximin   box   6.67  held-out  1.463 (largest   9.74, relative 0.0672)  stability 0.89 0.88 0.82  minus minimax +0.772 [-0.813, +2.357] p 0.314
+   midpoint  box   4.72  held-out  0.773 (largest   7.81, relative 0.0400)  stability 0.51 0.48 0.33  minus minimax +0.082 [-0.511, +0.675] p 0.771
+   mrmr_g    box   6.28  held-out  1.587 (largest  11.17, relative 0.0586)  stability 0.29 0.32 0.05  minus minimax +0.897 [-2.284, +4.077] p 0.555
+   mrmr      box   8.62  held-out  2.806 (largest  19.04, relative 0.0968)  stability -0.05 0.04 0.12  minus minimax +2.115 [-1.586, +5.816] p 0.240
+   upper     box   3.71  held-out  0.691 (largest   6.43, relative 0.0384)  stability 0.33 0.29 0.06  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (10 folds): entries inside 0.637, above u 0.363, below l 0.000, matrices inside 0.0583, held-out/training mean entry 6.078, without extra masking 4.770; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box   8.74  held-out  2.247 (largest  15.59, relative 0.0806)  stability 0.11 0.06 0.12  minus minimax +2.247 [-0.429, +4.924] p 0.090
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.336 ± 0.067 (p 0.47); maximin 0.343 ± 0.069 (p 0.40); midpoint 0.337 ± 0.064 (p 0.46); mrmr_g 0.357 ± 0.075 (p 0.29); mrmr 0.358 ± 0.075 (p 0.28); upper 0.336 ± 0.067 (p 0.47); random 0.350 ± 0.044 (p 0.26)
+ BA logreg_common_archived: minimax 0.337 ± 0.067 (p 0.46); maximin 0.342 ± 0.069 (p 0.41); midpoint 0.338 ± 0.064 (p 0.45); mrmr_g 0.358 ± 0.074 (p 0.29); mrmr 0.357 ± 0.076 (p 0.30); upper 0.337 ± 0.067 (p 0.47); random 0.350 ± 0.043 (p 0.25)
+ BA logreg_own: minimax 0.336 ± 0.067 (p 0.47); maximin 0.335 ± 0.070 (p 0.48); midpoint 0.334 ± 0.063 (p 0.49); mrmr_g 0.343 ± 0.085 (p 0.42); mrmr 0.334 ± 0.088 (p 0.49); upper 0.337 ± 0.067 (p 0.47); random 0.344 ± 0.041 (p 0.32)
+ BA logreg_all_six_traits: 0.338 ± 0.071
+ BA rf_common: minimax 0.332 ± 0.066 (p 0.52); maximin 0.351 ± 0.057 (p 0.30); midpoint 0.353 ± 0.053 (p 0.26); mrmr_g 0.342 ± 0.056 (p 0.39); mrmr 0.346 ± 0.064 (p 0.36); upper 0.338 ± 0.065 (p 0.45); random 0.340 ± 0.023 (p 0.30)
+ BA rf_common_archived: minimax 0.328 ± 0.066 (p 0.56); maximin 0.353 ± 0.059 (p 0.28); midpoint 0.349 ± 0.054 (p 0.30); mrmr_g 0.339 ± 0.056 (p 0.44); mrmr 0.351 ± 0.066 (p 0.33); upper 0.334 ± 0.064 (p 0.49); random 0.341 ± 0.024 (p 0.29)
+ BA rf_own: minimax 0.334 ± 0.060 (p 0.49); maximin 0.378 ± 0.073 (p 0.15); midpoint 0.335 ± 0.054 (p 0.48); mrmr_g 0.343 ± 0.046 (p 0.36); mrmr 0.346 ± 0.057 (p 0.35); upper 0.336 ± 0.058 (p 0.47); random 0.338 ± 0.033 (p 0.41)
+ BA rf_all_six_traits: 0.340 ± 0.052
+ ranking differs from minimax in 2 of 40 cases with k < m
+   {"rep": 2, "fold": 1, "k": 2, "m": 4, "minimax": {"groups": [0, 1], "traits": "plant_height + leaf_area", "box_regret_e3": 5.105487, "heldout_regret_e3": 1.268717}, "upper": {"groups": [0, 3], "traits": "plant_height + leaf_n", "box_regret_e3": 5.280175, "heldout_regret_e3": 0.478719}}
+   {"rep": 2, "fold": 2, "k": 2, "m": 4, "minimax": {"groups": [0, 2], "traits": "plant_height + lma", "box_regret_e3": 5.682707, "heldout_regret_e3": 1.801164}, "upper": {"groups": [0, 3], "traits": "plant_height + leaf_n", "box_regret_e3": 5.987243, "heldout_regret_e3": 1.454672}}
+ changes against the archived main {"reference": "main", "cases_in_both": 55, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 0, traits 0 of 15; k=2: groups 2, traits 2 of 15; k=3: groups 1, traits 1 of 10
+   maximin   k=1: groups 0, traits 0 of 15; k=2: groups 10, traits 10 of 15; k=3: groups 9, traits 9 of 10
+   midpoint  k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 10
+   upper     k=1: groups 0, traits 0 of 15; k=2: groups 4, traits 4 of 15; k=3: groups 1, traits 1 of 10
+ k = 1: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.151 / 0.551; maximin 0.151 / 0.551; midpoint 0.151 / 0.551; mrmr_g 15.880 / 7.327; mrmr 15.880 / 7.327; upper 0.151 / 0.551
+ k = 2: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.518 / 1.170; maximin 1.647 / 1.357; midpoint 0.922 / 1.362; mrmr_g 3.263 / 2.431; mrmr 1.893 / 1.988; upper 0.478 / 1.170
+ k = 3: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.462 / 0.682; maximin 1.615 / 0.971; midpoint 0.642 / 0.773; mrmr_g 1.507 / 1.587; mrmr 2.810 / 2.806; upper 0.462 / 0.682
+ k = 4: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.000 / 0.000; maximin 0.000 / 0.000; midpoint 0.000 / 0.000; mrmr_g 0.000 / 0.000; mrmr 2.425 / 2.247; upper 0.000 / 0.000
+
+== size_matched  {'upper': True, 'relevance': 'plugin', 'scenario_size': 'test', 'try_rows': 'first'}  (352 species)
+ k = 1 (15 folds): entries inside 0.985, above u 0.013, below l 0.002, matrices inside 0.8422, held-out/training mean entry 1.269, without extra masking 1.072; largest held-out regret of minimax above R* in 0 folds
+   minimax   box  14.18  held-out  0.625 (largest   2.13, relative 0.0189)  stability 0.83 0.93 1.00
+   maximin   box  14.18  held-out  0.625 (largest   2.13, relative 0.0189)  stability 0.83 0.93 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box  14.18  held-out  0.625 (largest   2.13, relative 0.0189)  stability 0.83 0.93 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box  66.15  held-out 15.880 (largest  49.97, relative 0.5812)  stability 0.20 0.15 0.15  minus minimax +15.255 [+1.094, +29.416] p 0.037
+   mrmr      box  66.15  held-out 15.880 (largest  49.97, relative 0.5812)  stability 0.20 0.15 0.15  minus minimax +15.255 [+1.094, +29.416] p 0.037
+   upper     box  14.18  held-out  0.625 (largest   2.13, relative 0.0189)  stability 0.83 0.93 1.00  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 2 (15 folds): entries inside 0.985, above u 0.013, below l 0.002, matrices inside 0.8378, held-out/training mean entry 1.256, without extra masking 1.060; largest held-out regret of minimax above R* in 0 folds
+   minimax   box  28.72  held-out  0.450 (largest   5.46, relative 0.0197)  stability 0.38 0.34 0.32
+   maximin   box  31.05  held-out  0.675 (largest   6.52, relative 0.0260)  stability 0.39 0.35 0.33  minus minimax +0.225 [-0.401, +0.851] p 0.453
+   midpoint  box  35.48  held-out  1.105 (largest   8.43, relative 0.0418)  stability 0.79 0.77 0.81  minus minimax +0.655 [-0.351, +1.661] p 0.184
+   mrmr_g    box  43.74  held-out  3.263 (largest  14.14, relative 0.0880)  stability 0.37 0.39 0.36  minus minimax +2.813 [-4.543, +10.169] p 0.426
+   mrmr      box  40.20  held-out  1.893 (largest  10.11, relative 0.0475)  stability 0.14 0.36 0.49  minus minimax +1.443 [-2.824, +5.710] p 0.480
+   upper     box  28.72  held-out  0.450 (largest   5.46, relative 0.0197)  stability 0.38 0.34 0.32  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 3 (15 folds): entries inside 0.985, above u 0.013, below l 0.002, matrices inside 0.8378, held-out/training mean entry 1.254, without extra masking 1.057; largest held-out regret of minimax above R* in 0 folds
+   minimax   box  24.82  held-out  0.448 (largest   4.48, relative 0.0142)  stability 0.37 0.33 0.11
+   maximin   box  30.23  held-out  0.658 (largest   7.68, relative 0.0201)  stability 0.38 0.34 0.14  minus minimax +0.211 [-0.372, +0.793] p 0.451
+   midpoint  box  30.63  held-out  0.822 (largest   6.20, relative 0.0244)  stability 0.63 0.60 0.51  minus minimax +0.375 [-0.508, +1.258] p 0.378
+   mrmr_g    box  33.65  held-out  1.507 (largest  10.25, relative 0.0334)  stability 0.29 0.32 0.05  minus minimax +1.060 [-2.367, +4.487] p 0.518
+   mrmr      box  51.91  held-out  2.810 (largest  16.63, relative 0.0602)  stability -0.05 0.04 0.12  minus minimax +2.363 [-1.581, +6.307] p 0.220
+   upper     box  24.82  held-out  0.448 (largest   4.48, relative 0.0142)  stability 0.37 0.33 0.11  minus minimax +0.000 [+0.000, +0.000] p -
+ k = 4 (10 folds): entries inside 0.985, above u 0.012, below l 0.003, matrices inside 0.8150, held-out/training mean entry 1.186, without extra masking 0.999; largest held-out regret of minimax above R* in 0 folds
+   minimax   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03
+   maximin   box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   midpoint  box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr_g    box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+   mrmr      box  59.43  held-out  2.425 (largest  14.71, relative 0.0573)  stability 0.11 0.06 0.12  minus minimax +2.425 [-0.387, +5.237] p 0.083
+   upper     box   0.00  held-out  0.000 (largest   0.00, relative 0.0000)  stability 0.75 0.73 -0.03  minus minimax +0.000 [+0.000, +0.000] p -
+ BA logreg_common: minimax 0.339 ± 0.066 (p 0.44); maximin 0.341 ± 0.070 (p 0.42); midpoint 0.337 ± 0.065 (p 0.46); mrmr_g 0.353 ± 0.080 (p 0.33); mrmr 0.351 ± 0.082 (p 0.36); upper 0.339 ± 0.066 (p 0.44); random 0.350 ± 0.044 (p 0.26)
+ BA logreg_common_archived: minimax 0.337 ± 0.067 (p 0.47); maximin 0.339 ± 0.071 (p 0.45); midpoint 0.342 ± 0.067 (p 0.41); mrmr_g 0.358 ± 0.074 (p 0.29); mrmr 0.357 ± 0.076 (p 0.30); upper 0.337 ± 0.067 (p 0.47); random 0.350 ± 0.043 (p 0.25)
+ BA logreg_own: minimax 0.339 ± 0.066 (p 0.44); maximin 0.342 ± 0.069 (p 0.41); midpoint 0.335 ± 0.060 (p 0.48); mrmr_g 0.344 ± 0.085 (p 0.41); mrmr 0.334 ± 0.088 (p 0.49); upper 0.339 ± 0.066 (p 0.44); random 0.344 ± 0.041 (p 0.32)
+ BA logreg_all_six_traits: 0.338 ± 0.071
+ BA rf_common: minimax 0.323 ± 0.058 (p 0.62); maximin 0.341 ± 0.052 (p 0.40); midpoint 0.354 ± 0.051 (p 0.24); mrmr_g 0.333 ± 0.048 (p 0.50); mrmr 0.345 ± 0.061 (p 0.37); upper 0.323 ± 0.058 (p 0.62); random 0.341 ± 0.024 (p 0.29)
+ BA rf_common_archived: minimax 0.325 ± 0.062 (p 0.59); maximin 0.343 ± 0.055 (p 0.38); midpoint 0.359 ± 0.060 (p 0.23); mrmr_g 0.339 ± 0.056 (p 0.44); mrmr 0.351 ± 0.066 (p 0.33); upper 0.325 ± 0.062 (p 0.59); random 0.341 ± 0.024 (p 0.29)
+ BA rf_own: minimax 0.338 ± 0.057 (p 0.44); maximin 0.336 ± 0.058 (p 0.47); midpoint 0.362 ± 0.071 (p 0.25); mrmr_g 0.348 ± 0.053 (p 0.32); mrmr 0.346 ± 0.057 (p 0.35); upper 0.338 ± 0.057 (p 0.44); random 0.338 ± 0.033 (p 0.41)
+ BA rf_all_six_traits: 0.340 ± 0.052
+ ranking differs from minimax in 0 of 40 cases with k < m
+ changes against the archived main {"reference": "main", "cases_in_both": 55, "cases_only_here": 0, "cases_only_in_archive": 0, "cases_other_groups_of_traits": 0, "cases_other_representatives": 0}
+   minimax   k=1: groups 1, traits 1 of 15; k=2: groups 1, traits 1 of 15; k=3: groups 2, traits 2 of 10
+   maximin   k=1: groups 1, traits 1 of 15; k=2: groups 5, traits 5 of 15; k=3: groups 6, traits 6 of 10
+   midpoint  k=1: groups 1, traits 1 of 15; k=2: groups 5, traits 5 of 15; k=3: groups 5, traits 5 of 10
+   mrmr_g    k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 10
+   mrmr      k=1: groups 0, traits 0 of 15; k=2: groups 0, traits 0 of 15; k=3: groups 0, traits 0 of 15; k=4: groups 0, traits 0 of 10
+   upper     k=1: groups 1, traits 1 of 15; k=2: groups 1, traits 1 of 15; k=3: groups 2, traits 2 of 10
+ k = 1: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.625 / 0.151; maximin 0.625 / 0.151; midpoint 0.625 / 0.151; mrmr_g 15.880 / 15.880; mrmr 15.880 / 15.880; upper 0.625 / 0.151
+ k = 2: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.450 / 0.481; maximin 0.675 / 1.208; midpoint 1.105 / 0.922; mrmr_g 3.263 / 3.263; mrmr 1.893 / 1.893; upper 0.450 / 0.481
+ k = 3: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.448 / 0.450; maximin 0.658 / 1.247; midpoint 0.822 / 0.642; mrmr_g 1.507 / 1.507; mrmr 2.810 / 2.810; upper 0.448 / 0.450
+ k = 4: held-out regret of this run's choices on the main matrices / of the main choices on these matrices: minimax 0.000 / 0.000; maximin 0.000 / 0.000; midpoint 0.000 / 0.000; mrmr_g 0.000 / 0.000; mrmr 2.425 / 2.425; upper 0.000 / 0.000

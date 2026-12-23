@@ -5,4 +5,4 @@ Equation, theorem and section numbers cited in comments and docstrings refer to 
 manuscript.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

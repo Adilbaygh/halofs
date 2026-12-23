@@ -1,0 +1,89 @@
+{
+ "main": {
+  "species": 352,
+  "candidate_traits": [
+   "plant_height",
+   "leaf_area",
+   "lma",
+   "leaf_n",
+   "seed_mass"
+  ],
+  "species_with_several_try_rows_of_their_binomial": 10,
+  "levels_of_these_rows": {
+   "1 species + 1 variety or subspecies": 7,
+   "1 species + 2 variety or subspecies": 1,
+   "1 species + 3 variety or subspecies": 2
+  },
+  "of_which_a_used_trait_has_different_values": 10,
+  "of_which_a_candidate_trait_has_different_values": 10,
+  "of_which_the_species_level_row_is_first_in_the_file": 10,
+  "of_which_a_later_row_fills_a_missing_value": 0,
+  "values_taken_from_a_later_row": 0,
+  "species_without_a_species_level_row": 3,
+  "species_with_different_values_by_trait": {
+   "plant_height": 7,
+   "stem_density": 1,
+   "leaf_area": 4,
+   "lma": 4,
+   "leaf_n": 2,
+   "seed_mass": 8
+  },
+  "factor_between_largest_and_smallest_value": {
+   "species_trait_pairs": 26,
+   "median": 1.423,
+   "largest": 5.783
+  },
+  "species_reached_by_several_try_binomials": 6,
+  "of_which_the_median_over_all_binomials_changes_a_value": 6,
+  "of_which_the_median_over_all_binomials_fills_a_missing_value": 2,
+  "same_data_with_the_rule_species_level_row_first": true
+ },
+ "all matched species": {
+  "species": 655,
+  "candidate_traits": [
+   "plant_height",
+   "leaf_area",
+   "lma",
+   "leaf_n",
+   "seed_mass"
+  ],
+  "species_with_several_try_rows_of_their_binomial": 22,
+  "levels_of_these_rows": {
+   "1 species + 1 variety or subspecies": 18,
+   "1 species + 2 variety or subspecies": 2,
+   "1 species + 3 variety or subspecies": 2
+  },
+  "of_which_a_used_trait_has_different_values": 21,
+  "of_which_a_candidate_trait_has_different_values": 21,
+  "of_which_the_species_level_row_is_first_in_the_file": 22,
+  "of_which_a_later_row_fills_a_missing_value": 2,
+  "values_taken_from_a_later_row": 4,
+  "species_without_a_species_level_row": 3,
+  "species_with_different_values_by_trait": {
+   "plant_height": 13,
+   "stem_density": 2,
+   "leaf_area": 8,
+   "lma": 8,
+   "leaf_n": 5,
+   "seed_mass": 16
+  },
+  "factor_between_largest_and_smallest_value": {
+   "species_trait_pairs": 52,
+   "median": 1.255,
+   "largest": 5.783
+  },
+  "species_reached_by_several_try_binomials": 13,
+  "of_which_the_median_over_all_binomials_changes_a_value": 13,
+  "of_which_the_median_over_all_binomials_fills_a_missing_value": 4
+ }
+}
+main analysis with medians: {"median": {"species_changed": 10, "values_changed": 25, "of_which_missing_before": 0}, "median-names": {"species_changed": 16, "values_changed": 39, "of_which_missing_before": 2}}
+all matched species  species 655, several rows 22, different values 21, species row first 22, filled from a later row 2, several binomials 13, same data with the species row first -
+main                 species 352, several rows 10, different values 10, species row first 10, filled from a later row 0, several binomials 6, same data with the species row first True
+mM_only              species 268, several rows 7, different values 7, species row first 7, filled from a later row 0, several binomials 6, same data with the species row first True
+ssd_combined         species 352, several rows 10, different values 10, species row first 10, filled from a later row 0, several binomials 6, same data with the species row first True
+cap2000              species 350, several rows 10, different values 10, species row first 10, filled from a later row 0, several binomials 6, same data with the species row first True
+thr_lo               species 356, several rows 12, different values 12, species row first 12, filled from a later row 1, several binomials 7, same data with the species row first True
+thr_hi               species 363, several rows 12, different values 11, species row first 12, filled from a later row 1, several binomials 7, same data with the species row first True
+no_pct               species 355, several rows 10, different values 10, species row first 10, filled from a later row 0, several binomials 6, same data with the species row first True
+no_syn               species 314, several rows 9, different values 9, species row first 9, filled from a later row 0, several binomials 6, same data with the species row first True

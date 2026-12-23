@@ -103,3 +103,16 @@ def test_supplement_needs_the_complete_iteration_check(tmp_path):
     run = _run(script, cwd=tmp_path)
     assert run.returncode == 1 and "does not hold the complete check" in run.stderr
     assert not list((tmp_path / "results/supplementary").glob("*.docx"))
+
+
+def test_supplement_needs_the_tables_of_version_1_1_0(tmp_path):
+    """18_supplementary.py stops, before it writes anything, if a result file of Tables S12-S16 (version 1.1.0)
+    is missing; the species-level tables are not copied."""
+    (tmp_path / "scripts").mkdir()
+    for name in ("_common.py", "18_supplementary.py"):
+        shutil.copy(ROOT / "scripts" / name, tmp_path / "scripts" / name)
+    shutil.copytree(TABLES, tmp_path / "results/tables",
+                    ignore=shutil.ignore_patterns("r24_box_coverage.csv", "species_table.csv", "label_checks.xlsx"))
+    run = _run(tmp_path / "scripts/18_supplementary.py", cwd=tmp_path)
+    assert run.returncode == 1 and "results/tables/r24_box_coverage.csv is missing" in run.stderr
+    assert not list((tmp_path / "results/supplementary").glob("*.docx"))

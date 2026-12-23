@@ -12,6 +12,10 @@ the methods at each k (sheet 2b_fig1_reference; at k = 4 only the 10 folds whose
 drawn as a short dashed segment at each k instead of one line over the 15 folds (RULES.md, rule 31); sheet
 10c_hit_by_missing_A gives the detection of the two strongest synthetic blocks by the missingness of the
 strong block (Section 6 of the manuscript; RULES.md, rule 25).
+Version 1.1.0 (peer review of December 2026): Figure 1 is 1.435 in instead of 2.2 in high at the column width, with
+its legend in two rows below the axes and STIX text like the manuscript's Times; the line of minimax regret also
+stands for UB-rank, whose BA of LR is the same in every outer fold and at every k (checked against
+results/r24/ranking_main_folds.csv). Its values are unchanged.
 Values are written unrounded (values read from a JSON summary keep the rounding of that file; the column BA
 of sheets 2 and 3 is a "mean ± SD" text with 3 decimals, and sheet 3 also has the unrounded BA_mean);
 18_supplementary.py rounds the numbers once, for display.
@@ -333,27 +337,37 @@ with pd.ExcelWriter(T / "paper_tables.xlsx") as xw:
 # Figure 1: BA vs k (logistic regression); Figure 2: regret on the test scenarios and stability
 plt.rcParams.update({"font.family": "serif", "font.size": 7})
 mk = {"minimax": "o", "maximin": "s", "midpoint": "^", "mrmr_g": "v", "mrmr": "D", "random": "x"}
-# Figure 1 is drawn at its printed size (one manuscript column, 2.9 in wide), so no text is below 7 pt in print.
-with plt.rc_context({"axes.labelsize": 8, "legend.fontsize": 7}):
-    fig, ax = plt.subplots(figsize=(2.9, 2.2), layout="constrained")
-    hs = []  # legend: the six methods, then the two references
+# Figure 1 is drawn at its printed size (one manuscript column, 2.9 in wide), so no text is below 7 pt in print. Since
+# version 1.1.0 it is 1.435 in high instead of 2.2 in, and the line of minimax regret also stands for UB-rank, which
+# has the same BA of LR in every outer fold at every k (results/r24/ranking_main_folds.csv, method "upper").
+f1_key = ["rep", "fold", "k"]
+f1_ub = pd.read_csv(ROOT / "results/r24/ranking_main_folds.csv").query("clf == 'logreg' and method == 'upper'")
+if not f1_ub.set_index(f1_key).BA.sort_index().equals(lg[lg.method == "minimax"].set_index(f1_key).BA.sort_index()):
+    raise ValueError("Figure 1: UB-rank and minimax regret differ in an outer fold, so they need two lines")
+with plt.rc_context({"font.family": "STIXGeneral", "font.size": 8, "axes.labelsize": 8, "legend.fontsize": 7.4,
+                     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+                     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.pad": 2, "ytick.major.pad": 2}):
+    fig, ax = plt.subplots(figsize=(2.9, 1.435), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.012, h_pad=0.012, hspace=0, wspace=0)
+    hs = {}  # legend: the six methods and the two references
     for i, mth in enumerate(FIG1):
         g = lg[lg.method == mth].groupby("k").BA
-        x = g.mean().index + (i - 2.5) * 0.04
-        hs.append(ax.errorbar(x, g.mean(), yerr=g.std() / np.sqrt(g.count()), marker=mk[mth], ms=3,
-                              capsize=2, lw=0.8, label=NAMES[mth]))
+        ax.errorbar(g.mean().index + (i - 2.5) * 0.07, g.mean(), yerr=g.std() / np.sqrt(g.count()), color=f"C{i}",
+                    marker=mk[mth], ms=3, capsize=1.5, capthick=0.7, elinewidth=0.7, lw=0.7)
+        hs[mth] = plt.Line2D([], [], color=f"C{i}", marker=mk[mth], ms=3, lw=0.7, label=NAMES[mth])
+    hs["minimax"].set_label("Minimax, UB-rank")
     # all six traits on the same folds as the methods at each k (sheet 2b): a short dashed segment per k
-    ref_lines = [ax.plot([r.k - 0.3, r.k + 0.3], [r.BA_mean] * 2, color="k", ls="--", lw=0.8)[0]
-                 for r in fig1_ref.itertuples()]
-    ref_lines[0].set_label(NAMES["all"])
-    hs.append(ref_lines[0])
-    hs.append(ax.axhline(1 / 3, color="gray", ls=":", lw=0.8, label="Chance (1/3)"))
-    ax.set_xlabel("k: groups (traits for mRMR and Random)")
-    ax.set_ylabel("Balanced accuracy")
-    ax.set_xticks(sorted(lg.k[lg.method != "all"].unique()))
-    fig.legend(handles=hs, ncol=3, loc="outside lower center", frameon=False,
-               handlelength=1.5, columnspacing=0.8)
-    fig.savefig(F / "fig1_BA_vs_k.png", dpi=600, bbox_inches="tight", pad_inches=0.02)
+    for r in fig1_ref.itertuples():
+        ax.plot([r.k - 0.33, r.k + 0.33], [r.BA_mean] * 2, color="k", ls=(0, (4, 2)), lw=0.8, zorder=1)
+    hs["all"] = plt.Line2D([], [], color="k", ls=(0, (4, 2)), lw=0.8, label=NAMES["all"])
+    hs["chance"] = ax.axhline(1 / 3, color="gray", ls=":", lw=0.8, zorder=1, label="Chance")
+    ax.set(xlabel="k: groups (traits for mRMR and Random)", ylabel="Balanced accuracy", xticks=list(fig1_ref.k),
+           yticks=[0.30, 0.32, 0.34, 0.36])
+    ax.xaxis.labelpad = 1
+    fig.legend(handles=[hs[h] for h in ("minimax", "all", "maximin", "midpoint", "mrmr_g", "mrmr", "random", "chance")],
+               ncol=4, loc="outside lower center", frameon=False, handlelength=1.3, handletextpad=0.35,
+               columnspacing=0.55, labelspacing=0.25, borderpad=0.1, borderaxespad=0.2)
+    fig.savefig(F / "fig1_BA_vs_k.png", dpi=600)
 
 fig, axs = plt.subplots(1, 2, figsize=(3.15, 2.1))
 kk = [2, 3]

@@ -1,0 +1,156 @@
+{
+ "model": "Version 1.1.0 (peer review of December 2026): a simulation at the level of the interval box,\nwith lower bounds that range from zero (as in the TRY/eHALOPH data) to well above zero.\n\nModel (fixed before the run; seed 20261223):\n  groups and traits  m groups, p = 2m traits; group g has a representative row 2g and one member row 2g + 1;\n                     uniform weights w_j = 1/p.\n  true matrix        a_jg = c_g rho_jg with group strength c_g ~ U(0.2, 1); rho_jg = 1 for the representative row,\n                     U(0.5, 0.9) for the member row and U(0, nu) for the rows of the other groups, where nu sets how\n                     much the groups' coverage overlaps.\n  estimate           c_hat_g = c_g + sigma_g zeta_g with sigma_g = s cbar u_g, cbar = 0.6, u_g ~ U(0.5, 1.5) (groups\n                     differ in reliability) and zeta_g ~ N(0, 1).\n  scenarios          a(b)_jg = clip((c_hat_g + sigma_g z_bg) clip(rho_jg + 0.05 e_bjg, 0, 1), 0, 1), b = 1..270,\n                     with z, e ~ N(0, 1); the box is L = min_b a(b), U = max_b a(b) (eq. (3) with eta = 0).\n                     The relative spread s sets the lower-bound level: s = 1 gives lower bounds near zero, s = 0.125\n                     lower bounds near half the upper bounds.\n  selectors          minimax (Corollary 1 with Theorem 1; ties as in halofs: larger midpoint score, then the order of\n                     the subsets), upper-bound ranking (the k groups with the largest F_U({g}); ties by group order),\n                     maximin (largest F_L(S)) and midpoint (largest F_(L+U)/2(S)); ties of the last two by the\n                     order of the subsets, as in halofs.\n  outcome            true regret reg(S) = max_{|T|=k} F_A(T) - F_A(S) for the true matrix A, also as a percentage of\n                     max_T F_A(T); box regret R(S) of eq. (11).",
+ "seed": 20261223,
+ "scenarios": 270,
+ "grid": {
+  "m": [
+   4,
+   6,
+   8,
+   10
+  ],
+  "k": [
+   2,
+   3
+  ],
+  "nu": [
+   0.2,
+   0.5
+  ],
+  "s": [
+   1.0,
+   0.5,
+   0.25,
+   0.125
+  ]
+ },
+ "reps": 1000,
+ "verified_reps_per_regime": 50,
+ "verified_cases_tied_with_another_subset": {
+  "minimax": 0,
+  "maximin": 0,
+  "midpoint": 0
+ },
+ "by_spread": {
+  "0.125": {
+   "replicates": 16000,
+   "L_pos_share": 0.5485,
+   "own_L_over_U": 0.4465,
+   "A_in_box_entries": 0.999,
+   "ubrank": {
+    "differs": 0.215,
+    "mean_diff_pct": 0.5812,
+    "ci95": [
+     0.535,
+     0.6274
+    ]
+   },
+   "maximin": {
+    "differs": 0.2974,
+    "mean_diff_pct": 0.3104,
+    "ci95": [
+     0.259,
+     0.3618
+    ]
+   },
+   "midpoint": {
+    "differs": 0.1581,
+    "mean_diff_pct": -0.2384,
+    "ci95": [
+     -0.2721,
+     -0.2048
+    ]
+   }
+  },
+  "0.25": {
+   "replicates": 16000,
+   "L_pos_share": 0.4129,
+   "own_L_over_U": 0.2354,
+   "A_in_box_entries": 0.9981,
+   "ubrank": {
+    "differs": 0.325,
+    "mean_diff_pct": 1.2788,
+    "ci95": [
+     1.1829,
+     1.3747
+    ]
+   },
+   "maximin": {
+    "differs": 0.4722,
+    "mean_diff_pct": 1.3574,
+    "ci95": [
+     1.2444,
+     1.4704
+    ]
+   },
+   "midpoint": {
+    "differs": 0.2425,
+    "mean_diff_pct": -0.3537,
+    "ci95": [
+     -0.4229,
+     -0.2846
+    ]
+   }
+  },
+  "0.5": {
+   "replicates": 16000,
+   "L_pos_share": 0.1849,
+   "own_L_over_U": 0.0807,
+   "A_in_box_entries": 0.9968,
+   "ubrank": {
+    "differs": 0.3677,
+    "mean_diff_pct": 1.6036,
+    "ci95": [
+     1.4682,
+     1.7391
+    ]
+   },
+   "maximin": {
+    "differs": 0.7319,
+    "mean_diff_pct": 3.1673,
+    "ci95": [
+     2.955,
+     3.3796
+    ]
+   },
+   "midpoint": {
+    "differs": 0.426,
+    "mean_diff_pct": -0.3064,
+    "ci95": [
+     -0.4426,
+     -0.1702
+    ]
+   }
+  },
+  "1.0": {
+   "replicates": 16000,
+   "L_pos_share": 0.0453,
+   "own_L_over_U": 0.0198,
+   "A_in_box_entries": 0.9956,
+   "ubrank": {
+    "differs": 0.3034,
+    "mean_diff_pct": 0.2145,
+    "ci95": [
+     0.0774,
+     0.3516
+    ]
+   },
+   "maximin": {
+    "differs": 0.8851,
+    "mean_diff_pct": 4.7196,
+    "ci95": [
+     4.4375,
+     5.0018
+    ]
+   },
+   "midpoint": {
+    "differs": 0.5998,
+    "mean_diff_pct": 0.1173,
+    "ci95": [
+     -0.0695,
+     0.3041
+    ]
+   }
+  }
+ }
+}

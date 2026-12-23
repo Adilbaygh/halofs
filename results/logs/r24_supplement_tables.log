@@ -1,0 +1,75 @@
+results/tables/r24_try_rows.json
+{
+ "species": 352,
+ "species_with_several_rows": 10,
+ "species_level_row_first": 10,
+ "values_from_later_rows": 0,
+ "species_trait_pairs_differing_between_rows": 26,
+ "species_with_only_infraspecific_rows": 3,
+ "species_with_several_try_names": 6
+}
+
+results/tables/r24_try_variants.csv
+variant,k,folds,species_changed,values_changed,minimax_changed,regret_minimax_e3,regret_ubrank_e3,regret_maximin_e3,regret_midpoint_e3,regret_mrmr_g_e3,regret_mrmr_e3
+published,2,15,0,0,0,0.481481,0.481481,1.207599,0.921585,3.262667,1.892575
+published,3,15,0,0,0,0.450364,0.450364,1.247167,0.642258,1.507337,2.810335
+median_rows,2,15,10,25,1,0.436455,0.436455,1.270932,0.837687,4.86024,2.023857
+median_rows,3,15,10,25,1,0.32783,0.32783,1.15963,0.618104,1.226801,2.31707
+median_names,2,15,16,39,5,0.552602,0.530188,0.678118,1.12559,8.585924,2.229911
+median_names,3,15,16,39,7,0.532069,0.532069,0.808551,0.830725,0.790275,1.055982
+
+results/tables/r24_ubrank_counts.csv
+data_set,outer_folds,cases_k_below_m,ubrank_differs,largest_lower_bound
+main,15,40,0,0.002406
+mM_only,15,41,0,0.004571
+ssd_combined,15,40,1,0.002443
+cap2000,15,38,1,0.003733
+thr_lo,15,38,1,0.004495
+thr_hi,15,41,0,0.002321
+no_pct,15,41,0,0.003645
+no_syn,15,35,0,0.00314
+
+results/tables/r24_ubrank_cases.csv
+data_set,rep,fold,m,k,minimax_groups,ubrank_groups,box_regret_minimax_e3,box_regret_ubrank_e3,heldout_regret_minimax_e3,heldout_regret_ubrank_e3
+ssd_combined,2,1,4,2,plant_height+stem_density+seed_mass; leaf_area,plant_height+stem_density+seed_mass; leaf_n,4.596299,4.909787,0.436686,0.136789
+cap2000,1,0,4,2,plant_height+seed_mass; lma,plant_height+seed_mass; leaf_area,4.967539,5.196655,0.618292,1.589345
+thr_lo,2,0,4,2,plant_height+seed_mass; leaf_area,plant_height+seed_mass; leaf_n,4.485434,4.542804,1.343184,1.418834
+
+results/tables/r24_box_coverage.csv
+box,k,folds,eta_mean,entries_inside,entries_above,entries_below,matrices_inside,matrices,heldout_over_training,R_star_mean_e3,folds_above_R_star
+published,1,15,0.0,0.506653,0.491588,0.001759,10,900,5.466813,2.816431,1
+published,2,15,0.0,0.501542,0.49631,0.002148,6,900,5.500276,4.675872,8
+published,3,15,0.0,0.501542,0.49631,0.002148,6,900,5.59807,3.875789,5
+published,4,10,0.0,0.531979,0.465604,0.002417,3,600,5.207136,0.0,0
+miller_madow,1,15,0.0,0.608454,0.391546,0.0,57,900,6.277848,3.37315,13
+miller_madow,2,15,0.0,0.608454,0.391546,0.0,57,900,6.362344,5.067013,12
+miller_madow,3,15,0.0,0.608454,0.391546,0.0,57,900,6.544765,3.709164,8
+miller_madow,4,10,0.0,0.636792,0.363208,0.0,35,600,6.078436,0.0,0
+size_matched,1,15,0.0,0.984963,0.012963,0.002074,758,900,1.269483,14.180539,0
+size_matched,2,15,0.0,0.98463,0.012963,0.002407,754,900,1.25618,28.717746,0
+size_matched,3,15,0.0,0.98463,0.012963,0.002407,754,900,1.253808,24.820605,0
+size_matched,4,10,0.0,0.985167,0.01175,0.003083,489,600,1.185905,0.0,0
+calibrated,1,15,0.004667,0.835398,0.164602,0.0,203,900,5.466813,7.862249,0
+calibrated,2,15,0.012,0.826667,0.173333,0.0,226,900,5.500276,17.219825,1
+calibrated,3,15,0.018667,0.819875,0.180125,0.0,217,900,5.59807,16.351254,0
+calibrated,4,10,0.022,0.859729,0.140271,0.0,164,600,5.207136,0.0,0
+
+results/tables/r24_box_selection.csv
+box,k,folds,changed_minimax,changed_ubrank,changed_maximin,changed_midpoint,regret_minimax_e3,regret_maximin_e3,regret_midpoint_e3,regret_mrmr_g_e3,regret_mrmr_e3,regret_ubrank_e3,nogueira_d5_minimax,sechidis_d5_minimax
+published,1,15,0,0,0,0,0.150817,0.150817,0.150817,15.880051,15.880051,0.150817,1.0,1.0
+published,2,15,0,0,0,0,0.481481,1.207599,0.921585,3.262667,1.892575,0.481481,0.3889,0.3504
+published,3,15,0,0,0,0,0.450364,1.247167,0.642258,1.507337,2.810335,0.450364,0.3413,0.2998
+published,4,10,0,0,0,0,0.0,0.0,0.0,0.0,2.425242,0.0,0.75,0.7342
+miller_madow,1,15,0,0,0,0,0.550838,0.550838,0.550838,7.327326,7.327326,0.550838,1.0,1.0
+miller_madow,2,15,2,4,10,0,1.073076,2.167222,1.361732,2.431465,1.98789,0.99731,0.373,0.3335
+miller_madow,3,15,1,1,9,0,0.690726,1.463113,0.772733,1.587241,2.805882,0.690726,0.3333,0.2913
+miller_madow,4,10,0,0,0,0,0.0,0.0,0.0,0.0,2.247228,0.0,0.75,0.7342
+size_matched,1,15,1,1,1,1,0.625376,0.625376,0.625376,15.880051,15.880051,0.625376,0.8333,0.9278
+size_matched,2,15,1,1,5,5,0.449543,0.674748,1.104786,3.262667,1.892575,0.449543,0.381,0.342
+size_matched,3,15,2,2,6,5,0.447503,0.658074,0.822335,1.507337,2.810335,0.447503,0.3651,0.3251
+size_matched,4,10,0,0,0,0,0.0,0.0,0.0,0.0,2.425242,0.0,0.75,0.7342
+calibrated,1,15,0,0,,0,0.150817,,0.150817,15.880051,15.880051,0.150817,1.0,1.0
+calibrated,2,15,0,0,,0,0.481481,,0.921585,3.262667,1.892575,0.481481,0.3889,0.3504
+calibrated,3,15,0,0,,0,0.450364,,0.642258,1.507337,2.810335,0.450364,0.3413,0.2998
+calibrated,4,10,0,0,,0,0.0,,0.0,0.0,2.425242,0.0,0.75,0.7342
+

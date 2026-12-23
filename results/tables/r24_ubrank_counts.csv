@@ -1,0 +1,9 @@
+data_set,outer_folds,cases_k_below_m,ubrank_differs,largest_lower_bound
+main,15,40,0,0.002406
+mM_only,15,41,0,0.004571
+ssd_combined,15,40,1,0.002443
+cap2000,15,38,1,0.003733
+thr_lo,15,38,1,0.004495
+thr_hi,15,41,0,0.002321
+no_pct,15,41,0,0.003645
+no_syn,15,35,0,0.00314

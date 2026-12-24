@@ -202,7 +202,9 @@ def main():
     ap.add_argument("--only", type=int, nargs="*", default=None, help="regime indices to run (timing tests)")
     ap.add_argument("--jobs", type=int, default=-1)
     ap.add_argument("--keep", default=None, help="JSON lines file for the training bounds L and U")
-    ap.add_argument("--out", default="synthetic_regimes_ubrank")
+    ap.add_argument("--out", default="synthetic_regimes_ubrank",
+                    help="name of the result files in results/tables; a run of fewer regimes or replicates than "
+                         "the design needs another name")
     ap.add_argument("--check", action="store_true", help="compare with the archive; stop before writing on a difference")
     ap.add_argument("--max-pairs", type=int, default=0,
                     help="with --check, the number of pairs of replicate and budget in which a selection may differ "
@@ -223,6 +225,10 @@ def main():
     g = sc["grid"]
     regimes = list(itertools.product(g["n_train"], g["missing_A"], g["signal"]))
     todo = [(ri, r) for ri, r in enumerate(regimes) if args.only is None or ri in args.only]
+    if args.out == ap.get_default("out") and (reps != sc["reps"] or len(todo) != len(regimes)):
+        ap.error(f"results/tables/{args.out}.csv, _summary.csv and .json are the input of Table S15 and hold the "
+                 f"complete run ({len(regimes)} regimes x {sc['reps']} replicates); write a run of fewer "
+                 "regimes or replicates to other files with --out")
     out = Parallel(n_jobs=args.jobs)(delayed(one)(ri, r, rep, sc, cfg, sc["k"], bool(args.keep))
                                      for ri, r in todo for rep in range(reps))
     df = pd.DataFrame([row for o in out for row in o[0]])

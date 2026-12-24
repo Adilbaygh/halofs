@@ -524,6 +524,36 @@
     "pytest": "9.1.1",
     "python-docx": "1.2.0"
    }
+  },
+  {
+   "date": "2026-12-24",
+   "files": [
+    "docs/README_repro.md",
+    "docs/RULES.md",
+    "results/logs/rev5_tests.log",
+    "results/supplementary/Supplementary_Material.docx",
+    "scripts/17_export_package.py",
+    "scripts/18_supplementary.py",
+    "scripts/21_synthetic_regimes_ubrank.py",
+    "scripts/22_interval_box_simulation.py",
+    "tests/test_posthoc_checks.py",
+    "tests/test_public_export.py"
+   ],
+   "change": "Version 1.1.0, completed before its release. (1) The public package of 17_export_package.py now also takes the three tables added in the previous entry (results/tables/r24_lower_bounds.csv, r24_ubrank_budgets.csv and r24_ubrank_variants.csv), which OTHER_TABLES did not name, so that 18_supplementary.py and two tests stopped in that package although its manifest listed no missing file; a new test in tests/test_public_export.py checks that every file listed here reaches the public package. (2) After a further review of the previous entry, Supplementary_Material.docx: the note to Table S14 gives the mean held-out regret of the maximin choices with the calibrated margin (1.647 and 1.615 x10^-3 at k = 2 and 3, from results/r24/calibration_folds.csv) instead of saying that maximin was not evaluated there; the note to Table S15 gives the largest lower bound at k = 2 rounded up (at most 0.0018, not 0.0017); the introduction names the files of the UB-rank rows of Tables S5 and S10 and the tests of Table S16. 21_synthetic_regimes_ubrank.py and 22_interval_box_simulation.py stop before any computation when a run with fewer regimes or replicates would replace the files of Tables S15 and S16 (such a run takes --out), and 18_supplementary.py stops unless those files hold the complete runs (27 regimes x 40 replicates with --check; 64 regimes x 1,000 replicates, 50 verified); docs/RULES.md (rules 39-41) and docs/README_repro.md say so. 282 tests. No result changed.",
+   "python": "3.13.17",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "packages": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.3",
+    "openpyxl": "3.1.5",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1",
+    "python-docx": "1.2.0"
+   }
   }
  ],
  "public": true,
@@ -608,13 +638,13 @@
   },
   {
    "path": "docs/README_repro.md",
-   "bytes": 39676,
-   "sha256": "9dda53e772bb83f19c78146ca78673149ddf90a3bb25c415c3cdf32ec1fe3b04"
+   "bytes": 39780,
+   "sha256": "5ac144ed04b7c50af97d9840fa284b4fe6033fe1651d7d6864acd74657ddc58c"
   },
   {
    "path": "docs/RULES.md",
-   "bytes": 39222,
-   "sha256": "8291728f328ebf2b646f806536f2c742b434d4562c2cd3f65f5a83080c3a30f4"
+   "bytes": 39816,
+   "sha256": "df5430581586ca3febcdcdeb44bcbde4fa75cd21829a032b96e766f7e27dd111"
   },
   {
    "path": "pyproject.toml",
@@ -804,7 +834,7 @@
   {
    "path": "results/logs/rev5_tests.log",
    "bytes": 351,
-   "sha256": "d779c6040ec5a913f60d6b9e80b94af68e7f45c6f38b18c3580b1e4b50c0ab1d"
+   "sha256": "a61e940f30141ea2e525adc63eb8222da17d02f8df1e197bb0ffea5e3d2ec5a3"
   },
   {
    "path": "results/logs/rev5_thr_hi.log",
@@ -1143,8 +1173,8 @@
   },
   {
    "path": "results/supplementary/Supplementary_Material.docx",
-   "bytes": 92232,
-   "sha256": "022d2e4e413c475ca857f1c9af5cbcf1660b3a84a84b23f7dfcdddd7ae44959c"
+   "bytes": 92355,
+   "sha256": "89c7c699c864860260582451372c43a37c626ce8b68788d453da4a15d0f2c640"
   },
   {
    "path": "results/tables/ablation_fixed.csv",
@@ -1853,13 +1883,13 @@
   },
   {
    "path": "scripts/17_export_package.py",
-   "bytes": 13898,
-   "sha256": "a64eeb5dcf5aa15618f30436dbcd7543b1e2a3c22ce002ef56facef279532208"
+   "bytes": 13991,
+   "sha256": "5b52baeb015dfa79b91719392cffe4574fb446cc8aba1909c69683b679ae02b8"
   },
   {
    "path": "scripts/18_supplementary.py",
-   "bytes": 95503,
-   "sha256": "46c53e3dd01f07e27f745af910902c2a3571359f072519a950ccde71d792f38b"
+   "bytes": 97723,
+   "sha256": "b5b199e253dad112b29f4f304be4ea01213e9e40e76c14fa1484e8374e59bb39"
   },
   {
    "path": "scripts/19_posthoc_checks.py",
@@ -1873,13 +1903,13 @@
   },
   {
    "path": "scripts/21_synthetic_regimes_ubrank.py",
-   "bytes": 16428,
-   "sha256": "d71008af4249fc6d3bb5d5f7da626e9b50232775b85e377adee196de59adc8db"
+   "bytes": 16986,
+   "sha256": "687f420ee90ea19b1b75d7bac3b6f2ac6c287fb7cad25493fae211ea295069f6"
   },
   {
    "path": "scripts/22_interval_box_simulation.py",
-   "bytes": 16053,
-   "sha256": "f27dac1b526b03088bb90d849d4b6003ece10060a06a0fd5820da286e5be3770"
+   "bytes": 16753,
+   "sha256": "72f2516cc333c0570997bc0c1d81009b710dac03193f4c6ea16948c969721e68"
   },
   {
    "path": "scripts/23_synthetic_paired_ci.py",
@@ -2133,13 +2163,13 @@
   },
   {
    "path": "tests/test_posthoc_checks.py",
-   "bytes": 6051,
-   "sha256": "c0bfaff58871f8044bf254ea182f39c836205e439de15aec6b3cbb10df361fdc"
+   "bytes": 8880,
+   "sha256": "ddc6499110b850d861496224206ee1dafe208b6e9d9c37723214909b7e7b0e05"
   },
   {
    "path": "tests/test_public_export.py",
-   "bytes": 18318,
-   "sha256": "1fe2493c9fd848e60da432300bb380f6655d38646a2762cbbd7a0a130e777f55"
+   "bytes": 19784,
+   "sha256": "ef66ec9de145674a917d7856a78e72bbed8a3cc1863be12545c41f4eb51bbbfb"
   },
   {
    "path": "tests/test_r24.py",

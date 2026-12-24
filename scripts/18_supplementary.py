@@ -7,9 +7,11 @@ run_toy_example.py). Version 1.1.0 adds Tables S12-S16: Tables S12-S14 from the 
 files that r24_supplement_tables.py writes from results/r24/, Table S15 from the files of
 21_synthetic_regimes_ubrank.py and 23_synthetic_paired_ci.py, and Table S16 from those of
 22_interval_box_simulation.py; it also adds the UB-rank rows of Tables S5 and S10 (r24_ubrank_budgets.csv and
-r24_ubrank_variants.csv). The manuscript cites the post hoc checks and Tables S11-S16, so the script stops, before
-it writes anything, if posthoc_checks.json or a file of the UB-rank rows or of Tables S12-S16 is missing or if
-iterative_cap.json is missing or does not hold the complete check (all five stages, limits 10 and 200).
+r24_ubrank_variants.csv); the note to Table S14 also reads results/r24/calibration_folds.csv. The manuscript cites
+the post hoc checks and Tables S11-S16, so the script stops, before it writes anything, if posthoc_checks.json or
+a file of the UB-rank rows or of Tables S12-S16 is missing, or if iterative_cap.json (all five stages, limits 10
+and 200), synthetic_regimes_ubrank.json (27 regimes, 40 replicates, the result of --check) or
+interval_box_simulation.json (64 regimes, 1,000 replicates, 50 of them verified) does not hold the complete run.
 Only public files are read, so the script also runs in the public package. Values are rounded once, here
 (the BA "mean ± SD" text of Table S5 once, in 07_paper_tables.py or r24_supplement_tables.py); values that the
 scripts store rounded (the stability indices in exp_<tag>_meta.json, the ablation and synthetic JSON summaries) are shown with
@@ -112,6 +114,11 @@ def heading(text):
     return p
 
 
+def fmt_up(v, nd):
+    """v rounded up to nd decimals, for a bound stated as 'at most'."""
+    return f"{np.ceil(v * 10 ** nd - 1e-9) / 10 ** nd:.{nd}f}"
+
+
 def fmt(v, nd=3):
     if isinstance(v, str):
         return v
@@ -196,7 +203,8 @@ note("Tables S1–S16 complement the manuscript. Tables S1–S11 were produced b
      "reproducibility package (command bash run_revision5.sh, about 1.75 h on 4 cores) and Tables S12–S16 by the post "
      "hoc checks that version 1.1.0 adds after the peer review (bash run_r24.sh; the files are named under each "
      "table); the corresponding files are in its results/tables folder: "
-     "paper_tables.xlsx holds the values of Tables S4–S10 sheet by sheet and label_checks.json those of Tables S1 and "
+     "paper_tables.xlsx holds the values of Tables S4–S10 sheet by sheet, except the UB-rank rows of Tables S5 and S10, "
+     "which come from r24_ubrank_budgets.csv and r24_ubrank_variants.csv, label_checks.json those of Tables S1 and "
      "S2, Table S3 is computed by 18_supplementary.py and Table S11 comes from iterative_cap.json. Values computed from "
      "the CSV result files, and "
      "the tie-breaking results of Table S7, are stored unrounded and rounded once here, except BA, mean ± SD in "
@@ -207,7 +215,8 @@ note("Tables S1–S16 complement the manuscript. Tables S1–S11 were produced b
      "Notation follows the manuscript: k is the budget, LR the "
      "class-balanced logistic regression, RF the random forest, BA the balanced accuracy, and p values come from the "
      "corrected resampled t-test with J = 15 outer folds (14 degrees of freedom), or J = 10 (9 degrees of freedom) "
-     "at k = 4, which exists in 10 outer folds only.")
+     "at k = 4, which exists in 10 outer folds only; the t-tests of Table S16 use the 1,000 replicates of each "
+     "simulated regime, with Holm's correction over its 64 regimes.")
 
 # ---------------------------------------------------------------- S1
 heading("Table S1. Unit conversion to NaCl-equivalent concentration and the plausibility filter")
@@ -1037,12 +1046,32 @@ if gap14["entries"] > 0.0005 or gap14["R*"] > 0.05 or gap14["regret"] > TOL_REGR
 ref = s14[s14.Box == BOX["published"]].set_index("k")
 stab = {b: max(abs(g.set_index("k").loc[kk, c] - ref.loc[kk, c]) for kk in g.k if kk in ref.index
                for c in ("Nogueira, MM", "Sechidis, MM")) for b, g in s14.groupby("Box") if b != BOX["published"]}
-lowest = {b: all(row["MM"] < row[AB6[m]] for _, row in g[g.k.isin([2, 3])].iterrows()
-                 for m in ("maximin", "midpoint", "mrmr_g", "mrmr") if pd.notna(row[AB6[m]]))
+# With the calibrated margin every lower bound is 0, so the maximin choice is its tie rule's and its cells show –
+# (RULES.md, rule 39); its held-out regret is that of the per-fold file of r24_calibration.py.
+CF = ROOT / "results/r24/calibration_folds.csv"
+if not CF.is_file():
+    raise SystemExit("results/r24/calibration_folds.csv is missing: run python scripts/r24_calibration.py first")
+CF = pd.read_csv(CF)
+CF = CF[CF.chosen & (CF.method == "maximin")]
+if (CF.positive_lower_bounds > 0).any():
+    raise SystemExit("calibration_folds.csv: a lower bound stays above 0 with the chosen margin")
+mx_cal = {int(k): 1e3 * float(g.regret_test.mean()) for k, g in CF.groupby("k")}
+
+
+def regret14(box, row, m):
+    """Mean held-out regret ×10^−3 of selector m in a row of Table S14, Part 2, with maximin from
+    calibration_folds.csv where its calibrated cell is empty (shown as –)."""
+    v = row[AB6[m]]
+    return mx_cal[int(row["k"])] if m == "maximin" and pd.isna(v) and box == BOX["calibrated"] else v
+
+
+if s14[s14.k.isin([2, 3]) & (s14.Box != BOX["calibrated"])][AB6["maximin"]].isna().any():
+    raise SystemExit("r24_box_selection.csv: a maximin value is missing outside the calibrated box")
+lowest = {b: all(row["MM"] < regret14(b, row, m) for _, row in g[g.k.isin([2, 3])].iterrows()
+                 for m in ("maximin", "midpoint", "mrmr_g", "mrmr") if pd.notna(regret14(b, row, m)))
           for b, g in s14.groupby("Box")}
 ub14 = [f"{row['Box']} at k = {row['k']} ({row['UB']:.3f} against {row['MM']:.3f})"
         for _, row in s14[s14.k.isin([2, 3])].iterrows() if abs(row["UB"] - row["MM"]) > 1e-6]
-no_mx = [b for b, g in s14.groupby("Box", sort=False) if g[g.k.isin([2, 3])][AB6["maximin"]].isna().any()]
 note("Post hoc checks, not pre-specified (Section 4 of the manuscript; scripts/r24_experiments.py, "
      "r24_calibration.py and r24_supplement_tables.py; results/tables/r24_box_coverage.csv and r24_box_selection.csv; "
      "RULES.md, rules 37-39). The outer folds, groups and selectors are those of the main analysis. Miller–Madow: "
@@ -1073,13 +1102,13 @@ note("Part 2, selections: outer folds in which each interval criterion chose ano
      "training sets (Nogueira and Sechidis indices, d = 5, as in Table S7). The published rows repeat Tables 2, S6 "
      f"and S7 (the rerun differs by at most {gap14['regret']:.4f} ×10^−3 in a held-out regret and "
      f"{gap14['stability']:.4f} in stability). With η > 0 every lower bound of the main analysis is clipped to 0, so "
-     "all maximin scores are 0 and maximin falls back to its tie rule; its calibrated values are therefore left out. "
+     "all maximin scores are 0 and maximin falls back to its tie rule; its calibrated cells are therefore marked –, "
+     f"and the subsets of its tie rule had a mean held-out regret of {mx_cal[2]:.3f} and {mx_cal[3]:.3f} ×10^−3 at "
+     "k = 2 and 3 (results/r24/calibration_folds.csv). "
      "Largest change of a stability index of the minimax subset against the published box: "
      + "; ".join(f"{b} {v:.3f}" for b, v in stab.items()) + ". The minimax subset had a lower mean held-out regret "
      "than maximin, midpoint, mRMR-G and mRMR at k = 2 and 3 with every box" + (
          "" if all(lowest.values()) else " except " + ", ".join(b for b, v in lowest.items() if not v))
-     + (" (with " + " and ".join(no_mx) + " only than the last three, as maximin was not evaluated there)"
-        if no_mx else "")
      + "; that of UB-rank was the same" + (" except with " + ", ".join(ub14) if ub14 else "") + ".")
 table(s14, nd={**{AB6[m]: 3 for m in MN6}, "Nogueira, MM": 3, "Sechidis, MM": 3})
 
@@ -1092,7 +1121,9 @@ PO = required_csv("synthetic_regimes_paired_overall.csv", "23_synthetic_paired_c
 PR = required_csv("synthetic_regimes_paired_by_regime.csv", "23_synthetic_paired_ci.py")
 UO = required_csv("synthetic_regimes_ubrank_paired_overall.csv", "23_synthetic_paired_ci.py")
 UR = required_csv("synthetic_regimes_ubrank_paired_by_regime.csv", "23_synthetic_paired_ci.py")
-SU = required("synthetic_regimes_ubrank.json", "21_synthetic_regimes_ubrank.py")
+SU = required("synthetic_regimes_ubrank.json", "21_synthetic_regimes_ubrank.py --check",   # 27 regimes x 40
+              lambda d: "check_against_published" in d and d.get("reps") == 40 and d.get("n_regimes") == 27
+              and d.get("regimes_run") == list(range(27)))
 chk = SU["check_against_published"]
 # The largest difference of the numbers that 21_ --check compares; a rerun on another system lists under
 # other_selection the selections that rounding changed (--max-pairs; RULES.md, rule 40), and the note names them.
@@ -1145,7 +1176,7 @@ note(f"At k = 2 the per-regime bootstrap intervals (10,000 draws; Part 2) exclud
      f"{100 * float(u2['L_pos_min']):.1f} % in every replicate); l_jg/u_jg averaged {fmt(float(u2['l_over_u_mean']), 3)} "
      f"(replicate means {fmt(float(u2['l_over_u_min']), 3)}–{fmt(float(u2['l_over_u_max']), 3)}), against "
      f"{fmt(float(lb2['l_over_u_mean']), 3)} in the main analysis at k = 2, where {lb2_text} lower bounds with "
-     f"u_jg > 0 were positive before rounding but at most {fmt(float(lb2['l_max']), 4)} (Table S13). Part 2, the 27 "
+     f"u_jg > 0 were positive before rounding but at most {fmt_up(float(lb2['l_max']), 4)} (Table S13). Part 2, the 27 "
      "regimes at k = 2 (n training size, "
      "missing A the missing rate of the strongest block; MM minimax, MX maximin, MD midpoint, mRG mRMR-G, mR mRMR; "
      "differences ×10^−3 with bootstrap 95 % intervals; the k = 1 rows are in "
@@ -1175,8 +1206,10 @@ table(t15c.reset_index(drop=True), nd={"missing A": 2, "signal": 1, "UB − MM":
 h = heading("Table S16. Simulation at the level of the interval box: the minimax subset against UB-rank, maximin "
             "and the midpoint subset in 64 regimes (post hoc analysis)")
 h.paragraph_format.page_break_before = True
-BJ = required("interval_box_simulation.json", "22_interval_box_simulation.py",
-              lambda d: "regime_tests" in d and "verified_checks_L_zero" in d)
+BJ = required("interval_box_simulation.json", "22_interval_box_simulation.py",   # 64 regimes x 1,000
+              lambda d: "regime_tests" in d and "verified_checks_L_zero" in d and d.get("reps") == 1000
+              and d.get("verified_reps_per_regime") == 50 and d.get("verified_checks") == 3200
+              and sum(o.get("replicates", 0) for o in d.get("by_spread", {}).values()) == 64000)
 BX = required_csv("interval_box_simulation_summary.csv", "22_interval_box_simulation.py")
 CMP = ("ubrank", "maximin", "midpoint")
 

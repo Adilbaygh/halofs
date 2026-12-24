@@ -262,8 +262,16 @@ def main():
     ap.add_argument("--verify", type=int, default=50)
     ap.add_argument("--jobs", type=int, default=-1)
     ap.add_argument("--keep", default=None, help="CSV file for the per-replicate results")
-    ap.add_argument("--out", default="interval_box_simulation")
+    ap.add_argument("--out", default="interval_box_simulation",
+                    help="name of the result files in results/tables; a run with other --reps or --verify needs "
+                         "another name")
     args = ap.parse_args()
+    if args.out == ap.get_default("out") and (args.reps, args.verify) != (ap.get_default("reps"),
+                                                                       ap.get_default("verify")):
+        ap.error(f"results/tables/{args.out}.json and _summary.csv are the input of Table S16 and hold the "
+                 f"complete run ({ap.get_default('reps'):,} replicates per regime, "
+                 f"{ap.get_default('verify')} of them verified); write a run with other --reps or --verify to "
+                 "other files with --out")
     grid = list(itertools.product(GRID["m"], GRID["k"], GRID["nu"], GRID["s"]))
     out = Parallel(n_jobs=args.jobs)(delayed(run_regime)(ri, *g, args.reps, args.verify) for ri, g in enumerate(grid))
     df = pd.DataFrame([r for o in out for r in o[0]])

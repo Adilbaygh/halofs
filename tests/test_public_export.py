@@ -280,6 +280,28 @@ def test_public_package_takes_only_listed_code_and_logs(tmp_path, monkeypatch, c
     assert "Left out, not listed in MANIFEST.json" in printed and all(rel in printed for rel in local)
 
 
+def test_every_file_of_the_archive_reaches_the_public_package(tmp_path, monkeypatch):
+    """Every file that MANIFEST.json lists reaches the public package. The first build of version 1.1.0 left out the
+    three tables added on 24 December, which OTHER_TABLES did not name, so that 18_supplementary.py and two tests
+    stopped in that package, although its own manifest listed no missing file."""
+    root = _project_copy(tmp_path, monkeypatch)
+    listed = [rec["path"] for rec in json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["files"]]
+    for rel in listed:
+        if not (tmp_path / rel).exists():
+            (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / rel).write_text("fixture\n")
+    manifest = json.loads((tmp_path / "MANIFEST.json").read_text(encoding="utf-8"))
+    manifest["files"] = [{"path": p.relative_to(tmp_path).as_posix(), "bytes": p.stat().st_size,
+                          "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                         for p in sorted(tmp_path.rglob("*")) if p.is_file() and p.name != "MANIFEST.json"]
+    (tmp_path / "MANIFEST.json").write_text(json.dumps(manifest))
+    export.main()
+    [archive] = (tmp_path / "results/package").glob("*.zip")
+    with zipfile.ZipFile(archive) as z:
+        names = {rec["path"] for rec in json.loads(z.read("halofs_reproducibility_package/MANIFEST.json"))["files"]}
+    assert sorted(set(listed) - names) == []
+
+
 def _previous_export(tmp_path):
     """A file of an earlier export, which a refused export must leave as it was."""
     old = tmp_path / "results/package/halofs_reproducibility_package/MANIFEST.json"

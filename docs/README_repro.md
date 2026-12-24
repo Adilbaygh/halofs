@@ -208,7 +208,8 @@ checks the source data, and it writes the files of version 1.1.0 and the supplem
 - `21_synthetic_regimes_ubrank.py --check --max-pairs 10` (about 30 minutes on 4 cores; it writes nothing if a row,
   a flag or a balanced accuracy of the five published selectors differs from `synthetic_regimes.csv`, a value is
   missing or a selection differs in more than ten pairs of replicate and budget; see below),
-  `22_interval_box_simulation.py` (10–15 minutes on 4 cores) and `23_synthetic_paired_ci.py` (under a minute);
+  `22_interval_box_simulation.py` (10–15 minutes on 4 cores) and `23_synthetic_paired_ci.py` (under a minute); a
+  shorter run of `21_` or `22_` (fewer regimes or replicates) must write to other files with `--out`;
 - `r24_supplement_tables.py` and `18_supplementary.py`.
 
 The reruns on the real data ran on Windows 11 (software versions in `updated` in `MANIFEST.json`). Their

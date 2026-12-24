@@ -34,7 +34,8 @@ OTHER_TABLES = ["ablation_fixed.csv", "ablation_fixed.json", "synthetic_correlat
                 "posthoc_checks.json", "iterative_cap.json",
                 # version 1.1.0 (peer review of December 2026): Tables S12-S16
                 "r24_try_variants.csv", "r24_try_rows.json", "r24_ubrank_counts.csv", "r24_ubrank_cases.csv",
-                "r24_box_coverage.csv", "r24_box_selection.csv", "synthetic_regimes_ubrank.json",
+                "r24_box_coverage.csv", "r24_box_selection.csv", "r24_lower_bounds.csv", "r24_ubrank_budgets.csv",
+                "r24_ubrank_variants.csv", "synthetic_regimes_ubrank.json",
                 "synthetic_regimes_ubrank_summary.csv", "synthetic_regimes_regret_overall.csv",
                 "synthetic_regimes_paired_overall.csv", "synthetic_regimes_paired_by_regime.csv",
                 "synthetic_regimes_ubrank_paired_overall.csv", "synthetic_regimes_ubrank_paired_by_regime.csv",

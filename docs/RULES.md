@@ -364,7 +364,8 @@ published rows of Tables S12 and S14 from the archive (rule 43).
     folds); the box of the outer training part is then widened by that `eta`. Table S14 gives `eta`, the coverage,
     `R*` and the choices. The maximin choices are left out: `eta` was at least 0.0025 in every fold, above every
     training lower bound of the main analysis (rule 35), so every `l_jg` is 0 after widening and the maximin criterion
-    only reflects its tie rule.
+    only reflects its tie rule; the note to Table S14 gives the mean held-out regret of these choices from
+    `calibration_folds.csv`.
 40. **Synthetic regimes with UB-rank** (`21_synthetic_regimes_ubrank.py`): the 27 regimes of
     rule 25 rerun with the same replicates, random streams and selector settings and UB-rank added; `--check`
     compares the five published selectors with `synthetic_regimes.csv` in the regimes and replicates run and stops
@@ -377,7 +378,9 @@ published rows of Tables S12 and S14 from the archive (rule 43).
     Linux: the same choices, and values within 1e-16). It writes
     `synthetic_regimes_ubrank.json` and `_summary.csv`; its per-replicate file `synthetic_regimes_ubrank.csv`
     (3.5 MB, about 30 minutes on 4 cores) is not archived. In these regimes the lower bounds are positive
-    (`l/u` about 0.06 at `k = 2`).
+    (`l/u` about 0.06 at `k = 2`). A run of fewer regimes or replicates (`--only`, `--reps`) must write to other
+    files (`--out`) and stops otherwise; `18_supplementary.py` stops unless `synthetic_regimes_ubrank.json` holds
+    all 27 regimes with 40 replicates and the result of `--check`.
 41. **Interval-box simulation** (`22_interval_box_simulation.py`): 64 regimes (`m` 4-10,
     `k` 2-3, two levels of overlap between groups, four levels of the relative spread that set the lower bounds
     from near zero to about half the upper bounds), 1,000 replicates each, seed 20261223; true regret of the
@@ -390,7 +393,9 @@ published rows of Tables S12 and S14 from the archive (rule 43).
     shares, the share of replicates in which a selector's box regret exceeds `R*` and the two-sided p value of the
     paired t-test behind each 95 % interval, and `regime_tests` in the JSON file counts the regimes with a significant
     difference, unadjusted (the interval excludes 0) and after Holm's correction over the 64 regimes of each
-    comparison. Table S16.
+    comparison. A run with other `--reps` or `--verify` must write to other files (`--out`) and stops otherwise;
+    `18_supplementary.py` stops unless `interval_box_simulation.json` holds 1,000 replicates of each regime, 50 of
+    them verified. Table S16.
 42. **Paired differences** (`23_synthetic_paired_ci.py`): from `synthetic_regimes.csv` (rule 25), the
     mean paired difference in population regret between each method and the minimax subset, overall and per
     regime, with stratified bootstrap (10,000 draws, replicates resampled within regimes) and t intervals; from

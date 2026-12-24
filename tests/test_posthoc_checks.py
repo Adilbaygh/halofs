@@ -105,6 +105,47 @@ def test_supplement_needs_the_complete_iteration_check(tmp_path):
     assert not list((tmp_path / "results/supplementary").glob("*.docx"))
 
 
+@pytest.mark.parametrize("script, args, table", [
+    ("21_synthetic_regimes_ubrank.py", ["--only", "0", "--reps", "2"], "S15"),
+    ("21_synthetic_regimes_ubrank.py", ["--reps", "2", "--check"], "S15"),
+    ("21_synthetic_regimes_ubrank.py", ["--only", "0", "1"], "S15"),
+    ("22_interval_box_simulation.py", ["--reps", "2", "--verify", "1"], "S16"),
+    ("22_interval_box_simulation.py", ["--verify", "10"], "S16"),
+    ("22_interval_box_simulation.py", ["--reps", "2", "--out", "interval_box_simulation"], "S16")])
+def test_short_synthetic_run_does_not_replace_the_published_files(script, args, table):
+    """A run of fewer regimes or replicates stops before any computation when it would write the result files
+    of Table S15 or S16 (a timing test once did, and the supplement then mixed its counts with the published ones)."""
+    out = "synthetic_regimes_ubrank" if script.startswith("21_") else "interval_box_simulation"
+    before = {p.name: p.read_bytes() for p in TABLES.glob(out + "*")}
+    run = _run(ROOT / "scripts" / script, *args, cwd=ROOT)
+    assert run.returncode == 2
+    assert f"are the input of Table {table}" in run.stderr and "--out" in run.stderr
+    assert {p.name: p.read_bytes() for p in TABLES.glob(out + "*")} == before
+
+
+@pytest.mark.parametrize("name, change", [
+    ("synthetic_regimes_ubrank.json", lambda d: {**d, "reps": 2}),
+    ("synthetic_regimes_ubrank.json", lambda d: {**d, "regimes_run": [0]}),
+    ("synthetic_regimes_ubrank.json", lambda d: {k: v for k, v in d.items() if k != "check_against_published"}),
+    ("interval_box_simulation.json", lambda d: {**d, "reps": 2}),
+    ("interval_box_simulation.json", lambda d: {**d, "verified_reps_per_regime": 1, "verified_checks": 64})])
+def test_supplement_needs_the_complete_synthetic_runs(tmp_path, name, change):
+    """18_supplementary.py stops, before it writes anything, if the file of Table S15 or S16 holds a shorter run
+    than the published one; the species-level tables are not copied."""
+    (tmp_path / "scripts").mkdir()
+    for f in ("_common.py", "18_supplementary.py"):
+        shutil.copy(ROOT / "scripts" / f, tmp_path / "scripts" / f)
+    shutil.copytree(TABLES, tmp_path / "results/tables",
+                    ignore=shutil.ignore_patterns("species_table.csv", "label_checks.xlsx"))
+    (tmp_path / "results/r24").mkdir()
+    shutil.copy(ROOT / "results/r24/calibration_folds.csv", tmp_path / "results/r24")
+    path = tmp_path / "results/tables" / name
+    path.write_text(json.dumps(change(json.loads(path.read_text(encoding="utf-8")))), encoding="utf-8")
+    run = _run(tmp_path / "scripts/18_supplementary.py", cwd=tmp_path)
+    assert run.returncode == 1 and f"results/tables/{name} does not hold the complete check" in run.stderr
+    assert not list((tmp_path / "results/supplementary").glob("*.docx"))
+
+
 def test_supplement_needs_the_tables_of_version_1_1_0(tmp_path):
     """18_supplementary.py stops, before it writes anything, if a result file of Tables S12-S16 (version 1.1.0)
     is missing; the species-level tables are not copied."""
